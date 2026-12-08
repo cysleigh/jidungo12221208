@@ -311,6 +311,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .ctc{list-style:none;padding:0;margin:0;display:grid}
 .ctc li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px;flex-wrap:wrap}
 .ctc a{color:var(--on);font-weight:700;white-space:nowrap}
+.nf{margin-top:12px;border:1.5px dashed var(--line);border-radius:12px;overflow:hidden;background:var(--kfood)}
+.nf summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;font-weight:700;font-size:16px;cursor:pointer;list-style:none}
+.nf summary::-webkit-details-marker{display:none}
+.nf summary span{font-size:14px;font-weight:500;color:var(--sub);margin-left:auto}
+.nf summary::after{content:"＋";font-size:18px}.nf[open] summary::after{content:"－"}
+.nf ul{list-style:none;margin:0;padding:0 14px 6px;border-top:1px dashed var(--line)}
+.nf li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.nf li:last-child{border-bottom:0}
+.nf li div{flex:1;font-size:15px;line-height:1.5}.nf li b{font-size:16px;display:block}
+.nf li small{color:var(--sub);font-size:14px}
 .bk{padding:0;overflow:hidden}
 .bk summary{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:56px;padding:0 16px;font-weight:700;font-size:17px;color:var(--on);cursor:pointer;list-style:none}
 .bk summary::-webkit-details-marker{display:none}
@@ -373,7 +383,7 @@ const TRIP_DATA = {
      {t:'12:25', k:'air', n:'桃園機場第一航廈報到', d:'星宇航空 6 號櫃檯前集合，託運每人一件 23 公斤；行動電源放手提。', map:'桃園國際機場第一航廈'},
      {t:'14:55', k:'air', n:'JX838 飛往名古屋', d:'18:30 抵達中部國際機場（日本時間），機上有晚餐。', map:'中部國際空港'},
      {t:'19:45', k:'hotel', n:'東橫INN 中部國際空港2 入住', d:'放好行李，只帶錢包和手機出門。', map:'東横INN中部国際空港2', mv:{m:'walk', min:7, dist:'約 500m', note:'入境後從航廈走過去'}},
-     {t:'20:30', k:'food', n:'山内農場 常滑站前店', d:'車站旁的炭烤雞居酒屋，平板點餐有中文。', cui:'居酒屋・炭烤雞', dish:'炭火燒雞、九州沙瓦', bud:'¥2,500–3,500／人', book:'不需訂位', map:'山内農場 常滑駅前店',
+     {t:'20:30', k:'food', n:'山内農場 常滑站前店', near:['常滑站', '常滑'], d:'車站旁的炭烤雞居酒屋，平板點餐有中文。', cui:'居酒屋・炭烤雞', dish:'炭火燒雞、九州沙瓦', bud:'¥2,500–3,500／人', book:'不需訂位', map:'山内農場 常滑駅前店',
       mv:{m:'train', line:'名鐵 特急（一般車廂）', from:'中部國際空港', to:'常滑', min:5, walk:2, note:'20:17 發車；備用 20:22 準急。不要搭 μSKY（全車指定席）'}},
      {t:'22:28', k:'hotel', n:'搭車回飯店', d:'末班車 23:23 急行，別玩太晚。', map:'中部国際空港駅',
       mv:{m:'train', line:'名鐵 準急', from:'常滑', to:'中部國際空港', min:5, walk:7, note:'備用 22:32 特急'}}
@@ -383,28 +393,28 @@ const TRIP_DATA = {
     w:{ic:'snow', hi:4, lo:-4, rain:50, wear:'白川鄉可能積雪：防滑鞋、手套、毛帽、圍巾都要帶，內搭發熱衣兩層', demo:true},
     sun:[
      {t:'上午', k:'spot', n:'國寶 犬山城', d:'日本現存最古老的木造天守，登頂可眺望木曾川。', stay:'約 1 小時', must:true, map:'犬山城', mv:{m:'bus', line:'跟團遊覽車', min:60}},
-     {t:'上午', k:'spot', n:'城下町・三光稻荷神社', d:'老街邊走邊吃，神社可洗錢祈求財運。午餐團體定食或代金 1,500 日圓自理。', stay:'約 1.5 小時', map:'三光稲荷神社', mv:{m:'walk', min:10, dist:'約 700m'}},
-     {t:'下午', k:'spot', n:'世界遺產 白川鄉合掌村', d:'冬季雪景最美，展望台可拍全景。', stay:'約 1.5 小時', must:true, map:'白川郷 荻町合掌集落', mv:{m:'bus', line:'跟團遊覽車', min:120}},
+     {t:'上午', k:'spot', n:'城下町・三光稻荷神社', d:'老街邊走邊吃，神社可洗錢祈求財運。午餐團體定食或代金 1,500 日圓自理。', stay:'約 1.5 小時', eat:'恋小町だんご（茶處くらや，彩色糰子，11:00–17:00，週二休）、山田五平餅（糰子形五平餅，11:00–16:30）、本町茶寮「7 種田樂＋犬山茶」（11:00–17:00，週四休）。這裡不能邊走邊吃，在店前或長椅吃完再走', buy:'三光稻荷粉紅愛心繪馬、御守，犬山茶', map:'三光稲荷神社', mv:{m:'walk', min:10, dist:'約 700m'}},
+     {t:'下午', k:'spot', n:'世界遺產 白川鄉合掌村', d:'冬季雪景最美，展望台可拍全景。', stay:'約 1.5 小時', must:true, eat:'喫茶 落人（合掌屋咖啡，自選杯子，紅豆湯可續）、たこやき結 章魚燒、飛驒牛可樂餅、五平餅／味噌田樂', buy:'あずさ屋 どぶろく酒蒸金鍔（有酒香）、白川鄉濃厚起司蛋糕「結」、白川村木耳', map:'白川郷 荻町合掌集落', mv:{m:'bus', line:'跟團遊覽車', min:120}},
      {t:'18:30', k:'hotel', n:'飛驒 HOTEL PLAZA 晚餐', d:'飯店自助餐或會席料理。', map:'ひだホテルプラザ', mv:{m:'bus', line:'跟團遊覽車', min:50}},
      {t:'20:00', k:'spot', n:'宮川・上三之町夜散步', d:'店家已關，但古街燈光安靜，適合拍照。', stay:'約 30 分', map:'上三之町', mv:{m:'walk', min:12, dist:'約 900m'}},
-     {t:'20:30', k:'food', n:'味平 Aji-hei', d:'在地居酒屋，備案：三百両、甚五郎拉麵、酒吧 Purple Plus。', cui:'居酒屋', dish:'飛驒牛、雞肉丸、地酒', bud:'¥3,000–4,000／人', book:'不需訂位；收小菜費約 ¥300–500', map:'味平 高山', mv:{m:'walk', min:8, dist:'約 600m'}},
+     {t:'20:30', k:'food', n:'味平 Aji-hei', near:['高山站', '上三之町', '高山'], d:'在地居酒屋，備案：三百両、甚五郎拉麵、酒吧 Purple Plus。', cui:'居酒屋', dish:'飛驒牛、雞肉丸、地酒', bud:'¥3,000–4,000／人', book:'不需訂位；收小菜費約 ¥300–500', map:'味平 高山', mv:{m:'walk', min:8, dist:'約 600m'}},
      {t:'22:30', k:'hotel', n:'回飯店泡溫泉', d:'晚上可能零度以下，路面小心結冰。', map:'ひだホテルプラザ', mv:{m:'walk', min:5, dist:'約 400m'}}
     ],
     rain:[
      {t:'白天', k:'spot', n:'跟團行程照常', d:'犬山城、三光稻荷神社、白川鄉都照常前往，帶摺疊傘、穿防水鞋。', map:'白川郷 荻町合掌集落'},
      {t:'18:30', k:'hotel', n:'飛驒 HOTEL PLAZA 晚餐', d:'飯店自助餐或會席料理。', map:'ひだホテルプラザ', mv:{m:'bus', line:'跟團遊覽車', min:50}},
-     {t:'20:00', k:'food', n:'味平 Aji-hei', d:'跳過夜散步，直接去最近的居酒屋。', cui:'居酒屋', dish:'飛驒牛、雞肉丸、地酒', bud:'¥3,000–4,000／人', book:'不需訂位', map:'味平 高山', mv:{m:'walk', min:5, dist:'約 400m'}},
+     {t:'20:00', k:'food', n:'味平 Aji-hei', near:['高山站', '上三之町', '高山'], d:'跳過夜散步，直接去最近的居酒屋。', cui:'居酒屋', dish:'飛驒牛、雞肉丸、地酒', bud:'¥3,000–4,000／人', book:'不需訂位', map:'味平 高山', mv:{m:'walk', min:5, dist:'約 400m'}},
      {t:'21:30', k:'hotel', n:'回飯店泡溫泉', d:'早點休息，明早宮川朝市。', map:'ひだホテルプラザ', mv:{m:'walk', min:5, dist:'約 400m'}}
     ]},
    {date:'2026-12-24', dow:'四', title:'高山朝市・熱田神宮・平安夜手羽先', hotel:2, areas:['高山朝市・老街','錦','榮'],
     w:{ic:'cloud', hi:6, lo:-2, rain:40, wear:'早上高山很冷，穿厚外套；下午到名古屋回暖，洋蔥式穿搭', demo:true},
     sun:[
-     {t:'早上', k:'spot', n:'宮川朝市', d:'日本三大朝市，可買漬物、味噌、小吃。', stay:'約 40 分', must:true, map:'宮川朝市'},
-     {t:'上午', k:'spot', n:'上三之町・高山陣屋', d:'江戶老街與陣屋入內參觀，午餐飛驒牛（豚）風味餐。', stay:'約 2 小時', map:'高山陣屋', mv:{m:'walk', min:10, dist:'約 700m'}},
+     {t:'早上', k:'spot', n:'宮川朝市', near:['高山朝市・老街'], d:'日本三大朝市，可買漬物、味噌、小吃。', stay:'約 40 分', must:true, eat:'おわら玉天（蛋白甜點）、攤位現烤小吃', buy:'赤蕪漬物、朴葉味噌、飛驒味噌、猴寶寶（さるぼぼ）。冬季 08:00–12:00，只收現金', map:'宮川朝市'},
+     {t:'上午', k:'spot', n:'上三之町・高山陣屋', d:'江戶老街與陣屋入內參觀，午餐飛驒牛（豚）風味餐。', stay:'約 2 小時', eat:'飛驒こって牛 飛驒牛握壽司（2 貫 ¥600 起，常排隊先去）、陣屋だんご 醬油口味糰子（9:00–15:00，賣完就收）、じゅげむ 飛驒牛串燒', buy:'酒藏試飲（原田酒造「山車」等）、猴寶寶、朴葉味噌、赤蕪漬物', map:'高山陣屋', mv:{m:'walk', min:10, dist:'約 700m'}},
      {t:'下午', k:'shop', n:'免稅店', d:'團體安排的購物點。', goods:'藥妝、零食', tax:'11 月起改為出境退稅制', hrs:'依團體安排', map:'', mv:{m:'bus', line:'跟團遊覽車', min:150}},
-     {t:'傍晚', k:'spot', n:'熱田神宮', d:'供奉草薙神劍，日本三大神宮之一。', stay:'約 40 分', must:true, map:'熱田神宮', mv:{m:'bus', line:'跟團遊覽車', min:20}},
+     {t:'傍晚', k:'spot', n:'熱田神宮', d:'供奉草薙神劍，日本三大神宮之一。', stay:'約 40 分', must:true, eat:'宮きしめん 神宮店（境內，名古屋扁麵，16:30 最後點餐，傍晚到可能來不及）', buy:'きよめ餅（熱田名物麻糬，總本家 8:30–18:30 在神宮前站旁，10 入約 ¥1,500）、熱田神宮御守', map:'熱田神宮', mv:{m:'bus', line:'跟團遊覽車', min:20}},
      {t:'晚上', k:'hotel', n:'涮涮鍋晚餐 → VESSEL INN 榮駅前', d:'團體晚餐後入住。', map:'ベッセルイン栄駅前', mv:{m:'bus', line:'跟團遊覽車', min:20}},
-     {t:'20:30', k:'food', n:'世界の山ちゃん 錦三大津店', d:'平安夜續攤，就在飯店對面，胡椒雞翅配啤酒。可在 Google 地圖上訂位。', cui:'居酒屋・手羽先', dish:'幻の手羽先、雞皮、大蒜炒飯', bud:'¥2,500–3,500／人', book:'建議訂位 052-971-2276（Google 地圖可訂）', map:'世界の山ちゃん 錦三大津店',
+     {t:'20:30', k:'food', n:'世界の山ちゃん 錦三大津店', near:['錦', '榮'], d:'平安夜續攤，就在飯店對面，胡椒雞翅配啤酒。可在 Google 地圖上訂位。', cui:'居酒屋・手羽先', dish:'幻の手羽先、雞皮、大蒜炒飯', bud:'¥2,500–3,500／人', book:'建議訂位 052-971-2276（Google 地圖可訂）', map:'世界の山ちゃん 錦三大津店',
       mv:{m:'walk', min:2, dist:'約 100m'}},
      {t:'22:00', k:'shop', n:'松本清 錦3丁目（エフジー久屋ビル）', d:'就在山ちゃん隔壁，先掃藥妝。', goods:'藥妝、保養品、常備藥', tax:'滿 ¥5,000 可辦退稅，出境時在機場確認', hrs:'09:00–22:30', map:'マツモトキヨシ 錦3丁目 エフジー久屋ビル', mv:{m:'walk', min:1, dist:'約 50m'}},
      {t:'22:30', k:'spot', n:'平安夜散步：電視塔・綠洲21', d:'電視塔和久屋大通公園晚上點燈；綠洲21 屋頂 21:00 關閉，只能在地面拍。', stay:'約 20 分', map:'中部電力 MIRAI TOWER', mv:{m:'walk', min:4, dist:'約 300m'}},
@@ -420,12 +430,12 @@ const TRIP_DATA = {
       mv:{m:'train', line:'地鐵東山線', from:'榮', to:'名古屋', min:5, walk:8}},
      {t:'09:00', k:'spot', n:'Nana-chan 人偶・地下街', d:'名鐵百貨前的巨型人偶，再逛 ESCA、Unimall 等百貨開門。', stay:'約 50 分', map:'ナナちゃん人形', mv:{m:'walk', min:10, dist:'約 800m'}},
      {t:'10:00', k:'shop', n:'Takashimaya Gate Tower Mall・名古屋站百貨', d:'百貨一開門就進，由下往上逛：2F Le Labo（香水）→ 3F TOMORROWLAND、EDIFICE / IENA（男女裝）、Anook（耳環配件）→ 4F Spick & Span、Le Talon（女鞋）、JOURNAL STANDARD、Barbour、Dr. Martens、TEN（飾品）→ 5F Ungrid、RANDA（女鞋）、SLY、@cosme → 7F atmos（球鞋）。男裝也可改逛名鐵百貨男士館。', goods:'衣服、耳環、鞋子、香水（Longchamp 在下午的榮三越）', tax:'同店同日滿 ¥5,000（未稅）可退稅，需護照', hrs:'10:00–20:00（Gate Tower 部分到 21:00）', map:'タカシマヤ ゲートタワーモール', mv:{m:'walk', min:5, dist:'約 300m'}},
-     {t:'11:00', k:'food', n:'矢場とん 名古屋駅三井ビル北館店', d:'地下街直通，比較不用排。', cui:'味噌豬排', dish:'草鞋豬排定食（味噌／醬汁各半）', bud:'¥1,800–2,500／人', book:'不需訂位', map:'矢場とん 名古屋駅三井ビル北館店', mv:{m:'walk', min:5, dist:'地下街約 350m'}},
+     {t:'11:00', k:'food', n:'矢場とん 名古屋駅三井ビル北館店', near:['名古屋站'], d:'地下街直通，比較不用排。', cui:'味噌豬排', dish:'草鞋豬排定食（味噌／醬汁各半）', bud:'¥1,800–2,500／人', book:'不需訂位', map:'矢場とん 名古屋駅三井ビル北館店', mv:{m:'walk', min:5, dist:'地下街約 350m'}},
      {t:'12:15', k:'spot', n:'綠洲21・水之宇宙船', d:'就在飯店旁，上屋頂的玻璃水池步道拍電視塔。', stay:'約 30 分', must:true, map:'オアシス21', mv:{m:'train', line:'地鐵東山線', from:'名古屋', to:'榮', min:5, walk:3}},
      {t:'12:45', k:'shop', n:'RAYARD 久屋大通公園', d:'電視塔下的公園商場，服飾、雜貨、咖啡沿著公園一路逛。', goods:'服飾、雜貨、戶外品牌', tax:'出境時機場海關確認後退稅', hrs:'約 10:00–20:00（依店家）', map:'RAYARD Hisaya-odori Park', mv:{m:'walk', min:3, dist:'約 200m'}},
      {t:'13:30', k:'shop', n:'名古屋榮三越・中日大樓', d:'三越 1F：Longchamp（包包）、化妝品香水櫃 → 3F：女裝、女鞋、飾品混搭的選物樓層。對面中日大樓 2F：mont-bell。附近還有 ZARA、Nike、ABC-MART、THE NORTH FACE+（LACHIC）、無印良品（丸榮 Galleria）。', goods:'Longchamp、香水、女裝女鞋、戶外服飾', tax:'三越 9F 有退稅櫃台；出境時機場海關確認', hrs:'三越 B2–3F 10:00–20:00、4F 以上到 19:00；mont-bell 10:00–20:00', map:'名古屋栄三越', mv:{m:'walk', min:8, dist:'約 600m'}},
      {t:'14:30', k:'etc', n:'柏青哥 King Kanko 千榮住吉店', d:'連打約 5 小時。只收現金，19:40 前換獎品並到店外兌換處換現金。', stay:'約 5 小時', map:'キング観光サウザンド栄住吉店', mv:{m:'walk', min:10, dist:'約 750m'}},
-     {t:'20:00', k:'food', n:'Moumoutei 燒肉', d:'已預約 2 位，週日公休。', cui:'燒肉・A5 和牛', dish:'和牛套餐、炭烤飛驒牛', bud:'¥6,000–10,000／人', book:'已預約（訂位編號待填）', map:'もうもう亭 名古屋', mv:{m:'walk', min:12, dist:'約 900m'}},
+     {t:'20:00', k:'food', n:'Moumoutei 燒肉', near:['榮', '錦', '伏見'], d:'已預約 2 位，週日公休。', cui:'燒肉・A5 和牛', dish:'和牛套餐、炭烤飛驒牛', bud:'¥6,000–10,000／人', book:'已預約（訂位編號待填）', map:'もうもう亭 名古屋', mv:{m:'walk', min:12, dist:'約 900m'}},
      {t:'21:45', k:'shop', n:'杉藥局 伏見御園店', d:'吃飽散步消化，24 小時營業、評分 4.5，店員很熱心。', goods:'藥妝、保養品、零食', tax:'滿 ¥5,000 可辦退稅', hrs:'24 小時', map:'スギ薬局 伏見御園店', mv:{m:'walk', min:4, dist:'約 300m'}},
      {t:'22:30', k:'shop', n:'唐吉訶德 榮本店（第二輪）', d:'沿廣小路通走回榮，順路補 Day 3 沒買到的東西；就在飯店旁。', goods:'零食、藥妝、伴手禮', tax:'滿 ¥5,000 可辦退稅', hrs:'24 小時', map:'ドン・キホーテ 栄本店', mv:{m:'walk', min:15, dist:'約 1.1km（沿廣小路通）'}},
      {t:'23:30', k:'hotel', n:'回 VESSEL INN', d:'走路約 2 分。', map:'ベッセルイン栄駅前', mv:{m:'walk', min:2, dist:'約 150m'}}
@@ -435,10 +445,10 @@ const TRIP_DATA = {
      {t:'07:40', k:'food', n:'Tsubame Bread & Milk 名駅店（外帶）', d:'只外帶麵包，帶傘排隊。', cui:'天然酵母吐司・外帶', dish:'起司吐司、雞蛋吐司', bud:'¥800–1,500', book:'不需訂位', map:'つばめパン&Milk 名駅店', mv:{m:'train', line:'地鐵東山線', from:'榮', to:'名古屋', min:5, walk:8}},
      {t:'09:00', k:'shop', n:'名古屋站地下街', d:'ESCA、Unimall、名鐵地下全程不淋雨，跳過柳橋市場。', goods:'雜貨、小吃', tax:'依店家', hrs:'約 10:00 起', map:'エスカ地下街', mv:{m:'walk', min:8, dist:'約 600m'}},
      {t:'10:00', k:'shop', n:'名古屋站百貨', d:'JR 高島屋＋Gate Tower、近鐵 Pass\'e、鬼塚虎。', goods:'服飾、鞋款', tax:'同店同日滿 ¥5,000 可退稅', hrs:'約 10:00–20:00', map:'ジェイアール名古屋タカシマヤ', mv:{m:'walk', min:3, dist:'地下連通'}},
-     {t:'11:00', k:'food', n:'矢場とん 名古屋駅三井ビル北館店', d:'地下街直通。', cui:'味噌豬排', dish:'草鞋豬排定食', bud:'¥1,800–2,500／人', book:'不需訂位', map:'矢場とん 名古屋駅三井ビル北館店', mv:{m:'walk', min:5, dist:'地下街'}},
+     {t:'11:00', k:'food', n:'矢場とん 名古屋駅三井ビル北館店', near:['名古屋站'], d:'地下街直通。', cui:'味噌豬排', dish:'草鞋豬排定食', bud:'¥1,800–2,500／人', book:'不需訂位', map:'矢場とん 名古屋駅三井ビル北館店', mv:{m:'walk', min:5, dist:'地下街'}},
      {t:'12:15', k:'shop', n:'綠洲21 地下・榮地下街・三越', d:'綠洲21 與榮站地下相連，雨天屋頂水之宇宙船可略過；再走地下街到三越、松坂屋。', goods:'服飾、伴手禮', tax:'出境退稅', hrs:'約 10:00–20:00', map:'オアシス21', mv:{m:'train', line:'地鐵東山線', from:'名古屋', to:'榮', min:5}},
      {t:'14:30', k:'etc', n:'柏青哥 King Kanko 千榮住吉店', d:'連打約 5 小時，19:40 前換現金。', stay:'約 5 小時', map:'キング観光サウザンド栄住吉店', mv:{m:'walk', min:10, dist:'約 750m（帶傘）'}},
-     {t:'20:00', k:'food', n:'Moumoutei 燒肉', d:'已預約 2 位。', cui:'燒肉・A5 和牛', dish:'和牛套餐', bud:'¥6,000–10,000／人', book:'已預約（訂位編號待填）', map:'もうもう亭 名古屋', mv:{m:'train', line:'地鐵東山線', from:'榮', to:'伏見', min:2, walk:6, note:'從住吉店先走回榮站'}},
+     {t:'20:00', k:'food', n:'Moumoutei 燒肉', near:['榮', '錦', '伏見'], d:'已預約 2 位。', cui:'燒肉・A5 和牛', dish:'和牛套餐', bud:'¥6,000–10,000／人', book:'已預約（訂位編號待填）', map:'もうもう亭 名古屋', mv:{m:'train', line:'地鐵東山線', from:'榮', to:'伏見', min:2, walk:6, note:'從住吉店先走回榮站'}},
      {t:'21:45', k:'shop', n:'杉藥局 伏見御園店', d:'24 小時營業，吃飽順路逛藥妝。', goods:'藥妝、保養品', tax:'滿 ¥5,000 可辦退稅', hrs:'24 小時', map:'スギ薬局 伏見御園店', mv:{m:'walk', min:4, dist:'約 300m'}},
      {t:'22:30', k:'shop', n:'唐吉訶德 榮本店（第二輪）', d:'雨天搭地鐵回榮，從 1 號出口出來就到。', goods:'零食、藥妝、伴手禮', tax:'滿 ¥5,000 可辦退稅', hrs:'24 小時', map:'ドン・キホーテ 栄本店', mv:{m:'train', line:'地鐵東山線', from:'伏見', to:'榮', min:2, walk:3}},
      {t:'23:30', k:'hotel', n:'回 VESSEL INN', d:'走路約 2 分。', map:'ベッセルイン栄駅前', mv:{m:'walk', min:2, dist:'約 150m'}}
@@ -448,11 +458,11 @@ const TRIP_DATA = {
     sun:[
      {t:'07:00', k:'hotel', n:'飯店早餐', d:'VESSEL INN 自助早餐，吃完回房收行李。', map:'ベッセルイン栄駅前'},
      {t:'07:45', k:'hotel', n:'退房・寄放行李', d:'行李寄放 VESSEL INN 櫃台。', map:'ベッセルイン栄駅前', mv:{m:'walk', min:1, dist:'館內'}},
-     {t:'08:00', k:'food', n:'コンパル 大須本店（喝咖啡）', d:'吃過飯店早餐，這裡只喝咖啡、兩人分一份炸蝦三明治嚐鮮。營業時間出發前再確認。', cui:'名古屋老派喫茶', dish:'炸蝦三明治、咖啡', bud:'¥800–1,200／人', book:'不需訂位', map:'コンパル 大須本店', mv:{m:'train', line:'地鐵名城線', from:'榮', to:'上前津', min:3, walk:5}},
+     {t:'08:00', k:'food', n:'コンパル 大須本店（喝咖啡）', near:['大須'], d:'吃過飯店早餐，這裡只喝咖啡、兩人分一份炸蝦三明治嚐鮮。營業時間出發前再確認。', cui:'名古屋老派喫茶', dish:'炸蝦三明治、咖啡', bud:'¥800–1,200／人', book:'不需訂位', map:'コンパル 大須本店', mv:{m:'train', line:'地鐵名城線', from:'榮', to:'上前津', min:3, walk:5}},
      {t:'09:00', k:'spot', n:'大須觀音', d:'日本三大觀音之一，早上人少好拍照。', stay:'約 30 分', must:true, map:'大須観音', mv:{m:'walk', min:8, dist:'約 600m'}},
      {t:'09:50', k:'etc', n:'蓬莱軒拿號碼牌', d:'松坂屋「南館」10F，指定 11:00 入座。', map:'あつた蓬莱軒 松坂屋店', mv:{m:'walk', min:12, dist:'約 900m'}},
      {t:'10:15', k:'shop', n:'大須商店街（或 PARCO）', d:'古著、烤飯糰おにまる、五平餅；商店街有遮雨棚。想逛品牌的話改去矢場町的名古屋 PARCO（10:00 開）：東館 2F 寶可夢中心、FREAK\'S STORE、MIZUNO，西館 1F NUBIAN、STUDIOUS MENS、Buly 香水；隔壁松坂屋南館有 Longchamp、本館 B1 赤福茶屋，Qu\'il fait bon 水果塔也在附近。', goods:'古著、小吃', tax:'部分店家可退稅', hrs:'約 10:00–20:00', map:'大須商店街', mv:{m:'walk', min:10, dist:'約 800m'}},
-     {t:'11:00', k:'food', n:'あつた蓬莱軒 松坂屋店', d:'鰻魚飯三吃創始老店，週二公休。', cui:'鰻魚飯', dish:'ひつまぶし（鰻魚飯三吃）', bud:'¥5,000–6,500／人', book:'號碼牌制（09:50 先拿）', map:'あつた蓬莱軒 松坂屋店', mv:{m:'walk', min:10, dist:'約 800m'}},
+     {t:'11:00', k:'food', n:'あつた蓬莱軒 松坂屋店', near:['矢場町', '榮'], d:'鰻魚飯三吃創始老店，週二公休。', cui:'鰻魚飯', dish:'ひつまぶし（鰻魚飯三吃）', bud:'¥5,000–6,500／人', book:'號碼牌制（09:50 先拿）', map:'あつた蓬莱軒 松坂屋店', mv:{m:'walk', min:10, dist:'約 800m'}},
      {t:'11:45', k:'etc', n:'柏青哥 King Kanko 千榮若宮大通店', d:'打 3 小時，14:40 收手換現金。', stay:'約 3 小時', map:'キング観光サウザンド栄若宮大通店', mv:{m:'walk', min:10, dist:'約 750m'}},
      {t:'14:40', k:'hotel', n:'回飯店拿行李・集合', d:'依導遊公布的集合時間調整。', map:'ベッセルイン栄駅前', mv:{m:'walk', min:15, dist:'約 1.2km'}},
      {t:'19:40', k:'air', n:'JX839 回台灣', d:'機場報到後先過海關確認退稅商品，再託運行李。22:15 抵達桃園（台灣時間）。', map:'中部国際空港', mv:{m:'bus', line:'團體巴士', min:50}}
@@ -460,12 +470,12 @@ const TRIP_DATA = {
     rain:[
      {t:'07:00', k:'hotel', n:'飯店早餐', d:'VESSEL INN 自助早餐，吃完回房收行李。', map:'ベッセルイン栄駅前'},
      {t:'07:45', k:'hotel', n:'退房・寄放行李', d:'行李寄放 VESSEL INN 櫃台。', map:'ベッセルイン栄駅前', mv:{m:'walk', min:1, dist:'館內'}},
-     {t:'08:00', k:'food', n:'コンパル 大須本店（喝咖啡）', d:'喝咖啡、分一份炸蝦三明治。', cui:'喫茶', dish:'炸蝦三明治', bud:'¥800–1,200／人', book:'不需訂位', map:'コンパル 大須本店', mv:{m:'train', line:'地鐵名城線', from:'榮', to:'上前津', min:3, walk:5}},
+     {t:'08:00', k:'food', n:'コンパル 大須本店（喝咖啡）', near:['大須'], d:'喝咖啡、分一份炸蝦三明治。', cui:'喫茶', dish:'炸蝦三明治', bud:'¥800–1,200／人', book:'不需訂位', map:'コンパル 大須本店', mv:{m:'train', line:'地鐵名城線', from:'榮', to:'上前津', min:3, walk:5}},
      {t:'09:00', k:'spot', n:'大須觀音', d:'參拜就好，雨天不久留。', stay:'約 20 分', must:true, map:'大須観音', mv:{m:'walk', min:8, dist:'約 600m'}},
      {t:'09:30', k:'shop', n:'大須商店街', d:'有遮雨棚，先逛。', goods:'古著、小吃', tax:'部分店家可退稅', hrs:'約 10:00–20:00', map:'大須商店街', mv:{m:'walk', min:3, dist:'約 200m'}},
      {t:'10:00', k:'etc', n:'蓬莱軒拿號碼牌', d:'松坂屋南館 10F。', map:'あつた蓬莱軒 松坂屋店', mv:{m:'train', line:'地鐵名城線', from:'上前津', to:'矢場町', min:2, walk:2, note:'矢場町站與松坂屋地下直通'}},
      {t:'10:15', k:'shop', n:'松坂屋・地下美食街', d:'待在館內逛到 11:00，順便買伴手禮。', goods:'蝦仙貝、外郎、千なり', tax:'出境退稅', hrs:'10:00–20:00', map:'松坂屋名古屋店'},
-     {t:'11:00', k:'food', n:'あつた蓬莱軒 松坂屋店', d:'鰻魚飯三吃。', cui:'鰻魚飯', dish:'ひつまぶし', bud:'¥5,000–6,500／人', book:'號碼牌制', map:'あつた蓬莱軒 松坂屋店'},
+     {t:'11:00', k:'food', n:'あつた蓬莱軒 松坂屋店', near:['矢場町', '榮'], d:'鰻魚飯三吃。', cui:'鰻魚飯', dish:'ひつまぶし', bud:'¥5,000–6,500／人', book:'號碼牌制', map:'あつた蓬莱軒 松坂屋店'},
      {t:'11:45', k:'etc', n:'柏青哥 King Kanko 千榮若宮大通店', d:'打 3 小時，14:40 收手。', stay:'約 3 小時', map:'キング観光サウザンド栄若宮大通店', mv:{m:'walk', min:10, dist:'約 750m（帶傘）'}},
      {t:'14:40', k:'hotel', n:'回飯店拿行李・集合', d:'雨天搭地鐵。', map:'ベッセルイン栄駅前', mv:{m:'train', line:'地鐵名城線', from:'矢場町', to:'榮', min:2, walk:5}},
      {t:'19:40', k:'air', n:'JX839 回台灣', d:'22:15 抵達桃園。', map:'中部国際空港', mv:{m:'bus', line:'團體巴士', min:50}}
@@ -703,7 +713,7 @@ const mvHTML = mv => {
 };
 const rowsHTML = x => {
   const r = [];
-  if (x.k === 'spot' || x.k === 'etc') x.stay && r.push(['停留', x.stay]);
+  if (x.k === 'spot' || x.k === 'etc') { x.stay && r.push(['停留', x.stay]); x.eat && r.push(['必吃', x.eat]); x.buy && r.push(['必買', x.buy]); }
   if (x.k === 'food') r.push(['料理', x.cui], ['招牌', x.dish], ['預算', x.bud], ['訂位', x.book]);
   if (x.k === 'shop') r.push(['推薦', x.goods], ['退稅', x.tax], ['營業', x.hrs]);
   return r.length ? `<dl>${r.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>` : '';
@@ -711,6 +721,12 @@ const rowsHTML = x => {
 const renderDayBtns = () => {
   $('#dayBtns').innerHTML = D.days.map((d, i) => `<button data-day="${i}" aria-pressed="${i === st.day}"><b>${d.date.slice(5).replace('-', '/')}</b><span>週${d.dow}・Day ${i + 1}</span></button>`).join('');
   $$('[data-day]').forEach(b => b.addEventListener('click', () => { st.day = +b.dataset.day; renderDay(); b.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'}) }));
+};
+const pool = () => [...D.backups.flatMap(g => g.items), ...D.saved[0].items].filter((x, i, a) => a.findIndex(y => y.n === x.n) === i);
+const nearHTML = x => {
+  if (!x.near) return '';
+  const l = pool().filter(y => x.near.includes(y.area)).sort((a, b) => x.near.indexOf(a.area) - x.near.indexOf(b.area));
+  return l.length ? `<details class="nf"><summary>🍜 附近備用美食<span>${l.length} 間・${esc(x.near.join('、'))}</span></summary><ul>${l.map(y => `<li><div><b>${esc(y.n)}</b>${esc(y.note)}<br><small>${esc(y.area)}</small></div><a class="mbtn" href="${mapURL(y.q || y.n)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`).join('')}</ul></details>` : '';
 };
 const renderDay = () => {
   const d = D.days[st.day], h = D.hotels[d.hotel];
@@ -726,7 +742,7 @@ const renderDay = () => {
     const key = d.date + ':' + x.n, isD = !!done[key];
     return `${i ? mvHTML(x.mv) : ''}<article class="card it ${kCls[x.k] || 'k-none'}${isD ? ' is-done' : ''}" style="--i:${i}">
      <div class="hd"><span class="tm">${esc(x.t)}</span><span class="tag">${kName[x.k]}</span>${x.must ? '<span class="tag must">必去</span>' : ''}</div>
-     <h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>${rowsHTML(x)}
+     <h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>${rowsHTML(x)}${nearHTML(x)}
      <div class="act"><button class="done" data-key="${esc(key)}" aria-pressed="${isD}">${ic('chk')}${isD ? '已完成' : '標記完成'}</button>${x.map ? `<a class="mbtn" href="${mapURL(x.map)}" target="_blank" rel="noopener">${ic('pin')}地圖</a>` : ''}</div>
     </article>`;
   }).join('');
@@ -735,9 +751,7 @@ const renderDay = () => {
     const card = b.closest('.it'); card.classList.toggle('is-done', !!done[k]); card.style.animation = 'none';
     b.setAttribute('aria-pressed', !!done[k]); b.innerHTML = ic('chk') + (done[k] ? '已完成' : '標記完成');
   }));
-  const pool = [...D.backups.flatMap(g => g.items), ...D.saved[0].items].filter((x, i, a) => a.findIndex(y => y.n === x.n) === i);
-  const near = pool.filter(x => d.areas.includes(x.area));
-  $('#near').innerHTML = near.length ? `<details class="card bk"><summary>附近備用美食<span>${near.length} 間・${d.areas.join('、')}</span></summary><ul>${d.areas.map(a => near.filter(x => x.area === a).map(x => `<li><div><b>${esc(x.n)}</b>${esc(x.note)}<br><small>${esc(a)}</small></div><a class="mbtn" href="${mapURL(x.q || x.n)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`).join('')).join('')}</ul></details>` : '';
+  $('#near').innerHTML = '';
   renderExp();
 };
 $$('[data-mode]').forEach(b => b.addEventListener('click', () => { st.mode = b.dataset.mode; renderDay() }));
