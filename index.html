@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>名古屋北陸旅程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 日系旅遊手帳，柔和、清爽，像手寫小冊子
+   IDEA: 一本隨身的旅行手帳＋登機證，翻頁就是切換分類
+   PICTURE: 名古屋城金鯱、電視塔、紅燈籠、手羽先熱氣、堀川水波
+   COLOUR and TYPE: 博多藍為主、燈籠黃與明太子紅點綴；Noto Sans TC
+   LAYOUT: 手機單欄，卡片堆疊；桌機置中 520px */
+:root{color-scheme:light dark;
+--navy:#23406B;--red:#D9482F;--yel:#F2B441;--pink:#E58FA6;--pine:#2F7D6B;--sky:#7FB9D6;
+--bg:light-dark(#EEF4F3,#0F1A24);--card:light-dark(#FFFFFF,#16263A);--ink:light-dark(#1E2A38,#E8EEF3);--sub:light-dark(#566475,#A9B7C6);
+--line:light-dark(#23406B,#7FB9D6);--on:light-dark(#23406B,#7FB9D6);--onink:light-dark(#FFFFFF,#0F1A24);
+--kspot:light-dark(#E2F0F7,#1B3446);--kfood:light-dark(#FCEFD2,#3A2F17);--kshop:light-dark(#FAE3EA,#3A2230);--knone:light-dark(#F2F4F6,#1D2A38);
+--skyf:light-dark(#D7EAF3,#1A2C42);--hill:light-dark(#BFD9CF,#20394A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px 48px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px}
+h1,h2,h3{margin:0;line-height:1.3}button,input{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.demo{display:inline-block;font-size:13px;font-weight:500;color:var(--red);border:1px solid var(--red);border-radius:999px;padding:0 8px;line-height:1.6;vertical-align:2px}
+.ico{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.back{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:24px;border:1.5px solid var(--line);border-radius:16px;background:transparent;font-weight:700;color:var(--on);cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-chk" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V6M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 10h12M9 20l-2 2M15 20l2 2M9 14h.01M15 14h.01"/></symbol>
+<symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-5 2 2v3M8 13l2-4 3-1 2 3 3 1M10 9l-2 4"/></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M7 20v-3M17 20v-3"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 15l-8-4V5a1.5 1.5 0 0 0-3 0v6l-8 4v2l8-2v4l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-4l8 2z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 18z"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 15zM8 19h.01M12 21h.01M16 19h.01"/></symbol>
+<symbol id="i-pcloud" viewBox="0 0 24 24"><path d="M8 4v1M3.5 8.5h1M5 5l.8.8M12.5 7a4 4 0 0 0-7.6 2.5M8 19h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.2A3 3 0 0 0 8 19z"/></symbol>
+<symbol id="i-umb" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0zM12 12v7a2 2 0 0 1-4 0"/></symbol>
+<symbol id="i-yen" viewBox="0 0 24 24"><path d="M6 3l6 8 6-8M12 11v10M7 13h10M7 17h10"/></symbol>
+<symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8S10 3 7.5 4.5 9 8 12 8zm0 0s2-5 4.5-3.5S15 8 12 8"/></symbol>
+</svg>
+
+<div class="wrap">
+
+<style>
+.hero{padding:0;overflow:hidden}
+.hero svg{display:block;width:100%;height:auto}
+.hero .txt{padding:16px 16px 18px;border-top:1.5px solid var(--line)}
+.hero h1{font-size:clamp(28px,8vw,36px);font-weight:900;color:var(--on);text-wrap:balance}
+.hero .dates{color:var(--sub);font-size:16px;margin-top:2px}
+.cd{margin-top:14px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cd .big{font-size:clamp(34px,11vw,48px);font-weight:900;color:var(--red);line-height:1}
+.cd .lbl{font-weight:700}
+.cd .nx{width:100%;color:var(--sub);font-size:16px}
+.f-sky{fill:var(--skyf)}.f-hill{fill:var(--hill)}.f-navy{fill:var(--navy)}.f-red{fill:var(--red)}.f-yel{fill:var(--yel)}.f-pine{fill:var(--pine)}.f-pink{fill:var(--pink)}.f-sk{fill:var(--sky)}.f-w{fill:light-dark(#fff,#E8EEF3)}.f-stone{fill:light-dark(#8EA3B5,#4A6076)}
+.s-navy{stroke:var(--navy)}.s-w{stroke:light-dark(#fff,#cfe3ee)}
+.lantern{transform-origin:62px 22px;animation:sway 4s ease-in-out infinite}
+.steam path{animation:rise 3.2s ease-in-out infinite;opacity:.8}.steam path:nth-child(2){animation-delay:1s}.steam path:nth-child(3){animation-delay:2s}
+.wave{animation:drift 6s linear infinite}
+.glint{animation:glint 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes rise{0%{transform:translateY(4px);opacity:0}40%{opacity:.85}100%{transform:translateY(-10px);opacity:0}}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-40px)}}
+@keyframes glint{0%,80%,100%{opacity:0}88%{opacity:1}}
+</style>
+<header class="card hero" id="top">
+<svg viewBox="0 0 400 230" role="img" aria-label="名古屋城、電視塔、紅燈籠與堀川的插畫">
+ <rect class="f-sky" width="400" height="230"/>
+ <circle class="f-yel" cx="330" cy="44" r="18"/>
+ <path class="f-hill" d="M0 160 Q70 128 140 150 T280 142 T400 150 V230 H0Z"/>
+ <!-- 名古屋電視塔 -->
+ <g>
+  <path class="f-navy" d="M92 166 L100 70 L106 70 L114 166 Z"/>
+  <rect class="f-red" x="94" y="92" width="18" height="8" rx="2"/>
+  <rect class="f-w" x="96" y="94" width="14" height="4"/>
+  <rect class="f-navy" x="101" y="52" width="4" height="20"/>
+  <path class="s-w" d="M98 120h10M97 140h12" stroke-width="1.5"/>
+ </g>
+ <!-- 名古屋城 -->
+ <g>
+  <path class="f-stone" d="M196 168 L206 132 L298 132 L308 168 Z"/>
+  <rect class="f-w" x="210" y="112" width="84" height="22"/>
+  <path class="f-pine" d="M200 116 L252 98 L304 116 Z"/>
+  <rect class="f-w" x="220" y="86" width="64" height="18"/>
+  <path class="f-pine" d="M212 90 L252 72 L292 90 Z"/>
+  <rect class="f-w" x="230" y="62" width="44" height="16"/>
+  <path class="f-pine" d="M224 66 L252 48 L280 66 Z"/>
+  <g class="f-navy"><rect x="226" y="118" width="6" height="8"/><rect x="242" y="118" width="6" height="8"/><rect x="258" y="118" width="6" height="8"/><rect x="274" y="118" width="6" height="8"/><rect x="236" y="91" width="5" height="7"/><rect x="250" y="91" width="5" height="7"/><rect x="264" y="91" width="5" height="7"/></g>
+  <path class="f-yel" d="M230 50 q-6 -8 -1 -14 q2 6 7 8 z"/>
+  <path class="f-yel" d="M274 50 q6 -8 1 -14 q-2 6 -7 8 z"/>
+  <circle class="f-w glint" cx="231" cy="41" r="2.5"/><circle class="f-w glint" cx="273" cy="41" r="2.5" style="animation-delay:2.5s"/>
+ </g>
+ <!-- 梅花 -->
+ <g class="f-pink"><circle cx="160" cy="150" r="4"/><circle cx="170" cy="142" r="3"/><circle cx="330" cy="150" r="4"/><circle cx="342" cy="144" r="3"/><circle cx="352" cy="152" r="3.5"/></g>
+ <!-- 堀川 -->
+ <rect class="f-sk" x="0" y="172" width="400" height="58"/>
+ <g class="wave s-w" fill="none" stroke-width="2" stroke-linecap="round">
+  <path d="M0 186 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
+  <path d="M10 206 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
+ </g>
+ <!-- 燈籠 -->
+ <path class="s-navy" d="M0 18 Q62 30 140 14" fill="none" stroke-width="1.5"/>
+ <g class="lantern">
+  <rect class="f-navy" x="58" y="22" width="8" height="5"/>
+  <rect class="f-red" x="48" y="27" width="28" height="36" rx="12"/>
+  <rect class="f-navy" x="58" y="63" width="8" height="5"/>
+  <path class="s-w" d="M52 38h20M52 52h20" stroke-width="1.5"/>
+  <circle class="f-yel" cx="62" cy="45" r="5"/>
+ </g>
+ <!-- 手羽先 -->
+ <g transform="translate(330 196)">
+  <ellipse class="f-w" cx="0" cy="10" rx="40" ry="9"/>
+  <path class="f-red" d="M-26 6 q8 -14 22 -10 q-4 8 -22 10z"/>
+  <path class="f-red" d="M-2 6 q8 -16 24 -10 q-6 9 -24 10z"/>
+  <g class="steam s-w" fill="none" stroke-width="2" stroke-linecap="round">
+   <path d="M-14 -12 q-4 -6 0 -12 t0 -12"/><path d="M0 -14 q-4 -6 0 -12 t0 -12"/><path d="M14 -12 q-4 -6 0 -12 t0 -12"/>
+  </g>
+ </g>
+</svg>
+<div class="txt">
+ <h1>名古屋・北陸 5 日</h1>
+ <div class="dates">2026/12/22（二）– 12/26（六）・2 人</div>
+ <div class="cd" id="cd"></div>
+</div>
+</header>
+
+<style>
+.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.nav button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);font-size:17px;font-weight:700;color:var(--on);cursor:pointer}
+.nav button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+.sec{display:grid;gap:14px}.sec[hidden]{display:none}
+.h2{font-size:22px;font-weight:900;color:var(--on);margin:6px 2px 0}
+</style>
+<nav class="nav" id="nav" aria-label="主選單">
+ <button data-tab="overview" aria-pressed="true"><svg class="ico"><use href="#i-home"/></svg>總覽</button>
+ <button data-tab="days" aria-pressed="false"><svg class="ico"><use href="#i-cal"/></svg>每日行程</button>
+ <button data-tab="prep" aria-pressed="false"><svg class="ico"><use href="#i-chk"/></svg>行前清單</button>
+ <button data-tab="stay" aria-pressed="false"><svg class="ico"><use href="#i-bed"/></svg>住宿速查</button>
+</nav>
+
+<!-- ===== 總覽 ===== -->
+<style>
+.bp{padding:0;overflow:hidden}
+.bp .top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;background:var(--on);color:var(--onink);font-weight:700}
+.bp .top span{font-size:14px;font-weight:500}
+.bp .mid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:16px}
+.bp .code{font-size:clamp(30px,9vw,38px);font-weight:900;line-height:1;color:var(--on)}
+.bp .t{font-size:22px;font-weight:700;white-space:nowrap}
+.bp .ap{font-size:14px;color:var(--sub)}
+.bp .r{text-align:right}
+.bp .dur{text-align:center;font-size:14px;color:var(--sub);white-space:nowrap}
+.bp .dur svg{display:block;margin:0 auto 2px;color:var(--red)}
+.bp .bot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 16px 14px;border-top:1.5px dashed var(--line)}
+.bp .bot b{display:block;font-size:13px;color:var(--sub);font-weight:500}
+.note{font-size:15px;color:var(--sub);margin:0 2px}
+</style>
+<section class="sec" id="overview" data-sec>
+ <h2 class="h2">航班</h2>
+ <div id="flights" style="display:grid;gap:14px"></div>
+ <p class="note">時間皆為當地時間，日本比台灣快 1 小時。</p>
+ <button class="back" data-back><svg class="ico"><use href="#i-home"/></svg>返回主選單</button>
+</section>
+
+<!-- ===== 每日行程 ===== -->
+<style>
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 6px;margin:0 -2px}
+.days button{scroll-snap-align:start;flex:none;width:88px;min-height:72px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;line-height:1.3;padding:8px 4px}
+.days button b{display:block;font-size:18px}
+.days button span{font-size:13px;color:var(--sub)}
+.days button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+.days button[aria-pressed=true] span{color:var(--onink)}
+.sum{position:sticky;top:0;z-index:5;padding:12px 14px;display:grid;gap:8px;box-shadow:0 6px 0 var(--bg)}
+.sum .w{display:flex;align-items:center;gap:10px}
+.sum .w .ico{width:34px;height:34px;color:var(--red)}
+.sum .temp{font-size:20px;font-weight:900;white-space:nowrap}
+.sum .temp small{font-size:15px;color:var(--sub);font-weight:500}
+.sum .wear{font-size:15px;color:var(--sub);line-height:1.5}
+.sum .h{display:flex;align-items:center;gap:10px;border-top:1.5px dashed var(--line);padding-top:8px;font-size:15px;line-height:1.45}
+.sum .h div{flex:1}
+.mbtn{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;color:var(--on);text-decoration:none;font-weight:700;font-size:15px;background:var(--card);white-space:nowrap}
+.mbtn .ico{width:18px;height:18px}
+.mode{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.mode button{min-height:48px;border:0;background:transparent;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+.dtitle{font-size:20px;font-weight:900;color:var(--on);margin:2px}
+</style>
+<section class="sec" id="days" data-sec hidden>
+ <div class="days" id="dayBtns" role="group" aria-label="選擇日期"></div>
+ <div class="card sum" id="sum"></div>
+ <div class="mode" role="group" aria-label="晴天或雨天行程">
+  <button data-mode="sun" aria-pressed="true"><svg class="ico"><use href="#i-sun"/></svg>晴天行程</button>
+  <button data-mode="rain" aria-pressed="false"><svg class="ico"><use href="#i-umb"/></svg>雨天方案</button>
+ </div>
+ <h2 class="dtitle" id="dtitle"></h2>
+ <style>
+ .tl{display:grid;gap:0}
+ .it{border-radius:16px;animation:pop .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i)*55ms)}
+ .it.k-spot{background:var(--kspot)}.it.k-food{background:var(--kfood)}.it.k-shop{background:var(--kshop)}.it.k-none{background:var(--knone)}
+ .it .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ .it .tm{font-size:20px;font-weight:900;color:var(--on);white-space:nowrap}
+ .tag{font-size:13px;font-weight:700;border-radius:999px;padding:1px 10px;background:var(--card);border:1px solid var(--line)}
+ .must{background:var(--red);color:#fff;border-color:var(--red)}
+ .it h3{font-size:19px;margin:6px 0 2px}
+ .it p{margin:0 0 6px}
+ .it dl{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:2px 8px;margin:6px 0 0;font-size:15px;line-height:1.55}
+ .it dt{color:var(--sub)}.it dd{margin:0}
+ .it .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+ .done{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:700;cursor:pointer}
+ .it.is-done{opacity:.6}.it.is-done h3{text-decoration:line-through}
+ .it.is-done .done{background:var(--pine);border-color:var(--pine);color:#fff}
+ .mv{display:flex;align-items:flex-start;gap:10px;margin:0 0 0 22px;padding:12px 0 12px 18px;border-left:2px dashed var(--line);font-size:15px;line-height:1.5;color:var(--sub)}
+ .mv .ico{color:var(--on);width:22px;height:22px;margin-top:1px}
+ .mv b{color:var(--ink)}
+ .gap{height:12px}
+ .rn{background:var(--card);border:1.5px dashed var(--line);border-radius:16px;padding:12px 14px;font-size:15px;margin-bottom:12px}
+ @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+ </style>
+ <div class="tl" id="tl"></div>
+ <div id="near" style="display:grid;gap:10px"></div>
+ <style>
+ .exp h3{display:flex;align-items:center;gap:8px;font-size:19px;color:var(--on)}
+ .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+ .row input{flex:1 1 120px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);font-size:16px}
+ .add{min-height:48px;padding:0 18px;border:0;border-radius:12px;background:var(--on);color:var(--onink);font-weight:700;cursor:pointer}
+ .elist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+ .elist li{display:flex;align-items:center;gap:8px;border-bottom:1px dashed var(--line);padding:4px 0}
+ .elist li span{flex:1}
+ .num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+ .x{width:44px;height:44px;border:0;background:transparent;font-size:22px;color:var(--red);cursor:pointer;flex:none}
+ .tot{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-weight:900;font-size:18px}
+ .rate{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:var(--sub);flex-wrap:wrap}
+ .rate input{width:96px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;background:var(--card);font-size:16px}
+ </style>
+ <div class="card exp">
+  <h3><svg class="ico"><use href="#i-yen"/></svg>今日花費</h3>
+  <form class="row" id="expForm">
+   <input id="expAmt" type="number" inputmode="numeric" min="0" placeholder="金額（日圓）" aria-label="金額（日圓）" required>
+   <input id="expNote" type="text" placeholder="用途，例如：午餐" aria-label="用途">
+   <button class="add" type="submit">記一筆</button>
+  </form>
+  <ul class="elist" id="expList"></ul>
+  <div class="tot"><span>本日小計</span><span class="num" id="expTot"></span></div>
+  <label class="rate">匯率：1 日圓 = <input id="rate" type="number" step="0.001" min="0" inputmode="decimal"> 新台幣</label>
+ </div>
+ <button class="back" data-back><svg class="ico"><use href="#i-home"/></svg>返回主選單</button>
+</section>
+
+<!-- ===== 行前清單 ===== -->
+<style>
+.prog{display:grid;gap:8px}
+.prog .bar{height:14px;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.prog .bar i{display:block;height:100%;background:var(--pine);transition:width .4s}
+.prog .p{display:flex;justify-content:space-between;font-weight:700}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tabs button{min-height:52px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+.cl{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.cl li{display:flex;align-items:center;gap:6px;border-bottom:1px dashed var(--line)}
+.cl label{flex:1;display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer;padding:4px 0}
+.cl input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:2px solid var(--line);border-radius:7px;background:var(--card);flex:none;display:grid;place-content:center;cursor:pointer}
+.cl input[type=checkbox]::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+.cl input[type=checkbox]:checked{background:var(--pine);border-color:var(--pine)}
+.cl input[type=checkbox]:checked::after{opacity:1}
+.cl li.ok span{text-decoration:line-through;color:var(--sub)}
+</style>
+<section class="sec" id="prep" data-sec hidden>
+ <h2 class="h2">行前準備</h2>
+ <div class="card prog"><div class="p"><span>整體準備進度</span><span id="pTxt"></span></div><div class="bar"><i id="pBar"></i></div></div>
+ <div class="tabs" role="group" aria-label="清單類型">
+  <button data-list="todo" aria-pressed="true">行前待辦 <span id="cTodo"></span></button>
+  <button data-list="pack" aria-pressed="false">行李準備 <span id="cPack"></span></button>
+ </div>
+ <div class="card">
+  <ul class="cl" id="cl"></ul>
+  <form class="row" id="clForm">
+   <input id="clIn" type="text" placeholder="新增項目" aria-label="新增項目" required>
+   <button class="add" type="submit">新增</button>
+  </form>
+ </div>
+ <button class="back" data-back><svg class="ico"><use href="#i-home"/></svg>返回主選單</button>
+</section>
+
+<!-- ===== 住宿速查 ===== -->
+<style>
+.ht h3{font-size:19px;color:var(--on)}
+.ht dl,.kv{display:grid;grid-template-columns:6em minmax(0,1fr);gap:4px 10px;margin:10px 0;font-size:15px;line-height:1.55}
+.ht dt,.kv dt{color:var(--sub)}.ht dd,.kv dd{margin:0}
+.sub3{display:flex;align-items:center;gap:8px;font-size:19px;color:var(--on);margin-bottom:6px}
+.area{border-top:1.5px dashed var(--line);padding-top:10px;margin-top:10px}
+.area b{color:var(--on)}
+.area ul{margin:4px 0 0;padding-left:20px}
+.tax{background:var(--kfood);border-radius:12px;padding:12px 14px;font-size:15px;margin-top:12px}
+.em{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.em a{display:block;text-align:center;border-radius:16px;padding:10px;text-decoration:none;color:#fff;font-weight:700}
+.em a b{display:block;font-size:34px;line-height:1.1;font-weight:900}
+.ctc{list-style:none;padding:0;margin:0;display:grid}
+.ctc li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px;flex-wrap:wrap}
+.ctc a{color:var(--on);font-weight:700;white-space:nowrap}
+.bk{padding:0;overflow:hidden}
+.bk summary{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:56px;padding:0 16px;font-weight:700;font-size:17px;color:var(--on);cursor:pointer;list-style:none}
+.bk summary::-webkit-details-marker{display:none}
+.bk summary::after{content:"＋";font-size:20px}.bk[open] summary::after{content:"－"}
+.bk summary span{font-size:14px;font-weight:500;color:var(--sub);margin-left:auto}
+.bk ul{list-style:none;margin:0;padding:0 16px 8px;background:var(--kfood);border-top:1.5px dashed var(--line)}
+.bk li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.bk li:last-child{border-bottom:0}
+.bk li div{flex:1;font-size:15px;line-height:1.5}.bk li b{font-size:16px;display:block}
+.bk li small{color:var(--sub);font-size:14px}
+.daytot{list-style:none;padding:0;margin:6px 0 0;display:grid}
+.daytot li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+</style>
+<section class="sec" id="stay" data-sec hidden>
+ <h2 class="h2">住宿</h2>
+ <div id="hotels" style="display:grid;gap:14px"></div>
+ <h2 class="h2">備用美食</h2>
+ <div id="bk" style="display:grid;gap:10px"></div>
+ <h2 class="h2">我的地圖收藏</h2>
+ <div id="sv" style="display:grid;gap:10px"></div>
+ <h2 class="h2">伴手禮與退稅</h2>
+ <div class="card" id="souv"></div>
+ <h2 class="h2">旅遊速查</h2>
+ <div class="card" id="quick"></div>
+ <h2 class="h2">旅費總計</h2>
+ <div class="card" id="total"></div>
+ <button class="back" data-back><svg class="ico"><use href="#i-home"/></svg>返回主選單</button>
+</section>
+
+</div>
+
+<script>
+{
+/* =====================================================================
+   TRIP_DATA：要修改航班、住宿、行程，只改這一塊就好
+   標記 demo:true 的欄位為【示範資料】，畫面上會顯示「示範」標籤
+   ===================================================================== */
+const TRIP_DATA = {
+  depart: '2026-12-22T14:55:00+08:00',   // 去程起飛（台灣時間）
+  end:    '2026-12-26T22:15:00+08:00',   // 回程抵達（台灣時間）
+  order: '見易遊網 App',
+  flights: [
+    {dir:'去程', air:'星宇航空 STARLUX', no:'JX838', date:'12/22（二）',
+     from:{code:'TPE', ap:'桃園國際機場 第一航廈', t:'14:55'}, to:{code:'NGO', ap:'中部國際機場 第一航廈', t:'18:30'},
+     dur:'2 小時 35 分', extra:'報到 12:25・星宇 6 號櫃檯', pnr:'見 App'},
+    {dir:'回程', air:'星宇航空 STARLUX', no:'JX839', date:'12/26（六）',
+     from:{code:'NGO', ap:'中部國際機場 第一航廈', t:'19:40'}, to:{code:'TPE', ap:'桃園國際機場 第一航廈', t:'22:15'},
+     dur:'3 小時 35 分', extra:'依導遊公布集合時間', pnr:'見 App'}
+  ],
+  hotels: [
+    {name:'東橫INN 中部國際空港2', addr:'愛知縣常滑市セントレア4-2-5', st:'名鐵 中部國際空港站', walk:'約 7 分', tel:'0569-38-2045', cin:'16:00', cout:'10:00', nights:'12/22・1 晚', demo:true},
+    {name:'飛驒 HOTEL PLAZA', addr:'岐阜縣高山市花岡町2-60', st:'JR 高山站', walk:'約 3 分', tel:'0577-33-4600', cin:'15:00', cout:'10:00', nights:'12/23・1 晚（溫泉）', demo:true},
+    {name:'VESSEL INN 榮駅前', addr:'愛知縣名古屋市中區錦3-14-13', st:'地鐵 榮站 1 號出口（久屋大通站也近）', walk:'約 3 分', tel:'052-955-3131', cin:'15:00', cout:'11:00', nights:'12/24–12/26・2 晚', demo:true}
+  ],
+  /* 每日行程：t=時間 k=類型(spot景點/food美食/shop購物/air機場/hotel飯店/etc其他) mv=從上一站過來的交通 */
+  days: [
+   {date:'2026-12-22', dow:'二', title:'抵達名古屋・常滑宵夜', hotel:0, areas:['常滑站','常滑'],
+    w:{ic:'cloud', hi:11, lo:4, rain:30, wear:'發熱衣＋毛衣＋保暖外套，機場與車站室內很暖，外套好穿脫最方便', demo:true},
+    sun:[
+     {t:'12:25', k:'air', n:'桃園機場第一航廈報到', d:'星宇航空 6 號櫃檯前集合，託運每人一件 23 公斤；行動電源放手提。', map:'桃園國際機場第一航廈'},
+     {t:'14:55', k:'air', n:'JX838 飛往名古屋', d:'18:30 抵達中部國際機場（日本時間），機上有晚餐。', map:'中部國際空港'},
+     {t:'19:45', k:'hotel', n:'東橫INN 中部國際空港2 入住', d:'放好行李，只帶錢包和手機出門。', map:'東横INN中部国際空港2', mv:{m:'walk', min:7, dist:'約 500m', note:'入境後從航廈走過去'}},
+     {t:'20:30', k:'food', n:'山内農場 常滑站前店', d:'車站旁的炭烤雞居酒屋，平板點餐有中文。', cui:'居酒屋・炭烤雞', dish:'炭火燒雞、九州沙瓦', bud:'¥2,500–3,500／人', book:'不需訂位', map:'山内農場 常滑駅前店',
+      mv:{m:'train', line:'名鐵 特急（一般車廂）', from:'中部國際空港', to:'常滑', min:5, walk:2, note:'20:17 發車；備用 20:22 準急。不要搭 μSKY（全車指定席）'}},
+     {t:'22:28', k:'hotel', n:'搭車回飯店', d:'末班車 23:23 急行，別玩太晚。', map:'中部国際空港駅',
+      mv:{m:'train', line:'名鐵 準急', from:'常滑', to:'中部國際空港', min:5, walk:7, note:'備用 22:32 特急'}}
+    ],
+    rainNote:'今天行程都在室內或車站旁，雨天照常。'},
+   {date:'2026-12-23', dow:'三', title:'犬山城・白川鄉・高山之夜', hotel:1, areas:['高山站','上三之町','高山'],
+    w:{ic:'snow', hi:4, lo:-4, rain:50, wear:'白川鄉可能積雪：防滑鞋、手套、毛帽、圍巾都要帶，內搭發熱衣兩層', demo:true},
+    sun:[
+     {t:'上午', k:'spot', n:'國寶 犬山城', d:'日本現存最古老的木造天守，登頂可眺望木曾川。', stay:'約 1 小時', must:true, map:'犬山城', mv:{m:'bus', line:'跟團遊覽車', min:60}},
+     {t:'上午', k:'spot', n:'城下町・三光稻荷神社', d:'老街邊走邊吃，神社可洗錢祈求財運。午餐團體定食或代金 1,500 日圓自理。', stay:'約 1.5 小時', map:'三光稲荷神社', mv:{m:'walk', min:10, dist:'約 700m'}},
+     {t:'下午', k:'spot', n:'世界遺產 白川鄉合掌村', d:'冬季雪景最美，展望台可拍全景。', stay:'約 1.5 小時', must:true, map:'白川郷 荻町合掌集落', mv:{m:'bus', line:'跟團遊覽車', min:120}},
+     {t:'18:30', k:'hotel', n:'飛驒 HOTEL PLAZA 晚餐', d:'飯店自助餐或會席料理。', map:'ひだホテルプラザ', mv:{m:'bus', line:'跟團遊覽車', min:50}},
+     {t:'20:00', k:'spot', n:'宮川・上三之町夜散步', d:'店家已關，但古街燈光安靜，適合拍照。', stay:'約 30 分', map:'上三之町', mv:{m:'walk', min:12, dist:'約 900m'}},
+     {t:'20:30', k:'food', n:'味平 Aji-hei', d:'在地居酒屋，備案：三百両、甚五郎拉麵、酒吧 Purple Plus。', cui:'居酒屋', dish:'飛驒牛、雞肉丸、地酒', bud:'¥3,000–4,000／人', book:'不需訂位；收小菜費約 ¥300–500', map:'味平 高山', mv:{m:'walk', min:8, dist:'約 600m'}},
+     {t:'22:30', k:'hotel', n:'回飯店泡溫泉', d:'晚上可能零度以下，路面小心結冰。', map:'ひだホテルプラザ', mv:{m:'walk', min:5, dist:'約 400m'}}
+    ],
+    rain:[
+     {t:'白天', k:'spot', n:'跟團行程照常', d:'犬山城、三光稻荷神社、白川鄉都照常前往，帶摺疊傘、穿防水鞋。', map:'白川郷 荻町合掌集落'},
+     {t:'18:30', k:'hotel', n:'飛驒 HOTEL PLAZA 晚餐', d:'飯店自助餐或會席料理。', map:'ひだホテルプラザ', mv:{m:'bus', line:'跟團遊覽車', min:50}},
+     {t:'20:00', k:'food', n:'味平 Aji-hei', d:'跳過夜散步，直接去最近的居酒屋。', cui:'居酒屋', dish:'飛驒牛、雞肉丸、地酒', bud:'¥3,000–4,000／人', book:'不需訂位', map:'味平 高山', mv:{m:'walk', min:5, dist:'約 400m'}},
+     {t:'21:30', k:'hotel', n:'回飯店泡溫泉', d:'早點休息，明早宮川朝市。', map:'ひだホテルプラザ', mv:{m:'walk', min:5, dist:'約 400m'}}
+    ]},
+   {date:'2026-12-24', dow:'四', title:'高山朝市・熱田神宮・平安夜手羽先', hotel:2, areas:['高山朝市・老街','錦','榮'],
+    w:{ic:'cloud', hi:6, lo:-2, rain:40, wear:'早上高山很冷，穿厚外套；下午到名古屋回暖，洋蔥式穿搭', demo:true},
+    sun:[
+     {t:'早上', k:'spot', n:'宮川朝市', d:'日本三大朝市，可買漬物、味噌、小吃。', stay:'約 40 分', must:true, map:'宮川朝市'},
+     {t:'上午', k:'spot', n:'上三之町・高山陣屋', d:'江戶老街與陣屋入內參觀，午餐飛驒牛（豚）風味餐。', stay:'約 2 小時', map:'高山陣屋', mv:{m:'walk', min:10, dist:'約 700m'}},
+     {t:'下午', k:'shop', n:'免稅店', d:'團體安排的購物點。', goods:'藥妝、零食', tax:'11 月起改為出境退稅制', hrs:'依團體安排', map:'', mv:{m:'bus', line:'跟團遊覽車', min:150}},
+     {t:'傍晚', k:'spot', n:'熱田神宮', d:'供奉草薙神劍，日本三大神宮之一。', stay:'約 40 分', must:true, map:'熱田神宮', mv:{m:'bus', line:'跟團遊覽車', min:20}},
+     {t:'晚上', k:'hotel', n:'涮涮鍋晚餐 → VESSEL INN 榮駅前', d:'團體晚餐後入住。', map:'ベッセルイン栄駅前', mv:{m:'bus', line:'跟團遊覽車', min:20}},
+     {t:'20:30', k:'food', n:'世界の山ちゃん 錦三大津店', d:'平安夜續攤，就在飯店對面，胡椒雞翅配啤酒。可在 Google 地圖上訂位。', cui:'居酒屋・手羽先', dish:'幻の手羽先、雞皮、大蒜炒飯', bud:'¥2,500–3,500／人', book:'建議訂位 052-971-2276（Google 地圖可訂）', map:'世界の山ちゃん 錦三大津店',
+      mv:{m:'walk', min:2, dist:'約 100m'}},
+     {t:'22:00', k:'shop', n:'松本清 錦3丁目（エフジー久屋ビル）', d:'就在山ちゃん隔壁，先掃藥妝。', goods:'藥妝、保養品、常備藥', tax:'滿 ¥5,000 可辦退稅，出境時在機場確認', hrs:'09:00–22:30', map:'マツモトキヨシ 錦3丁目 エフジー久屋ビル', mv:{m:'walk', min:1, dist:'約 50m'}},
+     {t:'22:30', k:'spot', n:'平安夜散步：電視塔・綠洲21', d:'電視塔和久屋大通公園晚上點燈；綠洲21 屋頂 21:00 關閉，只能在地面拍。', stay:'約 20 分', map:'中部電力 MIRAI TOWER', mv:{m:'walk', min:4, dist:'約 300m'}},
+     {t:'22:50', k:'shop', n:'唐吉訶德 榮本店', d:'24 小時營業，零食、藥妝、伴手禮一次買齊；地下樓層有夾娃娃機。', goods:'零食、藥妝、伴手禮、電器', tax:'滿 ¥5,000 可辦退稅，出境時在機場確認', hrs:'24 小時', map:'ドン・キホーテ 栄本店', mv:{m:'walk', min:5, dist:'約 400m'}},
+     {t:'23:50', k:'hotel', n:'回飯店', d:'走路約 2 分。深夜嘴饞可以去一蘭錦店（24 小時）。', map:'ベッセルイン栄駅前', mv:{m:'walk', min:2, dist:'約 150m'}}
+    ],
+    rainNote:'白天是跟團行程，雨天照常；晚上地鐵直達，不受影響。'},
+   {date:'2026-12-25', dow:'五', title:'名古屋站早午・榮購物・柏青哥・和牛燒肉', hotel:2, areas:['名古屋站','榮','錦','伏見'],
+    w:{ic:'sun', hi:11, lo:3, rain:20, wear:'白天晴朗但風冷，薄羽絨＋圍巾；柏青哥店內很暖', demo:true},
+    sun:[
+     {t:'06:45', k:'hotel', n:'飯店早餐', d:'VESSEL INN 2F 自助早餐，有名古屋在地料理；供應時間入住時跟櫃台確認。', map:'ベッセルイン栄駅前'},
+     {t:'07:40', k:'food', n:'Tsubame Bread & Milk 名駅店（外帶）', d:'吃過飯店早餐，這裡只外帶一兩個麵包或吐司，當下午柏青哥的點心。外帶通常比內用快。', cui:'天然酵母吐司・外帶', dish:'起司吐司、雞蛋吐司', bud:'¥800–1,500', book:'不需訂位', map:'つばめパン&Milk 名駅店',
+      mv:{m:'train', line:'地鐵東山線', from:'榮', to:'名古屋', min:5, walk:8}},
+     {t:'09:00', k:'spot', n:'Nana-chan 人偶・地下街', d:'名鐵百貨前的巨型人偶，再逛 ESCA、Unimall 等百貨開門。', stay:'約 50 分', map:'ナナちゃん人形', mv:{m:'walk', min:10, dist:'約 800m'}},
+     {t:'10:00', k:'shop', n:'Takashimaya Gate Tower Mall・名古屋站百貨', d:'百貨一開門就進，由下往上逛：2F Le Labo（香水）→ 3F TOMORROWLAND、EDIFICE / IENA（男女裝）、Anook（耳環配件）→ 4F Spick & Span、Le Talon（女鞋）、JOURNAL STANDARD、Barbour、Dr. Martens、TEN（飾品）→ 5F Ungrid、RANDA（女鞋）、SLY、@cosme → 7F atmos（球鞋）。男裝也可改逛名鐵百貨男士館。', goods:'衣服、耳環、鞋子、香水（Longchamp 在下午的榮三越）', tax:'同店同日滿 ¥5,000（未稅）可退稅，需護照', hrs:'10:00–20:00（Gate Tower 部分到 21:00）', map:'タカシマヤ ゲートタワーモール', mv:{m:'walk', min:5, dist:'約 300m'}},
+     {t:'11:00', k:'food', n:'矢場とん 名古屋駅三井ビル北館店', d:'地下街直通，比較不用排。', cui:'味噌豬排', dish:'草鞋豬排定食（味噌／醬汁各半）', bud:'¥1,800–2,500／人', book:'不需訂位', map:'矢場とん 名古屋駅三井ビル北館店', mv:{m:'walk', min:5, dist:'地下街約 350m'}},
+     {t:'12:15', k:'spot', n:'綠洲21・水之宇宙船', d:'就在飯店旁，上屋頂的玻璃水池步道拍電視塔。', stay:'約 30 分', must:true, map:'オアシス21', mv:{m:'train', line:'地鐵東山線', from:'名古屋', to:'榮', min:5, walk:3}},
+     {t:'12:45', k:'shop', n:'RAYARD 久屋大通公園', d:'電視塔下的公園商場，服飾、雜貨、咖啡沿著公園一路逛。', goods:'服飾、雜貨、戶外品牌', tax:'出境時機場海關確認後退稅', hrs:'約 10:00–20:00（依店家）', map:'RAYARD Hisaya-odori Park', mv:{m:'walk', min:3, dist:'約 200m'}},
+     {t:'13:30', k:'shop', n:'名古屋榮三越・中日大樓', d:'三越 1F：Longchamp（包包）、化妝品香水櫃 → 3F：女裝、女鞋、飾品混搭的選物樓層。對面中日大樓 2F：mont-bell。附近還有 ZARA、Nike、ABC-MART、THE NORTH FACE+（LACHIC）、無印良品（丸榮 Galleria）。', goods:'Longchamp、香水、女裝女鞋、戶外服飾', tax:'三越 9F 有退稅櫃台；出境時機場海關確認', hrs:'三越 B2–3F 10:00–20:00、4F 以上到 19:00；mont-bell 10:00–20:00', map:'名古屋栄三越', mv:{m:'walk', min:8, dist:'約 600m'}},
+     {t:'14:30', k:'etc', n:'柏青哥 King Kanko 千榮住吉店', d:'連打約 5 小時。只收現金，19:40 前換獎品並到店外兌換處換現金。', stay:'約 5 小時', map:'キング観光サウザンド栄住吉店', mv:{m:'walk', min:10, dist:'約 750m'}},
+     {t:'20:00', k:'food', n:'Moumoutei 燒肉', d:'已預約 2 位，週日公休。', cui:'燒肉・A5 和牛', dish:'和牛套餐、炭烤飛驒牛', bud:'¥6,000–10,000／人', book:'已預約（訂位編號待填）', map:'もうもう亭 名古屋', mv:{m:'walk', min:12, dist:'約 900m'}},
+     {t:'21:45', k:'shop', n:'杉藥局 伏見御園店', d:'吃飽散步消化，24 小時營業、評分 4.5，店員很熱心。', goods:'藥妝、保養品、零食', tax:'滿 ¥5,000 可辦退稅', hrs:'24 小時', map:'スギ薬局 伏見御園店', mv:{m:'walk', min:4, dist:'約 300m'}},
+     {t:'22:30', k:'shop', n:'唐吉訶德 榮本店（第二輪）', d:'沿廣小路通走回榮，順路補 Day 3 沒買到的東西；就在飯店旁。', goods:'零食、藥妝、伴手禮', tax:'滿 ¥5,000 可辦退稅', hrs:'24 小時', map:'ドン・キホーテ 栄本店', mv:{m:'walk', min:15, dist:'約 1.1km（沿廣小路通）'}},
+     {t:'23:30', k:'hotel', n:'回 VESSEL INN', d:'走路約 2 分。', map:'ベッセルイン栄駅前', mv:{m:'walk', min:2, dist:'約 150m'}}
+    ],
+    rain:[
+     {t:'06:45', k:'hotel', n:'飯店早餐', d:'VESSEL INN 2F 自助早餐，有名古屋在地料理；供應時間入住時跟櫃台確認。', map:'ベッセルイン栄駅前'},
+     {t:'07:40', k:'food', n:'Tsubame Bread & Milk 名駅店（外帶）', d:'只外帶麵包，帶傘排隊。', cui:'天然酵母吐司・外帶', dish:'起司吐司、雞蛋吐司', bud:'¥800–1,500', book:'不需訂位', map:'つばめパン&Milk 名駅店', mv:{m:'train', line:'地鐵東山線', from:'榮', to:'名古屋', min:5, walk:8}},
+     {t:'09:00', k:'shop', n:'名古屋站地下街', d:'ESCA、Unimall、名鐵地下全程不淋雨，跳過柳橋市場。', goods:'雜貨、小吃', tax:'依店家', hrs:'約 10:00 起', map:'エスカ地下街', mv:{m:'walk', min:8, dist:'約 600m'}},
+     {t:'10:00', k:'shop', n:'名古屋站百貨', d:'JR 高島屋＋Gate Tower、近鐵 Pass\'e、鬼塚虎。', goods:'服飾、鞋款', tax:'同店同日滿 ¥5,000 可退稅', hrs:'約 10:00–20:00', map:'ジェイアール名古屋タカシマヤ', mv:{m:'walk', min:3, dist:'地下連通'}},
+     {t:'11:00', k:'food', n:'矢場とん 名古屋駅三井ビル北館店', d:'地下街直通。', cui:'味噌豬排', dish:'草鞋豬排定食', bud:'¥1,800–2,500／人', book:'不需訂位', map:'矢場とん 名古屋駅三井ビル北館店', mv:{m:'walk', min:5, dist:'地下街'}},
+     {t:'12:15', k:'shop', n:'綠洲21 地下・榮地下街・三越', d:'綠洲21 與榮站地下相連，雨天屋頂水之宇宙船可略過；再走地下街到三越、松坂屋。', goods:'服飾、伴手禮', tax:'出境退稅', hrs:'約 10:00–20:00', map:'オアシス21', mv:{m:'train', line:'地鐵東山線', from:'名古屋', to:'榮', min:5}},
+     {t:'14:30', k:'etc', n:'柏青哥 King Kanko 千榮住吉店', d:'連打約 5 小時，19:40 前換現金。', stay:'約 5 小時', map:'キング観光サウザンド栄住吉店', mv:{m:'walk', min:10, dist:'約 750m（帶傘）'}},
+     {t:'20:00', k:'food', n:'Moumoutei 燒肉', d:'已預約 2 位。', cui:'燒肉・A5 和牛', dish:'和牛套餐', bud:'¥6,000–10,000／人', book:'已預約（訂位編號待填）', map:'もうもう亭 名古屋', mv:{m:'train', line:'地鐵東山線', from:'榮', to:'伏見', min:2, walk:6, note:'從住吉店先走回榮站'}},
+     {t:'21:45', k:'shop', n:'杉藥局 伏見御園店', d:'24 小時營業，吃飽順路逛藥妝。', goods:'藥妝、保養品', tax:'滿 ¥5,000 可辦退稅', hrs:'24 小時', map:'スギ薬局 伏見御園店', mv:{m:'walk', min:4, dist:'約 300m'}},
+     {t:'22:30', k:'shop', n:'唐吉訶德 榮本店（第二輪）', d:'雨天搭地鐵回榮，從 1 號出口出來就到。', goods:'零食、藥妝、伴手禮', tax:'滿 ¥5,000 可辦退稅', hrs:'24 小時', map:'ドン・キホーテ 栄本店', mv:{m:'train', line:'地鐵東山線', from:'伏見', to:'榮', min:2, walk:3}},
+     {t:'23:30', k:'hotel', n:'回 VESSEL INN', d:'走路約 2 分。', map:'ベッセルイン栄駅前', mv:{m:'walk', min:2, dist:'約 150m'}}
+    ]},
+   {date:'2026-12-26', dow:'六', title:'大須觀音・鰻魚飯・回台灣', hotel:2, areas:['大須','矢場町','榮'],
+    w:{ic:'pcloud', hi:10, lo:2, rain:20, wear:'早上冷，穿保暖外套；回程機上可脫，好收納的外套最方便', demo:true},
+    sun:[
+     {t:'07:00', k:'hotel', n:'飯店早餐', d:'VESSEL INN 自助早餐，吃完回房收行李。', map:'ベッセルイン栄駅前'},
+     {t:'07:45', k:'hotel', n:'退房・寄放行李', d:'行李寄放 VESSEL INN 櫃台。', map:'ベッセルイン栄駅前', mv:{m:'walk', min:1, dist:'館內'}},
+     {t:'08:00', k:'food', n:'コンパル 大須本店（喝咖啡）', d:'吃過飯店早餐，這裡只喝咖啡、兩人分一份炸蝦三明治嚐鮮。營業時間出發前再確認。', cui:'名古屋老派喫茶', dish:'炸蝦三明治、咖啡', bud:'¥800–1,200／人', book:'不需訂位', map:'コンパル 大須本店', mv:{m:'train', line:'地鐵名城線', from:'榮', to:'上前津', min:3, walk:5}},
+     {t:'09:00', k:'spot', n:'大須觀音', d:'日本三大觀音之一，早上人少好拍照。', stay:'約 30 分', must:true, map:'大須観音', mv:{m:'walk', min:8, dist:'約 600m'}},
+     {t:'09:50', k:'etc', n:'蓬莱軒拿號碼牌', d:'松坂屋「南館」10F，指定 11:00 入座。', map:'あつた蓬莱軒 松坂屋店', mv:{m:'walk', min:12, dist:'約 900m'}},
+     {t:'10:15', k:'shop', n:'大須商店街（或 PARCO）', d:'古著、烤飯糰おにまる、五平餅；商店街有遮雨棚。想逛品牌的話改去矢場町的名古屋 PARCO（10:00 開）：東館 2F 寶可夢中心、FREAK\'S STORE、MIZUNO，西館 1F NUBIAN、STUDIOUS MENS、Buly 香水；隔壁松坂屋南館有 Longchamp、本館 B1 赤福茶屋，Qu\'il fait bon 水果塔也在附近。', goods:'古著、小吃', tax:'部分店家可退稅', hrs:'約 10:00–20:00', map:'大須商店街', mv:{m:'walk', min:10, dist:'約 800m'}},
+     {t:'11:00', k:'food', n:'あつた蓬莱軒 松坂屋店', d:'鰻魚飯三吃創始老店，週二公休。', cui:'鰻魚飯', dish:'ひつまぶし（鰻魚飯三吃）', bud:'¥5,000–6,500／人', book:'號碼牌制（09:50 先拿）', map:'あつた蓬莱軒 松坂屋店', mv:{m:'walk', min:10, dist:'約 800m'}},
+     {t:'11:45', k:'etc', n:'柏青哥 King Kanko 千榮若宮大通店', d:'打 3 小時，14:40 收手換現金。', stay:'約 3 小時', map:'キング観光サウザンド栄若宮大通店', mv:{m:'walk', min:10, dist:'約 750m'}},
+     {t:'14:40', k:'hotel', n:'回飯店拿行李・集合', d:'依導遊公布的集合時間調整。', map:'ベッセルイン栄駅前', mv:{m:'walk', min:15, dist:'約 1.2km'}},
+     {t:'19:40', k:'air', n:'JX839 回台灣', d:'機場報到後先過海關確認退稅商品，再託運行李。22:15 抵達桃園（台灣時間）。', map:'中部国際空港', mv:{m:'bus', line:'團體巴士', min:50}}
+    ],
+    rain:[
+     {t:'07:00', k:'hotel', n:'飯店早餐', d:'VESSEL INN 自助早餐，吃完回房收行李。', map:'ベッセルイン栄駅前'},
+     {t:'07:45', k:'hotel', n:'退房・寄放行李', d:'行李寄放 VESSEL INN 櫃台。', map:'ベッセルイン栄駅前', mv:{m:'walk', min:1, dist:'館內'}},
+     {t:'08:00', k:'food', n:'コンパル 大須本店（喝咖啡）', d:'喝咖啡、分一份炸蝦三明治。', cui:'喫茶', dish:'炸蝦三明治', bud:'¥800–1,200／人', book:'不需訂位', map:'コンパル 大須本店', mv:{m:'train', line:'地鐵名城線', from:'榮', to:'上前津', min:3, walk:5}},
+     {t:'09:00', k:'spot', n:'大須觀音', d:'參拜就好，雨天不久留。', stay:'約 20 分', must:true, map:'大須観音', mv:{m:'walk', min:8, dist:'約 600m'}},
+     {t:'09:30', k:'shop', n:'大須商店街', d:'有遮雨棚，先逛。', goods:'古著、小吃', tax:'部分店家可退稅', hrs:'約 10:00–20:00', map:'大須商店街', mv:{m:'walk', min:3, dist:'約 200m'}},
+     {t:'10:00', k:'etc', n:'蓬莱軒拿號碼牌', d:'松坂屋南館 10F。', map:'あつた蓬莱軒 松坂屋店', mv:{m:'train', line:'地鐵名城線', from:'上前津', to:'矢場町', min:2, walk:2, note:'矢場町站與松坂屋地下直通'}},
+     {t:'10:15', k:'shop', n:'松坂屋・地下美食街', d:'待在館內逛到 11:00，順便買伴手禮。', goods:'蝦仙貝、外郎、千なり', tax:'出境退稅', hrs:'10:00–20:00', map:'松坂屋名古屋店'},
+     {t:'11:00', k:'food', n:'あつた蓬莱軒 松坂屋店', d:'鰻魚飯三吃。', cui:'鰻魚飯', dish:'ひつまぶし', bud:'¥5,000–6,500／人', book:'號碼牌制', map:'あつた蓬莱軒 松坂屋店'},
+     {t:'11:45', k:'etc', n:'柏青哥 King Kanko 千榮若宮大通店', d:'打 3 小時，14:40 收手。', stay:'約 3 小時', map:'キング観光サウザンド栄若宮大通店', mv:{m:'walk', min:10, dist:'約 750m（帶傘）'}},
+     {t:'14:40', k:'hotel', n:'回飯店拿行李・集合', d:'雨天搭地鐵。', map:'ベッセルイン栄駅前', mv:{m:'train', line:'地鐵名城線', from:'矢場町', to:'榮', min:2, walk:5}},
+     {t:'19:40', k:'air', n:'JX839 回台灣', d:'22:15 抵達桃園。', map:'中部国際空港', mv:{m:'bus', line:'團體巴士', min:50}}
+    ]}
+  ],
+  checklist: {
+    todo:['Moumoutei 訂位確認（12/25 20:00・2 位）','世界の山ちゃん 錦三大津店 訂位（12/24 20:30）','星宇選位・選餐（起飛前 72–24 小時）','安裝贈送的 eSIM（5 天 3GB）','向導遊確認 12/26 集合時間','確認コンパル大須本店營業時間','入住時問 VESSEL INN 早餐供應時間','整理藥妝購物清單（退稅商品要手提出境）','換日幣現金（柏青哥只收現金）','準備交通卡（Manaca 或手機 Suica）','確認旅平險／信用卡旅遊險'],
+    pack:['護照','日幣現金・信用卡','防滑鞋','手套・毛帽・圍巾','發熱衣','行動電源（只能手提）','充電線（日本插頭與台灣相同）','常備藥','摺疊傘','購物袋']
+  },
+  /* 備用美食：主行程客滿、公休或想換口味時用 */
+  backups: [
+    {g:'名古屋 續攤（居酒屋・拉麵）', items:[
+      {n:'いぶし銀 伏見', note:'爐端燒，評分 4.8，17:00–23:30，週一公休；熱門建議訂位 050-5448-6719', area:'伏見', q:'いぶし銀 伏見'},
+      {n:'よって屋 広小路伏見', note:'雞翅可點多種口味，營業到隔天 05:30', area:'伏見', q:'Yotteba 広小路伏見'},
+      {n:'餃子ニュー伏見', note:'酥脆煎餃，17:00–23:00，有座位費', area:'伏見', q:'餃子ニュー伏見'},
+      {n:'鯱輪 Shachirin', note:'辛麵，辣度 0–5；週五到隔天 05:00，週日公休', area:'榮', q:'鯱輪 栄'},
+      {n:'伍味酉 本店', note:'手羽先、味噌串炸一次吃齊，營業到隔天 05:00', area:'榮', q:'伍味酉 本店'},
+      {n:'風來坊 榮店', note:'手羽先元祖（甜辣口味），週一公休', area:'榮', q:'風来坊 栄店'},
+      {n:'矢場味仙', note:'台灣拉麵（很辣），營業到 00:30，週二公休', area:'矢場町', q:'矢場味仙'}]},
+    {g:'鰻魚飯', items:[
+      {n:'うな安 錦', note:'11:00–21:00，售票機點餐幾乎不用排，蓬莱軒客滿首選', area:'錦', q:'うな安 錦'},
+      {n:'ひつまぶし 花岡', note:'評分 4.6，10:30 機器抽號碼牌', area:'榮', q:'ひつまぶし花岡'},
+      {n:'白河 名駅店', note:'週三公休', area:'名古屋站', q:'白河 名駅店'}]},
+    {g:'味噌豬排・和牛', items:[
+      {n:'矢場とん 矢場町本店', note:'創始店，尖峰排隊久', area:'矢場町', q:'矢場とん 矢場町本店'},
+      {n:'矢場とん 松坂屋店', note:'松坂屋南館 10F', area:'矢場町', q:'矢場とん 松坂屋店'},
+      {n:'らむちぃ', note:'黑豚味噌豬排，只收現金', area:'榮', q:'らむちぃ 栄'},
+      {n:'飛驒牛一頭家 馬喰一代 名古屋榮店', note:'午餐套餐划算，要訂位 052-963-4129', area:'錦', q:'馬喰一代 名古屋栄'}]},
+    {g:'早餐・喫茶', items:[
+      {n:'コンパル 榮東店', note:'炸蝦三明治，08:00 開', area:'榮', q:'コンパル 栄東店'},
+      {n:'Komeda 珈琲', note:'點飲料送吐司，榮有多家，約 07:00 開', area:'榮', q:'コメダ珈琲店 栄'}]},
+    {g:'常滑（Day 1 宵夜備案）', items:[
+      {n:'新時代 常滑駅前店', note:'炸雞皮串，便宜熱鬧', area:'常滑站', q:'新時代 常滑駅前店'},
+      {n:'あうん屋 常滑北店', note:'雞翅、味噌串炸，週三公休', area:'常滑站', q:'あうん屋 常滑北店'},
+      {n:'家紋 たなか快', note:'蛋包擔擔麵，18:30–02:00，週日一公休', area:'常滑', q:'家紋たなか快'}]},
+    {g:'高山（Day 2 夜晚備案）', items:[
+      {n:'三百両', note:'串燒、飛驒牛燉，到 23:00', area:'高山站', q:'三百両 高山'},
+      {n:'甚五郎拉麵 やすかわ店', note:'高山醬油拉麵，18:00–23:00', area:'上三之町', q:'甚五郎らーめん やすかわ店'},
+      {n:'ふくちゃん', note:'深夜拉麵，週三 22:00 起，只收現金', area:'高山站', q:'ふくちゃん 高山'},
+      {n:'Purple Plus', note:'威士忌、琴酒吧，20:00 起', area:'高山', q:'Purple Plus 高山'},
+      {n:'Sake Bar found', note:'日本酒吧，20:00–02:00', area:'高山', q:'Sake Bar found 高山'}]}
+  ],
+  /* 我的 Google 地圖收藏「名古屋」清單（已排入行程或備用美食的不重複列出） */
+  savedLink: 'https://maps.app.goo.gl/oxLWbAXnupPGM8B99',
+  saved: [
+    {g:'美食・咖啡・甜點', items:[
+      {n:'松喜壽司', note:'壽司・飛驒牛握壽司，晚上到 22:30；Day 2 晚上可吃', area:'高山', q:'松喜すし 高山'},
+      {n:'Nakatsubo 中つぼ', note:'高山拉麵，週三到 21:00（週二、六休）', area:'高山', q:'中つぼ 高山'},
+      {n:'飛驒 特牛（こって牛）', note:'飛驒牛握壽司外帶，10:00–17:00，週二休', area:'高山朝市・老街', q:'飛騨こって牛'},
+      {n:'Komachi 飛驒牛壽司', note:'飛驒牛握壽司外帶', area:'高山朝市・老街', q:'Komachi Hida Beef sushi 高山'},
+      {n:'高山布丁亭', note:'布丁、霜淇淋，10:00–16:30', area:'高山朝市・老街', q:'高山ぷりん亭'},
+      {n:'おわら玉天', note:'朝市旁的蛋白甜點，08:00–12:00', area:'高山朝市・老街', q:'おわら玉天 高山'},
+      {n:'飛驒中華拉麵專門店 M', note:'評分 4.7，週四公休、晚上 20:00 關，這次時間對不上', area:'高山（時間不合）', q:'中華そば専門店 M 高山'},
+      {n:'丸明 飛驒高山店', note:'飛驒牛燒肉，到 20:30，Day 2 飯店晚餐後來不及', area:'高山（時間不合）', q:'丸明 飛騨高山店'},
+      {n:'Tori Coffee', note:'評分 4.9，週四、五公休，這次時間對不上', area:'高山（時間不合）', q:'Tori Coffee 高山'},
+      {n:'Tenaga Ashinaga', note:'日本料理・¥2,000–3,000', area:'高山', q:'Tenaga Ashinaga 高山'},
+      {n:'世界の山ちゃん 本店', note:'居酒屋・手羽先', area:'榮'},
+      {n:'ESPRESSO D WORKS NAGOYA', note:'義式早午餐、鬆餅，09:30–22:00，RAYARD 內、飯店走路 3 分', area:'錦', q:'ESPRESSO D WORKS NAGOYA'},
+      {n:'Qu\'il fait bon 名古屋榮', note:'水果塔，11:00–20:00；內用可網路預約，外帶比較不用排', area:'矢場町', q:'キルフェボン 名古屋栄'},
+      {n:'赤福茶屋 松坂屋名古屋店', note:'赤福麻糬、紅豆湯，本館 B1，10:00–20:00', area:'矢場町', q:'赤福茶屋 松坂屋名古屋店'},
+      {n:'赤福茶屋 JR名古屋高島屋店', note:'B1 和菓子區，10:00–20:00，假日可能要排', area:'名古屋站', q:'赤福茶屋 ジェイアール名古屋タカシマヤ'},
+      {n:'Café Kinari', note:'水煙咖啡廳，窗外看大須觀音，11:30–22:00', area:'大須', q:'Café Kinari 大須'},
+      {n:'fika.', note:'覺王山的人氣塔（百名店），週一二日休、11:00–17:00；離市中心較遠', area:'覺王山（較遠）', q:'fika. 覚王山'},
+      {n:'25nico', note:'蛋糕店，週一二休；在千種區，離市中心較遠', area:'千種（較遠）', q:'25nico 名古屋'},
+      {n:'L\'enfant 星ヶ丘', note:'千層蛋糕，週三到週日營業；在星丘，離市中心較遠', area:'星丘（較遠）', q:'L\'enfant 星ヶ丘'},
+      {n:'月島もんじゃ くうや 久屋大通公園店', note:'文字燒・評分 4.9（2 萬多則）、10:45–23:00，在 RAYARD 內、飯店走路 3 分；晚餐尖峰要等', area:'錦', q:'月島もんじゃ くうや 名古屋久屋大通公園店'},
+      {n:'一蘭 名古屋錦店', note:'拉麵，24 小時營業，飯店走路約 3 分', area:'錦', q:'一蘭 名古屋錦店'},
+      {n:'一蘭 名古屋榮店', note:'拉麵，深夜也能吃', area:'榮'},
+      {n:'一蘭 名古屋站店', note:'拉麵', area:'名古屋站'},
+      {n:'Wagyu Yakiniku Gyubei SAKAE', note:'日式燒肉・¥3,000–8,000', area:'榮'},
+      {n:'炭焼うな富士 名古屋駅太閤口店', note:'鰻魚飯・¥3,000–4,000', area:'名古屋站', q:'炭焼うな富士 名古屋駅太閤口店'},
+      {n:'うな安 矢場町', note:'鰻魚飯・¥1,000–2,000', area:'矢場町', q:'Unayasu Yabacho'},
+      {n:'矢場とん ESCA店', note:'味噌豬排', area:'名古屋站', q:'矢場とん エスカ店'},
+      {n:'矢場とん LACHIC店', note:'味噌豬排', area:'榮', q:'矢場とん ラシック店'},
+      {n:'名古屋味噌豬排 とん八', note:'炸豬排・¥1,000–2,000', area:'', q:'とん八 名古屋'},
+      {n:'麵家 獅子丸', note:'拉麵・評分 4.3', area:'', q:'麺家 獅子丸'},
+      {n:'Loud 26・69', note:'拉麵', area:'', q:'Loud 26・69'},
+      {n:'Hikiniku no Toriko', note:'現烤漢堡排・¥1,000–2,000', area:'', q:'挽肉と米 名古屋'},
+      {n:'Yama Nagoya-eki', note:'居酒屋・¥2,000–6,000', area:'名古屋站', q:'Yama Nagoya-eki'},
+      {n:'HARBS 榮本店', note:'水果千層蛋糕', area:'榮', q:'HARBS 栄本店'},
+      {n:'HARBS 名古屋PARCO店', note:'水果千層蛋糕', area:'矢場町', q:'HARBS 名古屋パルコ店'},
+      {n:'松屋咖啡 本店', note:'老字號咖啡', area:'大須', q:'松屋コーヒー本店'},
+      {n:'咖啡店 KAKO 柳橋店', note:'早餐・咖啡', area:'名古屋站', q:'喫茶ツヅキ KAKO 柳橋店'},
+      {n:'Kato Coffee Sakae', note:'咖啡店', area:'榮', q:'Kato Coffee Sakae'},
+      {n:'CAFÉ TANAKA', note:'咖啡、甜點', area:'', q:'CAFÉ TANAKA 名古屋'},
+      {n:'Cafe TOLAND', note:'咖啡店', area:'', q:'Cafe TOLAND 名古屋'},
+      {n:'Ito Coffee', note:'咖啡店', area:'', q:'Ito Coffee 名古屋'},
+      {n:'Q.O.L. COFFEE', note:'咖啡店', area:'', q:'Q.O.L. COFFEE 名古屋'},
+      {n:'三回', note:'早午餐', area:'', q:'三回 名古屋 ブランチ'},
+      {n:'A Happy pancake Nagoya', note:'舒芙蕾鬆餅', area:'', q:'A Happy pancake 名古屋'},
+      {n:'鬆餅屋 Hoi Hoi', note:'鬆餅', area:'', q:'ホイホイ 名古屋 パンケーキ'},
+      {n:'アサイーラブ 名古屋店', note:'巴西莓碗', area:'', q:'アサイーラブ 名古屋店'},
+      {n:'弁才天 大福', note:'水果大福', area:'大須', q:'弁才天 大須'},
+      {n:'御手洗糰子 新雀本店', note:'醬油糰子', area:'大須', q:'みたらし団子 新雀本店'},
+      {n:'のんちゃんのたい焼き屋', note:'鯛魚燒', area:'', q:'のんちゃんのたい焼き屋'}]},
+    {g:'藥妝・唐吉訶德（晚上開）', items:[
+      {n:'唐吉訶德 榮本店', note:'24 小時，飯店走路 2 分', area:'錦', q:'ドン・キホーテ 栄本店'},
+      {n:'杉藥局 伏見御園店', note:'24 小時，評分 4.5', area:'伏見', q:'スギ薬局 伏見御園店'},
+      {n:'杉藥局 大津通店', note:'24 小時，評分 4.5，Moumoutei 旁', area:'伏見', q:'スギ薬局 大津通店'},
+      {n:'杉藥局 東新町店', note:'24 小時', area:'榮', q:'スギ薬局 東新町店'},
+      {n:'杉藥局 中區役所前店', note:'08:00–23:00，綠洲21 附近', area:'榮', q:'スギ薬局 中区役所前店'},
+      {n:'松本清 錦3丁目', note:'09:00–22:30，飯店旁', area:'錦', q:'マツモトキヨシ 錦3丁目 エフジー久屋ビル'},
+      {n:'大國藥妝 Sunshine Sakae', note:'10:05–22:50，有中文店員', area:'榮', q:'ダイコクドラッグ サンシャインサカエ'},
+      {n:'松本清 中日大樓店', note:'10:00–22:30，榮站地下連通', area:'榮', q:'マツモトキヨシ 中日ビル店'},
+      {n:'唐吉訶德 大須店', note:'Day 5 逛大須時順路', area:'大須', q:'ドン・キホーテ 大須店'}]},
+    {g:'購物', items:[
+      {n:'寶可夢中心 名古屋', note:'名古屋限定皮卡丘吊飾，PARCO 東館 2F，10:00–20:00', area:'矢場町', q:'ポケモンセンターナゴヤ'},
+      {n:'FREAK\'S STORE 名古屋 PARCO', note:'美式選物，男女裝', area:'矢場町', q:'FREAK\'S STORE 名古屋パルコ'},
+      {n:'MIZUNO Shop 名古屋 PARCO', note:'運動服飾、鞋', area:'矢場町', q:'MIZUNO Shop 名古屋パルコ'},
+      {n:'Carhartt WIP Store 名古屋', note:'工裝潮牌，12:00–20:00', area:'矢場町', q:'カーハート WIP Store 名古屋'},
+      {n:'ZARA 名古屋榮店', note:'快時尚男女裝', area:'榮', q:'ZARA 名古屋栄店'},
+      {n:'Nike 名古屋榮', note:'球鞋、運動服飾', area:'榮', q:'Nike 名古屋栄'},
+      {n:'ABC-MART GRAND STAGE 名古屋榮', note:'Nike、adidas、New Balance 等球鞋', area:'榮', q:'ABCマート グランドステージ 名古屋栄店'},
+      {n:'THE NORTH FACE+ 名古屋 LACHIC', note:'戶外服飾', area:'榮', q:'THE NORTH FACE+ 名古屋ラシック'},
+      {n:'無印良品 丸榮 Galleria', note:'2F，10:00–21:00，店內免稅不收手續費', area:'榮', q:'無印良品 マルエイガレリア'},
+      {n:'名古屋 PARCO', note:'服飾、潮牌', area:'矢場町', q:'名古屋PARCO'},
+      {n:'Supreme 名古屋', note:'潮牌', area:'榮', q:'Supreme 名古屋'},
+      {n:'BEAMS 名古屋', note:'選物', area:'', q:'BEAMS 名古屋'},
+      {n:'mont-bell 名古屋榮店', note:'戶外服飾', area:'榮', q:'モンベル 名古屋栄店'},
+      {n:'Alpen Nagoya', note:'運動、戶外用品大型店', area:'榮', q:'Alpen Nagoya'},
+      {n:'UNIQLO 榮 SKYLE 店', note:'服飾', area:'榮', q:'ユニクロ 栄スカイル店'},
+      {n:'UNIQLO 名古屋店', note:'服飾', area:'名古屋站', q:'ユニクロ 名古屋店'},
+      {n:'鬼塚虎 名古屋店', note:'鞋款', area:'', q:'オニツカタイガー 名古屋'},
+      {n:'Longchamp 名古屋三越店', note:'包款', area:'榮', q:'ロンシャン 名古屋三越'},
+      {n:'Longchamp', note:'包款', area:'', q:'Longchamp 名古屋'},
+      {n:'Aesop 名古屋榮店', note:'保養品', area:'榮', q:'Aesop 名古屋栄'},
+      {n:'Aesop JR名古屋高島屋 Gate Tower 店', note:'保養品', area:'名古屋站', q:'Aesop ジェイアール名古屋タカシマヤ'},
+      {n:'@cosme STORE 高島屋 Gate Tower Mall', note:'美妝', area:'名古屋站', q:'@cosme STORE 名古屋タカシマヤゲートタワーモール'},
+      {n:'赤福 名鐵百貨店本店', note:'伴手禮', area:'名古屋站', q:'赤福 名鉄百貨店'},
+      {n:'AEON MALL Noritake Garden', note:'大型購物中心', area:'名古屋站北', q:'イオンモール Nagoya Noritake Garden'},
+      {n:'Taito Station 名駅', note:'電玩、夾娃娃', area:'名古屋站', q:'タイトーステーション 名古屋名駅店'},
+      {n:'Taito Station 大須', note:'電玩、夾娃娃', area:'大須', q:'タイトーステーション 大須店'}]},
+    {g:'景點', items:[
+      {n:'柳橋中央市場', note:'傳統市場，早上最熱鬧（從行程移出）', area:'名古屋站', q:'柳橋中央市場'},
+      {n:'名古屋城', note:'金鯱、本丸御殿，約需 2 小時', area:'市役所站', q:'名古屋城'},
+      {n:'名古屋市美術館', note:'白川公園內', area:'伏見', q:'名古屋市美術館'},
+      {n:'德川美術館', note:'尾張德川家收藏', area:'大曾根', q:'徳川美術館'}]},
+    {g:'柏青哥（行程外）', items:[
+      {n:'Dynam 岐阜高山店', note:'Day 2 高山晚上可去', area:'高山', q:'ダイナム 岐阜高山店'},
+      {n:'Dynam ゆったり館 岐阜高山店', note:'Day 2 高山晚上可去', area:'高山', q:'ダイナム ゆったり館 岐阜高山店'},
+      {n:'Yuraku Rinku', note:'Day 1 臨空常滑，評分偏低', area:'臨空常滑', q:'ユーラク りんくう'},
+      {n:'King Kanko 千榮東新町店', note:'榮東邊', area:'榮', q:'キング観光サウザンド栄東新町店'},
+      {n:'Bay City 名宝大須店', note:'大須商店街旁', area:'大須', q:'ベイシティ名宝 大須店'},
+      {n:'King Kanko 名古屋駅柳橋店', note:'柏青哥 662 台，名古屋站地下道可到', area:'名古屋站', q:'キング観光サウザンド名古屋駅柳橋店'},
+      {n:'コチパチ555', note:'名古屋站附近，評估分數偏低（28 分）', area:'名古屋站', q:'コチパチ555'},
+      {n:'King Kanko 千金山店', note:'金山站，差枚 +327，離行程較遠', area:'金山', q:'キング観光サウザンド金山店'}]}
+  ],
+  souvenirs: [
+    {area:'名古屋站', where:'JR 名古屋高島屋 B1、車站內 Gift Kiosk', items:['坂角總本舖 蝦仙貝「ゆかり」','青柳總本家 外郎（ういろう）','名古屋赤味噌、小倉吐司抹醬']},
+    {area:'榮', where:'松坂屋、三越 地下美食街（約營業到 20:00）', items:['兩口屋是清「千なり」銅鑼燒','手羽先口味仙貝','名古屋限定零食']},
+    {area:'大須', where:'大須商店街', items:['大須ういろ（外郎）','古著、雜貨']},
+    {area:'中部機場', where:'出境後商店與 4F 商店街', items:['蝦仙貝、手羽先仙貝','赤福（伊勢名產）','來不及買的都在這補']}
+  ],
+  contacts: [
+    {n:'領隊 許毓麟（日本）', tel:'080-8846-9355'},
+    {n:'領隊 許毓麟（台灣）', tel:'0932-019-820'},
+    {n:'當地聯絡 日本旅行 黃先生', tel:'080-2676-4804'},
+    {n:'機場代表 易先生（桃園 T1）', tel:'0933-040803'},
+    {n:'外交部旅外急難救助（全球免付費）', tel:'800-0885-0885'}
+  ],
+  bookings: [
+    {n:'Moumoutei 燒肉', v:'12/25 20:00・2 位・編號待填', demo:true},
+    {n:'世界の山ちゃん 錦三大津店', v:'12/24 20:30・052-971-2276・編號待填', demo:true},
+    {n:'旅遊保險', v:'保險公司、保單號碼、海外急難電話待填', demo:true}
+  ],
+  defaultRate: 0.21
+};
+/* ===================== 資料區結束 ===================== */
+
+const D = TRIP_DATA, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ld = (k, f) => { try { const v = localStorage.getItem('ngo26-' + k); return v ? JSON.parse(v) : f } catch (e) { return f } };
+const sv = (k, v) => { try { localStorage.setItem('ngo26-' + k, JSON.stringify(v)) } catch (e) {} };
+const ic = (id, cls = 'ico') => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;
+const demo = '<span class="demo">示範</span>';
+const mapURL = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const yen = n => '¥' + Math.round(n).toLocaleString('zh-TW');
+const twd = n => 'NT$' + Math.round(n).toLocaleString('zh-TW');
+
+let st = {tab:'overview', day:0, mode:'sun', list:'todo'};
+let done = ld('done', {}), exp = ld('exp', {}), rate = ld('rate', D.defaultRate);
+let cl = ld('cl', null) || {todo:D.checklist.todo.map(t => ({t, d:false})), pack:D.checklist.pack.map(t => ({t, d:false}))};
+
+/* ---------- 導覽 ---------- */
+const show = tab => {
+  st.tab = tab;
+  $$('[data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab));
+  $$('[data-sec]').forEach(s => s.hidden = s.id !== tab);
+  if (tab === 'stay') renderTotal();
+  try { if (location.hash.slice(1) !== tab) history.replaceState(null, '', '#' + tab) } catch (e) {}
+};
+$$('[data-tab]').forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+$$('[data-back]').forEach(b => b.addEventListener('click', () => $('#nav').scrollIntoView({behavior:'smooth', block:'start'})));
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['overview','days','prep','stay'].includes(h)) show(h) });
+
+/* ---------- 倒數與今日狀態 ---------- */
+const jstNow = () => { const d = new Date(Date.now() + 9 * 3600e3); return {date:d.toISOString().slice(0,10), hm:d.toISOString().slice(11,16)} };
+const tripDay = () => D.days.findIndex(x => x.date === jstNow().date);
+const renderCD = () => {
+  const now = Date.now(), dep = Date.parse(D.depart), end = Date.parse(D.end), el = $('#cd');
+  if (now < dep) {
+    const m = Math.floor((dep - now) / 60000), dd = Math.floor(m / 1440), hh = Math.floor(m % 1440 / 60);
+    el.innerHTML = `<span class="lbl">距離出發還有</span><span class="big">${dd}</span><span class="lbl">天 ${hh} 小時</span><span class="nx">12/22 14:55 桃園起飛・12:25 報到</span>`;
+  } else if (now <= end) {
+    const i = tripDay(), j = jstNow();
+    if (i < 0) { el.innerHTML = `<span class="lbl">旅途中</span>`; return }
+    const nx = D.days[i].sun.find(x => /^\d\d:\d\d$/.test(x.t) && x.t > j.hm);
+    el.innerHTML = `<span class="lbl">旅程第</span><span class="big">${i + 1}</span><span class="lbl">天・${D.days[i].title}</span><span class="nx">${nx ? `下一站 ${nx.t}｜${esc(nx.n)}` : '今天行程已結束，好好休息'}（日本時間 ${j.hm}）</span>`;
+  } else el.innerHTML = `<span class="big">平安回家</span><span class="nx">名古屋・北陸 5 日旅程已結束，記得整理花費紀錄。</span>`;
+};
+
+/* ---------- 總覽：登機證 ---------- */
+$('#flights').innerHTML = D.flights.map(f => `
+ <article class="card bp">
+  <div class="top">${f.dir}・${f.air}<span>${f.date}</span></div>
+  <div class="mid">
+   <div><div class="code">${f.from.code}</div><div class="t">${f.from.t}</div><div class="ap">${f.from.ap}</div></div>
+   <div class="dur">${ic('plane')}${f.dur}</div>
+   <div class="r"><div class="code">${f.to.code}</div><div class="t">${f.to.t}</div><div class="ap">${f.to.ap}</div></div>
+  </div>
+  <div class="bot"><div><b>航班</b>${f.no}</div><div><b>訂位代號</b>${f.pnr}</div><div><b>備註</b>${f.extra}</div></div>
+ </article>`).join('');
+
+/* ---------- 每日行程 ---------- */
+const kName = {spot:'景點', food:'美食', shop:'購物', air:'機場', hotel:'飯店', etc:'其他'};
+const kCls = {spot:'k-spot', food:'k-food', shop:'k-shop'};
+const wIc = {sun:'sun', cloud:'cloud', snow:'snow', pcloud:'pcloud', rain:'umb'};
+const mvHTML = mv => {
+  if (!mv) return '<div class="gap"></div>';
+  let icon = mv.m === 'walk' ? 'walk' : mv.m === 'bus' ? 'bus' : 'train', txt;
+  if (mv.m === 'walk') txt = `<b>步行</b>・約 ${mv.min} 分・${esc(mv.dist)}`;
+  else if (mv.m === 'bus') txt = `<b>${esc(mv.line)}</b>・約 ${mv.min} 分`;
+  else txt = `<b>${esc(mv.line)}</b>・${esc(mv.from)} → ${esc(mv.to)}・約 ${mv.min} 分${mv.walk ? `<br>出站轉乘步行約 ${mv.walk} 分` : ''}`;
+  return `<div class="mv">${ic(icon)}<div>${txt}${mv.note ? `<br>${esc(mv.note)}` : ''}</div></div>`;
+};
+const rowsHTML = x => {
+  const r = [];
+  if (x.k === 'spot' || x.k === 'etc') x.stay && r.push(['停留', x.stay]);
+  if (x.k === 'food') r.push(['料理', x.cui], ['招牌', x.dish], ['預算', x.bud], ['訂位', x.book]);
+  if (x.k === 'shop') r.push(['推薦', x.goods], ['退稅', x.tax], ['營業', x.hrs]);
+  return r.length ? `<dl>${r.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>` : '';
+};
+const renderDayBtns = () => {
+  $('#dayBtns').innerHTML = D.days.map((d, i) => `<button data-day="${i}" aria-pressed="${i === st.day}"><b>${d.date.slice(5).replace('-', '/')}</b><span>週${d.dow}・Day ${i + 1}</span></button>`).join('');
+  $$('[data-day]').forEach(b => b.addEventListener('click', () => { st.day = +b.dataset.day; renderDay(); b.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'}) }));
+};
+const renderDay = () => {
+  const d = D.days[st.day], h = D.hotels[d.hotel];
+  $$('[data-day]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.day === st.day));
+  $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === st.mode));
+  $('#sum').innerHTML = `
+   <div class="w">${ic(wIc[d.w.ic])}<div><div class="temp">${d.w.hi}° <small>/ ${d.w.lo}°・降雨 ${d.w.rain}%</small> ${d.w.demo ? demo : ''}</div><div class="wear">${esc(d.w.wear)}</div></div></div>
+   <div class="h"><div><b>${esc(st.day === 4 ? '寄放行李：' + h.name : h.name)}</b><br>${esc(h.addr)}<br>${esc(h.st)} 步行${esc(h.walk)}</div><a class="mbtn" href="${mapURL(h.name + ' ' + h.addr)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></div>`;
+  $('#dtitle').textContent = `Day ${st.day + 1}｜${d.title}`;
+  const list = st.mode === 'rain' && d.rain ? d.rain : d.sun;
+  const note = st.mode === 'rain' ? `<div class="rn">${ic('umb')} ${esc(d.rain ? '雨天方案：以室內、地下街與地鐵移動為主。' : d.rainNote)}</div>` : '';
+  $('#tl').innerHTML = note + list.map((x, i) => {
+    const key = d.date + ':' + x.n, isD = !!done[key];
+    return `${i ? mvHTML(x.mv) : ''}<article class="card it ${kCls[x.k] || 'k-none'}${isD ? ' is-done' : ''}" style="--i:${i}">
+     <div class="hd"><span class="tm">${esc(x.t)}</span><span class="tag">${kName[x.k]}</span>${x.must ? '<span class="tag must">必去</span>' : ''}</div>
+     <h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>${rowsHTML(x)}
+     <div class="act"><button class="done" data-key="${esc(key)}" aria-pressed="${isD}">${ic('chk')}${isD ? '已完成' : '標記完成'}</button>${x.map ? `<a class="mbtn" href="${mapURL(x.map)}" target="_blank" rel="noopener">${ic('pin')}地圖</a>` : ''}</div>
+    </article>`;
+  }).join('');
+  $$('#tl .done').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.key; done[k] = !done[k]; if (!done[k]) delete done[k]; sv('done', done);
+    const card = b.closest('.it'); card.classList.toggle('is-done', !!done[k]); card.style.animation = 'none';
+    b.setAttribute('aria-pressed', !!done[k]); b.innerHTML = ic('chk') + (done[k] ? '已完成' : '標記完成');
+  }));
+  const pool = [...D.backups.flatMap(g => g.items), ...D.saved[0].items].filter((x, i, a) => a.findIndex(y => y.n === x.n) === i);
+  const near = pool.filter(x => d.areas.includes(x.area));
+  $('#near').innerHTML = near.length ? `<details class="card bk"><summary>附近備用美食<span>${near.length} 間・${d.areas.join('、')}</span></summary><ul>${d.areas.map(a => near.filter(x => x.area === a).map(x => `<li><div><b>${esc(x.n)}</b>${esc(x.note)}<br><small>${esc(a)}</small></div><a class="mbtn" href="${mapURL(x.q || x.n)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`).join('')).join('')}</ul></details>` : '';
+  renderExp();
+};
+$$('[data-mode]').forEach(b => b.addEventListener('click', () => { st.mode = b.dataset.mode; renderDay() }));
+
+/* ---------- 花費 ---------- */
+const renderExp = () => {
+  const l = exp[st.day] || [];
+  $('#expList').innerHTML = l.length ? l.map((e, i) => `<li><span>${esc(e.n || '未命名')}</span><span class="num">${yen(e.y)}</span><button class="x" data-del="${i}" aria-label="刪除">×</button></li>`).join('') : '<li><span style="color:var(--sub)">還沒有紀錄</span></li>';
+  const s = l.reduce((a, e) => a + e.y, 0);
+  $('#expTot').textContent = `${yen(s)}・約 ${twd(s * rate)}`;
+  $$('[data-del]').forEach(b => b.addEventListener('click', () => { l.splice(+b.dataset.del, 1); exp[st.day] = l; sv('exp', exp); renderExp() }));
+};
+$('#rate').value = rate;
+$('#rate').addEventListener('input', e => { const v = parseFloat(e.target.value); if (v > 0) { rate = v; sv('rate', rate); renderExp() } });
+$('#expForm').addEventListener('submit', e => {
+  e.preventDefault(); const y = parseFloat($('#expAmt').value); if (!(y > 0)) return;
+  (exp[st.day] = exp[st.day] || []).push({y, n:$('#expNote').value.trim()}); sv('exp', exp);
+  $('#expAmt').value = ''; $('#expNote').value = ''; renderExp();
+});
+
+/* ---------- 行前清單 ---------- */
+const renderCL = () => {
+  $$('[data-list]').forEach(b => b.setAttribute('aria-pressed', b.dataset.list === st.list));
+  const l = cl[st.list];
+  $('#cl').innerHTML = l.map((x, i) => `<li class="${x.d ? 'ok' : ''}"><label><input type="checkbox" data-ci="${i}" ${x.d ? 'checked' : ''}><span>${esc(x.t)}</span></label><button class="x" data-cx="${i}" aria-label="移除 ${esc(x.t)}">×</button></li>`).join('') || '<li style="padding:12px 0;color:var(--sub)">清單是空的，從下方新增</li>';
+  const all = [...cl.todo, ...cl.pack], ok = all.filter(x => x.d).length, pct = all.length ? Math.round(ok / all.length * 100) : 0;
+  $('#pTxt').textContent = `${ok} / ${all.length}・${pct}%`; $('#pBar').style.width = pct + '%';
+  $('#cTodo').textContent = `${cl.todo.filter(x => x.d).length}/${cl.todo.length}`;
+  $('#cPack').textContent = `${cl.pack.filter(x => x.d).length}/${cl.pack.length}`;
+  $$('[data-ci]').forEach(c => c.addEventListener('change', () => { l[+c.dataset.ci].d = c.checked; sv('cl', cl); renderCL() }));
+  $$('[data-cx]').forEach(b => b.addEventListener('click', () => { l.splice(+b.dataset.cx, 1); sv('cl', cl); renderCL() }));
+};
+$$('[data-list]').forEach(b => b.addEventListener('click', () => { st.list = b.dataset.list; renderCL() }));
+$('#clForm').addEventListener('submit', e => { e.preventDefault(); const t = $('#clIn').value.trim(); if (!t) return; cl[st.list].push({t, d:false}); sv('cl', cl); $('#clIn').value = ''; renderCL() });
+
+/* ---------- 住宿速查 ---------- */
+$('#hotels').innerHTML = D.hotels.map(h => `
+ <article class="card ht"><h3>${esc(h.name)}</h3>
+  <dl><dt>入住</dt><dd>${esc(h.nights)}</dd><dt>地址</dt><dd>${esc(h.addr)}</dd><dt>最近車站</dt><dd>${esc(h.st)}・步行${esc(h.walk)}</dd>
+  <dt>入住／退房</dt><dd>${h.cin} / ${h.cout} ${h.demo ? demo : ''}</dd><dt>電話</dt><dd><a href="tel:${h.tel.replace(/-/g, '')}">${h.tel}</a></dd><dt>訂房編號</dt><dd>${esc(D.order)}</dd></dl>
+  <a class="mbtn" href="${mapURL(h.name + ' ' + h.addr)}" target="_blank" rel="noopener">${ic('pin')}在 Google 地圖開啟</a>
+ </article>`).join('');
+$('#bk').innerHTML = D.backups.map((g, gi) => `
+ <details class="card bk"${gi === 0 ? ' open' : ''}><summary>${esc(g.g)}<span>${g.items.length} 間</span></summary>
+  <ul>${g.items.map(x => `<li><div><b>${esc(x.n)}</b>${esc(x.note)}<br><small>${esc(x.area)}</small></div><a class="mbtn" href="${mapURL(x.q)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`).join('')}</ul>
+ </details>`).join('');
+const areas = l => [...new Set(l.map(x => x.area || '其他'))];
+$('#sv').innerHTML = `<a class="mbtn" style="justify-content:center;min-height:52px" href="${D.savedLink}" target="_blank" rel="noopener">${ic('pin')}開啟完整 Google 地圖清單</a>` + D.saved.map(g => `
+ <details class="card bk"><summary>${esc(g.g)}<span>${g.items.length} 個</span></summary>
+  <ul>${areas(g.items).map(a => g.items.filter(x => (x.area || '其他') === a).map(x => `<li><div><b>${esc(x.n)}</b>${esc(x.note)}<br><small>${esc(a)}</small></div><a class="mbtn" href="${mapURL(x.q || x.n)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`).join('')).join('')}</ul>
+ </details>`).join('');
+$('#souv').innerHTML =`<div class="sub3">${ic('gift')}依區域推薦</div>` + D.souvenirs.map(s => `<div class="area"><b>${s.area}</b>・<span style="color:var(--sub)">${esc(s.where)}</span><ul>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('') +
+ `<div class="tax"><b>退稅提醒（2026/11/1 起新制）</b><br>購物時先付含稅價，出境時在機場海關確認商品後，由店家退回消費稅。同店同日滿 ¥5,000（未稅）、需本人護照。退稅商品要放在身上或手提，<b>先過海關確認再託運行李</b>，退款方式依店家而定。</div>`;
+$('#quick').innerHTML = `<div class="sub3">${ic('tel')}緊急電話</div>
+ <div class="em"><a href="tel:110" style="background:var(--navy)"><b>110</b>警察</a><a href="tel:119" style="background:var(--red)"><b>119</b>消防・救護</a></div>
+ <ul class="ctc">${D.contacts.map(c => `<li><span>${esc(c.n)}</span><a href="tel:${c.tel.replace(/-/g, '')}">${c.tel}</a></li>`).join('')}</ul>
+ <div class="sub3" style="margin-top:16px">${ic('cal')}訂位與保險</div>
+ <dl class="kv">${D.bookings.map(b => `<dt>${esc(b.n)}</dt><dd>${esc(b.v)} ${b.demo ? demo : ''}</dd>`).join('')}</dl>`;
+const renderTotal = () => {
+  let all = 0;
+  const rows = D.days.map((d, i) => { const s = (exp[i] || []).reduce((a, e) => a + e.y, 0); all += s; return `<li><span>Day ${i + 1}・${d.date.slice(5).replace('-', '/')}</span><span class="num">${yen(s)}</span></li>` }).join('');
+  $('#total').innerHTML = `<div class="sub3">${ic('yen')}5 天花費</div><ul class="daytot">${rows}</ul><div class="tot"><span>總計</span><span class="num">${yen(all)}・約 ${twd(all * rate)}</span></div><p class="note" style="margin-top:8px">在「每日行程」各天下方記帳，這裡自動加總。匯率 1 日圓 = ${rate} 新台幣。</p>`;
+};
+
+/* ---------- 啟動 ---------- */
+const td = tripDay(); if (td >= 0) st.day = td;
+renderCD(); setInterval(renderCD, 30000);
+renderDayBtns(); renderDay(); renderCL(); renderTotal();
+let h0 = ''; try { h0 = location.hash.slice(1) } catch (e) {} if (['overview','days','prep','stay'].includes(h0)) show(h0);
+}
+</script>
+</body>
+</html>
