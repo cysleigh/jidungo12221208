@@ -320,6 +320,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .nf li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
 .nf li:last-child{border-bottom:0}
 .nf li div{flex:1;font-size:15px;line-height:1.5}.nf li b{font-size:16px;display:block}
+.nf .ng{padding:10px 14px 4px;font-size:14px;font-weight:700;color:var(--sub);border-top:1px dashed var(--line)}
 .nf li small{color:var(--sub);font-size:14px}
 .bk{padding:0;overflow:hidden}
 .bk summary{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:56px;padding:0 16px;font-weight:700;font-size:17px;color:var(--on);cursor:pointer;list-style:none}
@@ -429,7 +430,7 @@ const TRIP_DATA = {
      {t:'07:40', k:'food', n:'Tsubame Bread & Milk 名駅店（外帶）', d:'吃過飯店早餐，這裡只外帶一兩個麵包或吐司，當下午柏青哥的點心。外帶通常比內用快。', cui:'天然酵母吐司・外帶', dish:'起司吐司、雞蛋吐司', bud:'¥800–1,500', book:'不需訂位', map:'つばめパン&Milk 名駅店',
       mv:{m:'train', line:'地鐵東山線', from:'榮', to:'名古屋', min:5, walk:8}},
      {t:'09:00', k:'spot', n:'Nana-chan 人偶・地下街', d:'名鐵百貨前的巨型人偶，再逛 ESCA、Unimall 等百貨開門。', stay:'約 50 分', map:'ナナちゃん人形', mv:{m:'walk', min:10, dist:'約 800m'}},
-     {t:'10:00', k:'shop', n:'Takashimaya Gate Tower Mall・名古屋站百貨', d:'百貨一開門就進，由下往上逛：2F Le Labo（香水）→ 3F TOMORROWLAND、EDIFICE / IENA（男女裝）、Anook（耳環配件）→ 4F Spick & Span、Le Talon（女鞋）、JOURNAL STANDARD、Barbour、Dr. Martens、TEN（飾品）→ 5F Ungrid、RANDA（女鞋）、SLY、@cosme → 7F atmos（球鞋）。男裝也可改逛名鐵百貨男士館。', goods:'衣服、耳環、鞋子、香水（Longchamp 在下午的榮三越）', tax:'同店同日滿 ¥5,000（未稅）可退稅，需護照', hrs:'10:00–20:00（Gate Tower 部分到 21:00）', map:'タカシマヤ ゲートタワーモール', mv:{m:'walk', min:5, dist:'約 300m'}},
+     {t:'10:00', k:'shop', n:'Takashimaya Gate Tower Mall・名古屋站百貨', near:['名古屋站'], nearG:['名古屋站 伴手禮・逛街（地圖推薦）'], d:'百貨一開門就進，由下往上逛：2F Le Labo（香水）→ 3F TOMORROWLAND、EDIFICE / IENA（男女裝）、Anook（耳環配件）→ 4F Spick & Span、Le Talon（女鞋）、JOURNAL STANDARD、Barbour、Dr. Martens、TEN（飾品）→ 5F Ungrid、RANDA（女鞋）、SLY、@cosme → 7F atmos（球鞋）。男裝也可改逛名鐵百貨男士館。', goods:'衣服、耳環、鞋子、香水（Longchamp 在下午的榮三越）', tax:'同店同日滿 ¥5,000（未稅）可退稅，需護照', hrs:'10:00–20:00（Gate Tower 部分到 21:00）', map:'タカシマヤ ゲートタワーモール', mv:{m:'walk', min:5, dist:'約 300m'}},
      {t:'11:00', k:'food', n:'矢場とん 名古屋駅三井ビル北館店', near:['名古屋站'], d:'地下街直通，比較不用排。', cui:'味噌豬排', dish:'草鞋豬排定食（味噌／醬汁各半）', bud:'¥1,800–2,500／人', book:'不需訂位', map:'矢場とん 名古屋駅三井ビル北館店', mv:{m:'walk', min:5, dist:'地下街約 350m'}},
      {t:'12:15', k:'spot', n:'綠洲21・水之宇宙船', d:'就在飯店旁，上屋頂的玻璃水池步道拍電視塔。', stay:'約 30 分', must:true, map:'オアシス21', mv:{m:'train', line:'地鐵東山線', from:'名古屋', to:'榮', min:5, walk:3}},
      {t:'12:45', k:'shop', n:'RAYARD 久屋大通公園', d:'電視塔下的公園商場，服飾、雜貨、咖啡沿著公園一路逛。', goods:'服飾、雜貨、戶外品牌', tax:'出境時機場海關確認後退稅', hrs:'約 10:00–20:00（依店家）', map:'RAYARD Hisaya-odori Park', mv:{m:'walk', min:3, dist:'約 200m'}},
@@ -444,7 +445,7 @@ const TRIP_DATA = {
      {t:'06:45', k:'hotel', n:'飯店早餐', d:'VESSEL INN 2F 自助早餐，有名古屋在地料理；供應時間入住時跟櫃台確認。', map:'ベッセルイン栄駅前'},
      {t:'07:40', k:'food', n:'Tsubame Bread & Milk 名駅店（外帶）', d:'只外帶麵包，帶傘排隊。', cui:'天然酵母吐司・外帶', dish:'起司吐司、雞蛋吐司', bud:'¥800–1,500', book:'不需訂位', map:'つばめパン&Milk 名駅店', mv:{m:'train', line:'地鐵東山線', from:'榮', to:'名古屋', min:5, walk:8}},
      {t:'09:00', k:'shop', n:'名古屋站地下街', d:'ESCA、Unimall、名鐵地下全程不淋雨，跳過柳橋市場。', goods:'雜貨、小吃', tax:'依店家', hrs:'約 10:00 起', map:'エスカ地下街', mv:{m:'walk', min:8, dist:'約 600m'}},
-     {t:'10:00', k:'shop', n:'名古屋站百貨', d:'JR 高島屋＋Gate Tower、近鐵 Pass\'e、鬼塚虎。', goods:'服飾、鞋款', tax:'同店同日滿 ¥5,000 可退稅', hrs:'約 10:00–20:00', map:'ジェイアール名古屋タカシマヤ', mv:{m:'walk', min:3, dist:'地下連通'}},
+     {t:'10:00', k:'shop', n:'名古屋站百貨', near:['名古屋站'], nearG:['名古屋站 伴手禮・逛街（地圖推薦）'], d:'JR 高島屋＋Gate Tower、近鐵 Pass\'e、鬼塚虎。', goods:'服飾、鞋款', tax:'同店同日滿 ¥5,000 可退稅', hrs:'約 10:00–20:00', map:'ジェイアール名古屋タカシマヤ', mv:{m:'walk', min:3, dist:'地下連通'}},
      {t:'11:00', k:'food', n:'矢場とん 名古屋駅三井ビル北館店', near:['名古屋站'], d:'地下街直通。', cui:'味噌豬排', dish:'草鞋豬排定食', bud:'¥1,800–2,500／人', book:'不需訂位', map:'矢場とん 名古屋駅三井ビル北館店', mv:{m:'walk', min:5, dist:'地下街'}},
      {t:'12:15', k:'shop', n:'綠洲21 地下・榮地下街・三越', d:'綠洲21 與榮站地下相連，雨天屋頂水之宇宙船可略過；再走地下街到三越、松坂屋。', goods:'服飾、伴手禮', tax:'出境退稅', hrs:'約 10:00–20:00', map:'オアシス21', mv:{m:'train', line:'地鐵東山線', from:'名古屋', to:'榮', min:5}},
      {t:'14:30', k:'etc', n:'柏青哥 King Kanko 千榮住吉店', d:'連打約 5 小時，19:40 前換現金。', stay:'約 5 小時', map:'キング観光サウザンド栄住吉店', mv:{m:'walk', min:10, dist:'約 750m（帶傘）'}},
@@ -516,7 +517,60 @@ const TRIP_DATA = {
       {n:'甚五郎拉麵 やすかわ店', note:'高山醬油拉麵，18:00–23:00', area:'上三之町', q:'甚五郎らーめん やすかわ店'},
       {n:'ふくちゃん', note:'深夜拉麵，週三 22:00 起，只收現金', area:'高山站', q:'ふくちゃん 高山'},
       {n:'Purple Plus', note:'威士忌、琴酒吧，20:00 起', area:'高山', q:'Purple Plus 高山'},
-      {n:'Sake Bar found', note:'日本酒吧，20:00–02:00', area:'高山', q:'Sake Bar found 高山'}]}
+      {n:'Sake Bar found', note:'日本酒吧，20:00–02:00', area:'高山', q:'Sake Bar found 高山'}]},
+    {g:'名古屋站 拉麵（網路推薦）', items:[
+      {n:'江南 JR セントラルタワーズ店', note:'醬油／鹽味拉麵＋手作餃子，車站直結，11:00–22:00，尖峰抽號', area:'名古屋站', q:'江南 JRセントラルタワーズ店'},
+      {n:'肉そば けいすけ 大名古屋ビルヂング', note:'肉蕎麥、八丁味噌肉蕎麥，櫻通口對面 1 分，11:00–23:00', area:'名古屋站', q:'肉そば けいすけ 大名古屋ビルヂング'},
+      {n:'ラーメン 力丸', note:'味噌奶油拉麵，名鐵站 3 分，11:00–23:30', area:'名古屋站', q:'ラーメン力丸 名駅'},
+      {n:'しゃち福 名驛式擔擔麵', note:'JR 站內驛麵通，芝麻擔擔麵／乾拌，11:00–22:00', area:'名古屋站', q:'名驛式担々麺 しゃち福'},
+      {n:'味仙 JR名古屋駅店', note:'台灣拉麵（很辣）、手羽先，站內うまいもん通，11:00–22:30', area:'名古屋站', q:'味仙 JR名古屋駅店'},
+      {n:'麺屋優光 名古屋店', note:'貝出汁拉麵，週五六到 23:00，只收現金', area:'名古屋站', q:'麺屋優光 名古屋店'},
+      {n:'麺屋はやぶさ 名駅店', note:'龍蝦湯麵，西口 5 分，晚上 17:30–23:30', area:'名古屋站', q:'麺屋はやぶさ 名駅店'},
+      {n:'麺家 獅子丸', note:'雞白湯拉麵，新幹線口 5 分，幾乎天天排隊', area:'名古屋站', q:'麺家獅子丸'},
+      {n:'中華そば 二兎', note:'熟成醬油清湯，週五六到 23:00，不收現金', area:'名古屋站', q:'おダシと銀しゃり 中華そば二兎'},
+      {n:'にぼしらーめん88 本店', note:'濃厚小魚乾拉麵，週三休，只收現金', area:'名古屋站', q:'にぼしらーめん88 本店'},
+      {n:'中華そば 大河', note:'早上 06:00 開的醬油拉麵，到 14:00，週日休', area:'名古屋站', q:'中華そば 大河 名古屋'},
+      {n:'柳橋 さんりょう', note:'鮮魚／伊勢蝦濃厚沾麵，只收現金', area:'名古屋站', q:'柳橋 さんりょう'},
+      {n:'ベトコンラーメン 新京 名駅西口店', note:'蒜香豆芽拉麵，營業到隔天 02:00', area:'名古屋站', q:'ベトコンラーメン新京 名駅西口店'}]},
+    {g:'名古屋站 鰻魚飯（網路推薦）', items:[
+      {n:'ひつまぶし 稲生 ESCA店', note:'鰻魚三吃 ¥2,000–3,000，ESCA 地下街，週末 10:30 開、不能訂位', area:'名古屋站', q:'ひつまぶし 稲生 エスカ店'},
+      {n:'まるや本店 JR名古屋駅店', note:'站內うまいもん通，11:00–22:00，不能訂位、可外帶便當', area:'名古屋站', q:'まるや本店 JR名古屋駅店'},
+      {n:'炭焼うな富士 名駅店', note:'三井大樓北館 B1（矢場とん同棟），11:00–21:00，可網路訂', area:'名古屋站', q:'炭焼うな富士 名駅店'},
+      {n:'うなぎ四代目菊川 名古屋本店', note:'整尾備長炭烤鰻，Midland Square 4F，可網路訂', area:'名古屋站', q:'うなぎ四代目菊川 名古屋本店'},
+      {n:'東京竹葉亭 名古屋店', note:'名古屋式＋江戶前式三吃，JR Central Towers 12F', area:'名古屋站', q:'東京竹葉亭 名古屋店'},
+      {n:'昼だけうなぎ屋 名駅店', note:'和牛鰻魚木盒飯 ¥2,900 起，限量丼要早到', area:'名古屋站', q:'昼だけうなぎ屋 名駅店'},
+      {n:'うな善', note:'名古屋式三吃約 ¥5,500，現殺現烤等 30 分以上，週一休', area:'名古屋站', q:'うな善 名古屋'},
+      {n:'那古野 しば福や 名駅店', note:'鰻魚三吃、串炸，週三休，加 10% 服務費', area:'名古屋站', q:'那古野 しば福や 名駅店'}]},
+    {g:'名古屋站 燒肉（網路推薦）', items:[
+      {n:'飛騨牛一頭家 馬喰一代 名古屋WEST', note:'飛驒牛，JR 站 2 分，11:30–24:00 無休，午餐到 15:00', area:'名古屋站', q:'馬喰一代 名古屋WEST'},
+      {n:'最飛びヒレ家 馬喰一代 名古屋EAST', note:'飛驒牛菲力，JR 1 號出口 2 分，11:30–24:00', area:'名古屋站', q:'馬喰一代 名古屋EAST'},
+      {n:'和牛焼肉じろうや 介', note:'至高生牛舌、A5 神戶牛拼盤，櫻通口 3 分，到 24:00', area:'名古屋站', q:'和牛焼肉じろうや 介'},
+      {n:'焼肉&手打ち冷麺 二郎 柳橋店', note:'A5 和牛、手打冷麵，午餐 ¥1,000–2,000', area:'名古屋站', q:'焼肉&手打ち冷麺 二郎 柳橋店'},
+      {n:'THE SEJONG GEMS 名駅店', note:'松阪牛，午餐 ¥2,000–3,000', area:'名古屋站', q:'THE SEJONG GEMS 名駅店'},
+      {n:'松阪牛焼肉 一升びん 名古屋名駅店', note:'A5 松阪牛，16:30–22:00，週日一休', area:'名古屋站', q:'一升びん 名古屋名駅店'},
+      {n:'焼肉 それいけ精香園', note:'尾崎牛，地下直通，17:00–23:00', area:'名古屋站', q:'焼肉 それいけ精香園'},
+      {n:'昇家 名駅', note:'黑毛和牛稀少部位，午餐 ¥3,000–4,000', area:'名古屋站', q:'昇家 名駅'},
+      {n:'炭火焼肉・ホルモン みの吉', note:'內臟燒肉 ¥3,000–4,000，到隔天 03:00，週三休', area:'名古屋站', q:'炭火焼肉ホルモン みの吉'},
+      {n:'名駅de 焼肉 DOURAKU', note:'燒肉吃到飽約 ¥4,200 起', area:'名古屋站', q:'名駅de焼肉 DOURAKU 名駅店'}]},
+    {g:'名古屋站 咖啡・小吃（地圖推薦）', items:[
+      {n:'喫茶リッチ', note:'老派喫茶店早餐', area:'名古屋站', q:'喫茶リッチ 名古屋'},
+      {n:'たか福 JRセントラルタワーズ店', note:'名古屋站美食', area:'名古屋站', q:'たか福 名古屋JRセントラルタワーズ店'},
+      {n:'Café du Ciel', note:'高島屋高樓層咖啡廳，可看名古屋市景', area:'名古屋站', q:'Café du Ciel 名古屋'}]},
+    {g:'名古屋站 伴手禮・逛街（地圖推薦）', shop:true, items:[
+      {n:'青柳總本家 KITTE名古屋店', note:'青柳外郎糕（ういろう），名古屋代表伴手禮', area:'名古屋站', q:'青柳総本家 KITTE名古屋店'},
+      {n:'兩口屋是清 ESCA店', note:'老字號和菓子', area:'名古屋站', q:'両口屋是清 エスカ店'},
+      {n:'美濃忠 JR名古屋高島屋店', note:'上羊羹、和菓子', area:'名古屋站', q:'美濃忠 JR名古屋高島屋店'},
+      {n:'すや JR名古屋高島屋店', note:'栗金飩（栗きんとん），冬季限定', area:'名古屋站', q:'すや JR名古屋高島屋店'},
+      {n:'VINCENT GUERLAIS BISCUITS', note:'法式餅乾禮盒，高島屋', area:'名古屋站', q:'VINCENT GUERLAIS BISCUITS JR名古屋高島屋店'},
+      {n:'Le Supreme JR名古屋高島屋', note:'甜點', area:'名古屋站', q:'Le Supreme JR名古屋タカシマヤ'},
+      {n:'Piyorin Shop', note:'小雞布丁（ぴよりん），名古屋站限定', area:'名古屋站', q:'ぴよりんSHOP 名古屋'},
+      {n:'GIFT KIOSK 名古屋', note:'站內伴手禮店，名古屋限定零食集中', area:'名古屋站', q:'GIFT KIOSK 名古屋'},
+      {n:'ケンエレスタンド JR名古屋駅店', note:'扭蛋、迷你模型', area:'名古屋站', q:'ケンエレスタンド JR名古屋駅店'},
+      {n:'PAPA BUBBLE 名駅店', note:'手工糖果', area:'名古屋站', q:'PAPA BUBBLE 名駅店'},
+      {n:'中川政七商店 Gate Tower Mall', note:'日式生活雜貨', area:'名古屋站', q:'中川政七商店 ジェイアール名古屋タカシマヤ ゲートタワーモール店'},
+      {n:'Bic Camera 名古屋站西店', note:'電器、藥妝、零食，可退稅', area:'名古屋站', q:'ビックカメラ 名古屋駅西店'},
+      {n:'ダイコクドラッグ 名駅店', note:'藥妝', area:'名古屋站', q:'ダイコクドラッグ 名駅店'},
+      {n:'安利美特 名古屋', note:'動漫周邊', area:'名古屋站', q:'アニメイト 名古屋'}]}
   ],
   /* 我的 Google 地圖收藏「名古屋」清單（已排入行程或備用美食的不重複列出） */
   savedLink: 'https://maps.app.goo.gl/oxLWbAXnupPGM8B99',
@@ -612,7 +666,11 @@ const TRIP_DATA = {
       {n:'柳橋中央市場', note:'傳統市場，早上最熱鬧（從行程移出）', area:'名古屋站', q:'柳橋中央市場'},
       {n:'名古屋城', note:'金鯱、本丸御殿，約需 2 小時', area:'市役所站', q:'名古屋城'},
       {n:'名古屋市美術館', note:'白川公園內', area:'伏見', q:'名古屋市美術館'},
-      {n:'德川美術館', note:'尾張德川家收藏', area:'大曾根', q:'徳川美術館'}]},
+      {n:'德川美術館', note:'尾張德川家收藏', area:'大曾根', q:'徳川美術館'},
+      {n:'則武之森（Noritake）', note:'紅磚工廠公園＋餐具店，名古屋站北 15 分', area:'名古屋站', q:'ノリタケの森'},
+      {n:'TOYOTA 產業技術紀念館', note:'織布機到汽車的大型博物館，週一休', area:'名古屋站', q:'トヨタ産業技術記念館'},
+      {n:'中村公園・豐國神社', note:'豐臣秀吉出生地，秀吉清正紀念館', area:'中村公園', q:'中村公園'},
+      {n:'豊臣兄弟！大河ドラマ館', note:'2026 大河劇展館，在中村公園', area:'中村公園', q:'豊臣兄弟 名古屋中村 大河ドラマ館'}]},
     {g:'柏青哥（行程外）', items:[
       {n:'Dynam 岐阜高山店', note:'Day 2 高山晚上可去', area:'高山', q:'ダイナム 岐阜高山店'},
       {n:'Dynam ゆったり館 岐阜高山店', note:'Day 2 高山晚上可去', area:'高山', q:'ダイナム ゆったり館 岐阜高山店'},
@@ -722,11 +780,14 @@ const renderDayBtns = () => {
   $('#dayBtns').innerHTML = D.days.map((d, i) => `<button data-day="${i}" aria-pressed="${i === st.day}"><b>${d.date.slice(5).replace('-', '/')}</b><span>週${d.dow}・Day ${i + 1}</span></button>`).join('');
   $$('[data-day]').forEach(b => b.addEventListener('click', () => { st.day = +b.dataset.day; renderDay(); b.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'}) }));
 };
-const pool = () => [...D.backups.flatMap(g => g.items), ...D.saved[0].items].filter((x, i, a) => a.findIndex(y => y.n === x.n) === i);
+const pool = () => [...D.backups.flatMap(g => g.items.map(y => ({...y, g:g.g, shop:!!g.shop}))), ...D.saved[0].items.map(y => ({...y, g:'我的地圖收藏'}))].filter((x, i, a) => a.findIndex(y => y.n === x.n) === i);
 const nearHTML = x => {
   if (!x.near) return '';
-  const l = pool().filter(y => x.near.includes(y.area)).sort((a, b) => x.near.indexOf(a.area) - x.near.indexOf(b.area));
-  return l.length ? `<details class="nf"><summary>🍜 附近備用美食<span>${l.length} 間・${esc(x.near.join('、'))}</span></summary><ul>${l.map(y => `<li><div><b>${esc(y.n)}</b>${esc(y.note)}<br><small>${esc(y.area)}</small></div><a class="mbtn" href="${mapURL(y.q || y.n)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`).join('')}</ul></details>` : '';
+  const l = pool().filter(y => x.near.includes(y.area) && (x.nearG ? x.nearG.includes(y.g) : !y.shop));
+  if (!l.length) return '';
+  const gs = [...new Set(l.map(y => y.g))];
+  const li = y => `<li><div><b>${esc(y.n)}</b>${esc(y.note)}<br><small>${esc(y.area)}</small></div><a class="mbtn" href="${mapURL(y.q || y.n)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`;
+  return `<details class="nf"><summary>${x.nearG ? '🎁 附近伴手禮・逛街' : '🍜 附近備用美食'}<span>${l.length} 間・${esc(x.near.join('、'))}</span></summary>${gs.map(g => `<div class="ng">${esc(g)}</div><ul>${l.filter(y => y.g === g).map(li).join('')}</ul>`).join('')}</details>`;
 };
 const renderDay = () => {
   const d = D.days[st.day], h = D.hotels[d.hotel];
