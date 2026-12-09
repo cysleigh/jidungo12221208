@@ -320,6 +320,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .nf li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
 .nf li:last-child{border-bottom:0}
 .nf li div{flex:1;font-size:15px;line-height:1.5}.nf li b{font-size:16px;display:block}
+.nf.her{background:#FCEFF3;border-color:var(--pink,#E58FA6)}
+.nf .hn{margin:0;padding:8px 14px 12px;font-size:14px;color:var(--sub)}
 .nf .ng{padding:10px 14px 4px;font-size:14px;font-weight:700;color:var(--sub);border-top:1px dashed var(--line)}
 .nf li small{color:var(--sub);font-size:14px}
 .bk{padding:0;overflow:hidden}
@@ -435,7 +437,12 @@ const TRIP_DATA = {
      {t:'12:15', k:'spot', n:'綠洲21・水之宇宙船', d:'就在飯店旁，上屋頂的玻璃水池步道拍電視塔。', stay:'約 30 分', must:true, map:'オアシス21', mv:{m:'train', line:'地鐵東山線', from:'名古屋', to:'榮', min:5, walk:3}},
      {t:'12:45', k:'shop', n:'RAYARD 久屋大通公園', d:'電視塔下的公園商場，服飾、雜貨、咖啡沿著公園一路逛。', goods:'服飾、雜貨、戶外品牌', tax:'出境時機場海關確認後退稅', hrs:'約 10:00–20:00（依店家）', map:'RAYARD Hisaya-odori Park', mv:{m:'walk', min:3, dist:'約 200m'}},
      {t:'13:30', k:'shop', n:'名古屋榮三越・中日大樓', d:'三越 1F：Longchamp（包包）、化妝品香水櫃 → 3F：女裝、女鞋、飾品混搭的選物樓層。對面中日大樓 2F：mont-bell。附近還有 ZARA、Nike、ABC-MART、THE NORTH FACE+（LACHIC）、無印良品（丸榮 Galleria）。', goods:'Longchamp、香水、女裝女鞋、戶外服飾', tax:'三越 9F 有退稅櫃台；出境時機場海關確認', hrs:'三越 B2–3F 10:00–20:00、4F 以上到 19:00；mont-bell 10:00–20:00', map:'名古屋栄三越', mv:{m:'walk', min:8, dist:'約 600m'}},
-     {t:'14:30', k:'etc', n:'柏青哥 King Kanko 千榮住吉店', d:'連打約 5 小時。只收現金，19:40 前換獎品並到店外兌換處換現金。', stay:'約 5 小時', map:'キング観光サウザンド栄住吉店', mv:{m:'walk', min:10, dist:'約 750m'}},
+     {t:'14:30', k:'etc', n:'柏青哥 King Kanko 千榮住吉店', her:{title:'👩 女友同時段路線（14:30–19:40）', steps:[
+       {t:'14:30', n:'Qu\'il fait bon 水果塔', d:'就在柏青哥店附近（榮 3-17-25），內用常排隊，可先上官網預約；外帶比較快。', map:'キルフェボン 名古屋栄'},
+       {t:'15:30', n:'松坂屋名古屋店 本館・南館', d:'本館重新裝修後主打珠寶、香水和日本設計師品牌，4F 有選物區 CENTRAL STAGE；南館有 Longchamp；本館 B1 赤福茶屋可以歇腳。4F 以上 19:00 關、3F 以下 20:00 關，想逛的樓層先去。', map:'松坂屋 名古屋店'},
+       {t:'17:30', n:'名古屋 PARCO', d:'西館 1F Buly 香水；東館 2F 寶可夢中心、各館有很多平價耳環飾品店，營業到 21:00。', map:'名古屋パルコ'},
+       {t:'19:00', n:'LACHIC 或榮地下街', d:'LACHIC 有 150 多間店，飾品、美妝集中；或逛 Sakaechika 地下街慢慢走。', map:'LACHIC 名古屋'},
+       {t:'19:50', n:'在 Moumoutei 門口會合', d:'柏青哥 19:40 收手，兩人直接到燒肉店會合，20:00 入座。', map:'Moumoutei 名古屋'}]}, d:'連打約 5 小時。只收現金，19:40 前換獎品並到店外兌換處換現金。', stay:'約 5 小時', map:'キング観光サウザンド栄住吉店', mv:{m:'walk', min:10, dist:'約 750m'}},
      {t:'20:00', k:'food', n:'Moumoutei 燒肉', near:['榮', '錦', '伏見'], d:'已預約 2 位，週日公休。', cui:'燒肉・A5 和牛', dish:'和牛套餐、炭烤飛驒牛', bud:'¥6,000–10,000／人', book:'已預約（訂位編號待填）', map:'もうもう亭 名古屋', mv:{m:'walk', min:12, dist:'約 900m'}},
      {t:'21:45', k:'shop', n:'杉藥局 伏見御園店', d:'吃飽散步消化，24 小時營業、評分 4.5，店員很熱心。', goods:'藥妝、保養品、零食', tax:'滿 ¥5,000 可辦退稅', hrs:'24 小時', map:'スギ薬局 伏見御園店', mv:{m:'walk', min:4, dist:'約 300m'}},
      {t:'22:30', k:'shop', n:'唐吉訶德 榮本店（第二輪）', d:'沿廣小路通走回榮，順路補 Day 3 沒買到的東西；就在飯店旁。', goods:'零食、藥妝、伴手禮', tax:'滿 ¥5,000 可辦退稅', hrs:'24 小時', map:'ドン・キホーテ 栄本店', mv:{m:'walk', min:15, dist:'約 1.1km（沿廣小路通）'}},
@@ -448,7 +455,12 @@ const TRIP_DATA = {
      {t:'10:00', k:'shop', n:'名古屋站百貨', near:['名古屋站'], nearG:['名古屋站 伴手禮・逛街（地圖推薦）'], d:'JR 高島屋＋Gate Tower、近鐵 Pass\'e、鬼塚虎。', goods:'服飾、鞋款', tax:'同店同日滿 ¥5,000 可退稅', hrs:'約 10:00–20:00', map:'ジェイアール名古屋タカシマヤ', mv:{m:'walk', min:3, dist:'地下連通'}},
      {t:'11:00', k:'food', n:'矢場とん 名古屋駅三井ビル北館店', near:['名古屋站'], d:'地下街直通。', cui:'味噌豬排', dish:'草鞋豬排定食', bud:'¥1,800–2,500／人', book:'不需訂位', map:'矢場とん 名古屋駅三井ビル北館店', mv:{m:'walk', min:5, dist:'地下街'}},
      {t:'12:15', k:'shop', n:'綠洲21 地下・榮地下街・三越', d:'綠洲21 與榮站地下相連，雨天屋頂水之宇宙船可略過；再走地下街到三越、松坂屋。', goods:'服飾、伴手禮', tax:'出境退稅', hrs:'約 10:00–20:00', map:'オアシス21', mv:{m:'train', line:'地鐵東山線', from:'名古屋', to:'榮', min:5}},
-     {t:'14:30', k:'etc', n:'柏青哥 King Kanko 千榮住吉店', d:'連打約 5 小時，19:40 前換現金。', stay:'約 5 小時', map:'キング観光サウザンド栄住吉店', mv:{m:'walk', min:10, dist:'約 750m（帶傘）'}},
+     {t:'14:30', k:'etc', n:'柏青哥 King Kanko 千榮住吉店', her:{title:'👩 女友同時段路線（14:30–19:40）', steps:[
+       {t:'14:30', n:'Qu\'il fait bon 水果塔', d:'就在柏青哥店附近（榮 3-17-25），內用常排隊，可先上官網預約；外帶比較快。', map:'キルフェボン 名古屋栄'},
+       {t:'15:30', n:'松坂屋名古屋店 本館・南館', d:'本館重新裝修後主打珠寶、香水和日本設計師品牌，4F 有選物區 CENTRAL STAGE；南館有 Longchamp；本館 B1 赤福茶屋可以歇腳。4F 以上 19:00 關、3F 以下 20:00 關，想逛的樓層先去。', map:'松坂屋 名古屋店'},
+       {t:'17:30', n:'名古屋 PARCO', d:'西館 1F Buly 香水；東館 2F 寶可夢中心、各館有很多平價耳環飾品店，營業到 21:00。', map:'名古屋パルコ'},
+       {t:'19:00', n:'LACHIC 或榮地下街', d:'LACHIC 有 150 多間店，飾品、美妝集中；或逛 Sakaechika 地下街慢慢走。', map:'LACHIC 名古屋'},
+       {t:'19:50', n:'在 Moumoutei 門口會合', d:'柏青哥 19:40 收手，兩人直接到燒肉店會合，20:00 入座。', map:'Moumoutei 名古屋'}]}, d:'連打約 5 小時，19:40 前換現金。', stay:'約 5 小時', map:'キング観光サウザンド栄住吉店', mv:{m:'walk', min:10, dist:'約 750m（帶傘）'}},
      {t:'20:00', k:'food', n:'Moumoutei 燒肉', near:['榮', '錦', '伏見'], d:'已預約 2 位。', cui:'燒肉・A5 和牛', dish:'和牛套餐', bud:'¥6,000–10,000／人', book:'已預約（訂位編號待填）', map:'もうもう亭 名古屋', mv:{m:'train', line:'地鐵東山線', from:'榮', to:'伏見', min:2, walk:6, note:'從住吉店先走回榮站'}},
      {t:'21:45', k:'shop', n:'杉藥局 伏見御園店', d:'24 小時營業，吃飽順路逛藥妝。', goods:'藥妝、保養品', tax:'滿 ¥5,000 可辦退稅', hrs:'24 小時', map:'スギ薬局 伏見御園店', mv:{m:'walk', min:4, dist:'約 300m'}},
      {t:'22:30', k:'shop', n:'唐吉訶德 榮本店（第二輪）', d:'雨天搭地鐵回榮，從 1 號出口出來就到。', goods:'零食、藥妝、伴手禮', tax:'滿 ¥5,000 可辦退稅', hrs:'24 小時', map:'ドン・キホーテ 栄本店', mv:{m:'train', line:'地鐵東山線', from:'伏見', to:'榮', min:2, walk:3}},
@@ -464,7 +476,11 @@ const TRIP_DATA = {
      {t:'09:50', k:'etc', n:'蓬莱軒拿號碼牌', d:'松坂屋「南館」10F，指定 11:00 入座。', map:'あつた蓬莱軒 松坂屋店', mv:{m:'walk', min:12, dist:'約 900m'}},
      {t:'10:15', k:'shop', n:'大須商店街（或 PARCO）', d:'古著、烤飯糰おにまる、五平餅；商店街有遮雨棚。想逛品牌的話改去矢場町的名古屋 PARCO（10:00 開）：東館 2F 寶可夢中心、FREAK\'S STORE、MIZUNO，西館 1F NUBIAN、STUDIOUS MENS、Buly 香水；隔壁松坂屋南館有 Longchamp、本館 B1 赤福茶屋，Qu\'il fait bon 水果塔也在附近。', goods:'古著、小吃', tax:'部分店家可退稅', hrs:'約 10:00–20:00', map:'大須商店街', mv:{m:'walk', min:10, dist:'約 800m'}},
      {t:'11:00', k:'food', n:'あつた蓬莱軒 松坂屋店', near:['矢場町', '榮'], d:'鰻魚飯三吃創始老店，週二公休。', cui:'鰻魚飯', dish:'ひつまぶし（鰻魚飯三吃）', bud:'¥5,000–6,500／人', book:'號碼牌制（09:50 先拿）', map:'あつた蓬莱軒 松坂屋店', mv:{m:'walk', min:10, dist:'約 800m'}},
-     {t:'11:45', k:'etc', n:'柏青哥 King Kanko 千榮若宮大通店', d:'打 3 小時，14:40 收手換現金。', stay:'約 3 小時', map:'キング観光サウザンド栄若宮大通店', mv:{m:'walk', min:10, dist:'約 750m'}},
+     {t:'11:45', k:'etc', n:'柏青哥 King Kanko 千榮若宮大通店', her:{title:'👩 女友同時段路線（11:45–14:40）', steps:[
+       {t:'11:45', n:'松坂屋 南館 → 本館', d:'吃完蓬莱軒就在南館，直接逛 Longchamp、香水、飾品；本館 B1、B2 是伴手禮食品街，可以一起買。', map:'松坂屋 名古屋店'},
+       {t:'13:00', n:'名古屋 PARCO', d:'走 5 分鐘，耳環飾品店多，西館 1F Buly 香水。', map:'名古屋パルコ'},
+       {t:'14:00', n:'Qu\'il fait bon 外帶水果塔', d:'帶上飛機前吃，或回飯店路上吃。', map:'キルフェボン 名古屋栄'},
+       {t:'14:30', n:'回 VESSEL INN 會合', d:'柏青哥 14:40 收手，飯店大廳會合拿行李。', map:'ベッセルイン栄駅前'}]}, d:'打 3 小時，14:40 收手換現金。', stay:'約 3 小時', map:'キング観光サウザンド栄若宮大通店', mv:{m:'walk', min:10, dist:'約 750m'}},
      {t:'14:40', k:'hotel', n:'回飯店拿行李・集合', d:'依導遊公布的集合時間調整。', map:'ベッセルイン栄駅前', mv:{m:'walk', min:15, dist:'約 1.2km'}},
      {t:'19:40', k:'air', n:'JX839 回台灣', d:'機場報到後先過海關確認退稅商品，再託運行李。22:15 抵達桃園（台灣時間）。', map:'中部国際空港', mv:{m:'bus', line:'團體巴士', min:50}}
     ],
@@ -477,7 +493,11 @@ const TRIP_DATA = {
      {t:'10:00', k:'etc', n:'蓬莱軒拿號碼牌', d:'松坂屋南館 10F。', map:'あつた蓬莱軒 松坂屋店', mv:{m:'train', line:'地鐵名城線', from:'上前津', to:'矢場町', min:2, walk:2, note:'矢場町站與松坂屋地下直通'}},
      {t:'10:15', k:'shop', n:'松坂屋・地下美食街', d:'待在館內逛到 11:00，順便買伴手禮。', goods:'蝦仙貝、外郎、千なり', tax:'出境退稅', hrs:'10:00–20:00', map:'松坂屋名古屋店'},
      {t:'11:00', k:'food', n:'あつた蓬莱軒 松坂屋店', near:['矢場町', '榮'], d:'鰻魚飯三吃。', cui:'鰻魚飯', dish:'ひつまぶし', bud:'¥5,000–6,500／人', book:'號碼牌制', map:'あつた蓬莱軒 松坂屋店'},
-     {t:'11:45', k:'etc', n:'柏青哥 King Kanko 千榮若宮大通店', d:'打 3 小時，14:40 收手。', stay:'約 3 小時', map:'キング観光サウザンド栄若宮大通店', mv:{m:'walk', min:10, dist:'約 750m（帶傘）'}},
+     {t:'11:45', k:'etc', n:'柏青哥 King Kanko 千榮若宮大通店', her:{title:'👩 女友同時段路線（11:45–14:40）', steps:[
+       {t:'11:45', n:'松坂屋 南館 → 本館', d:'吃完蓬莱軒就在南館，直接逛 Longchamp、香水、飾品；本館 B1、B2 是伴手禮食品街，可以一起買。', map:'松坂屋 名古屋店'},
+       {t:'13:00', n:'名古屋 PARCO', d:'走 5 分鐘，耳環飾品店多，西館 1F Buly 香水。', map:'名古屋パルコ'},
+       {t:'14:00', n:'Qu\'il fait bon 外帶水果塔', d:'帶上飛機前吃，或回飯店路上吃。', map:'キルフェボン 名古屋栄'},
+       {t:'14:30', n:'回 VESSEL INN 會合', d:'柏青哥 14:40 收手，飯店大廳會合拿行李。', map:'ベッセルイン栄駅前'}]}, d:'打 3 小時，14:40 收手。', stay:'約 3 小時', map:'キング観光サウザンド栄若宮大通店', mv:{m:'walk', min:10, dist:'約 750m（帶傘）'}},
      {t:'14:40', k:'hotel', n:'回飯店拿行李・集合', d:'雨天搭地鐵。', map:'ベッセルイン栄駅前', mv:{m:'train', line:'地鐵名城線', from:'矢場町', to:'榮', min:2, walk:5}},
      {t:'19:40', k:'air', n:'JX839 回台灣', d:'22:15 抵達桃園。', map:'中部国際空港', mv:{m:'bus', line:'團體巴士', min:50}}
     ]}
@@ -781,6 +801,7 @@ const renderDayBtns = () => {
   $$('[data-day]').forEach(b => b.addEventListener('click', () => { st.day = +b.dataset.day; renderDay(); b.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'}) }));
 };
 const pool = () => [...D.backups.flatMap(g => g.items.map(y => ({...y, g:g.g, shop:!!g.shop}))), ...D.saved[0].items.map(y => ({...y, g:'我的地圖收藏'}))].filter((x, i, a) => a.findIndex(y => y.n === x.n) === i);
+const herHTML = x => x.her ? `<details class="nf her"><summary>${esc(x.her.title)}</summary><ul>${x.her.steps.map(y => `<li><div><b>${esc(y.t)}・${esc(y.n)}</b>${esc(y.d)}</div><a class="mbtn" href="${mapURL(y.map)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`).join('')}</ul><p class="hn">💡 分開前互相開啟 LINE 位置分享；身上留現金，退稅記得帶護照。</p></details>` : '';
 const nearHTML = x => {
   if (!x.near) return '';
   const l = pool().filter(y => x.near.includes(y.area) && (x.nearG ? x.nearG.includes(y.g) : !y.shop));
@@ -803,7 +824,7 @@ const renderDay = () => {
     const key = d.date + ':' + x.n, isD = !!done[key];
     return `${i ? mvHTML(x.mv) : ''}<article class="card it ${kCls[x.k] || 'k-none'}${isD ? ' is-done' : ''}" style="--i:${i}">
      <div class="hd"><span class="tm">${esc(x.t)}</span><span class="tag">${kName[x.k]}</span>${x.must ? '<span class="tag must">必去</span>' : ''}</div>
-     <h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>${rowsHTML(x)}${nearHTML(x)}
+     <h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>${rowsHTML(x)}${herHTML(x)}${nearHTML(x)}
      <div class="act"><button class="done" data-key="${esc(key)}" aria-pressed="${isD}">${ic('chk')}${isD ? '已完成' : '標記完成'}</button>${x.map ? `<a class="mbtn" href="${mapURL(x.map)}" target="_blank" rel="noopener">${ic('pin')}地圖</a>` : ''}</div>
     </article>`;
   }).join('');
