@@ -333,6 +333,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .nf li:last-child{border-bottom:0}
 .nf li div{flex:1;font-size:15px;line-height:1.5}.nf li b{font-size:16px;display:block}
 .nf.her{background:rgba(229,143,166,.16);border-color:#E58FA6}
+.nf.bag{background:light-dark(#E6EEF8,#1B2A3E);border-color:#5B7FA8}
+.nf .bp{display:inline-block;font-weight:800;color:var(--on);margin-right:8px}
 .nf .hn{margin:0;padding:8px 14px 12px;font-size:14px;color:var(--sub)}
 .nf .ng{padding:10px 14px 4px;font-size:14px;font-weight:700;color:var(--sub);border-top:1px dashed var(--line)}
 .nf li small{color:var(--sub);font-size:14px}
@@ -444,11 +446,11 @@ const TRIP_DATA = {
      {t:'07:40', k:'food', n:'Tsubame Bread & Milk 名駅店（外帶）', d:'吃過飯店早餐，這裡只外帶一兩個麵包或吐司，當下午柏青哥的點心。外帶通常比內用快。', cui:'天然酵母吐司・外帶', dish:'起司吐司、雞蛋吐司', bud:'¥800–1,500', book:'不需訂位', map:'つばめパン&Milk 名駅店',
       mv:{m:'train', line:'地鐵東山線', from:'榮', to:'名古屋', min:5, walk:8}},
      {t:'09:00', k:'spot', n:'Nana-chan 人偶・地下街', d:'名鐵百貨前的巨型人偶，再逛 ESCA、Unimall 等百貨開門。', stay:'約 50 分', map:'ナナちゃん人形', mv:{m:'walk', min:10, dist:'約 800m'}},
-     {t:'10:00', k:'shop', n:'Takashimaya Gate Tower Mall・名古屋站百貨', near:['名古屋站'], nearG:['名古屋站 伴手禮・逛街（地圖推薦）'], d:'百貨一開門就進，由下往上逛：2F Le Labo（香水）→ 3F TOMORROWLAND、EDIFICE / IENA（男女裝）、Anook（耳環配件）→ 4F Spick & Span、Le Talon（女鞋）、JOURNAL STANDARD、Barbour、Dr. Martens、TEN（飾品）→ 5F Ungrid、RANDA（女鞋）、SLY、@cosme → 7F atmos（球鞋）。男裝也可改逛名鐵百貨男士館。', goods:'衣服、耳環、鞋子、香水（Longchamp 在下午的榮三越）', tax:'同店同日滿 ¥5,000（未稅）可退稅，需護照', hrs:'10:00–20:00（Gate Tower 部分到 21:00）', map:'タカシマヤ ゲートタワーモール', mv:{m:'walk', min:5, dist:'約 300m'}},
+     {t:'10:00', k:'shop', n:'Takashimaya Gate Tower Mall・名古屋站百貨', bags:'meieki', near:['名古屋站'], nearG:['名古屋站 伴手禮・逛街（地圖推薦）'], d:'百貨一開門就進，由下往上逛：2F Le Labo（香水）→ 3F TOMORROWLAND、EDIFICE / IENA（男女裝）、Anook（耳環配件）→ 4F Spick & Span、Le Talon（女鞋）、JOURNAL STANDARD、Barbour、Dr. Martens、TEN（飾品）→ 5F Ungrid、RANDA（女鞋）、SLY、@cosme → 7F atmos（球鞋）。男裝也可改逛名鐵百貨男士館。', goods:'衣服、耳環、鞋子、香水（Longchamp 在下午的榮三越）', tax:'同店同日滿 ¥5,000（未稅）可退稅，需護照', hrs:'10:00–20:00（Gate Tower 部分到 21:00）', map:'タカシマヤ ゲートタワーモール', mv:{m:'walk', min:5, dist:'約 300m'}},
      {t:'11:00', k:'food', n:'矢場とん 名古屋駅三井ビル北館店', near:['名古屋站'], d:'地下街直通，比較不用排。', cui:'味噌豬排', dish:'草鞋豬排定食（味噌／醬汁各半）', bud:'¥1,800–2,500／人', book:'不需訂位', map:'矢場とん 名古屋駅三井ビル北館店', mv:{m:'walk', min:5, dist:'地下街約 350m'}},
      {t:'12:15', k:'spot', n:'綠洲21・水之宇宙船', d:'就在飯店旁，上屋頂的玻璃水池步道拍電視塔。', stay:'約 30 分', must:true, map:'オアシス21', mv:{m:'train', line:'地鐵東山線', from:'名古屋', to:'榮', min:5, walk:3}},
      {t:'12:45', k:'shop', n:'RAYARD 久屋大通公園', d:'電視塔下的公園商場，服飾、雜貨、咖啡沿著公園一路逛。', goods:'服飾、雜貨、戶外品牌', tax:'出境時機場海關確認後退稅', hrs:'約 10:00–20:00（依店家）', map:'RAYARD Hisaya-odori Park', mv:{m:'walk', min:3, dist:'約 200m'}},
-     {t:'13:30', k:'shop', n:'名古屋榮三越・中日大樓', d:'三越 1F：Longchamp（包包）、化妝品香水櫃 → 3F：女裝、女鞋、飾品混搭的選物樓層。對面中日大樓 2F：mont-bell。附近還有 ZARA、Nike、ABC-MART、THE NORTH FACE+（LACHIC）、無印良品（丸榮 Galleria）。', goods:'Longchamp、香水、女裝女鞋、戶外服飾', tax:'三越 9F 有退稅櫃台；出境時機場海關確認', hrs:'三越 B2–3F 10:00–20:00、4F 以上到 19:00；mont-bell 10:00–20:00', map:'名古屋栄三越', mv:{m:'walk', min:8, dist:'約 600m'}},
+     {t:'13:30', k:'shop', n:'名古屋榮三越・中日大樓', bags:'sakae', d:'三越 1F：Longchamp（包包）、化妝品香水櫃 → 3F：女裝、女鞋、飾品混搭的選物樓層。對面中日大樓 2F：mont-bell。附近還有 ZARA、Nike、ABC-MART、THE NORTH FACE+（LACHIC）、無印良品（丸榮 Galleria）。', goods:'Longchamp、香水、女裝女鞋、戶外服飾', tax:'三越 9F 有退稅櫃台；出境時機場海關確認', hrs:'三越 B2–3F 10:00–20:00、4F 以上到 19:00；mont-bell 10:00–20:00', map:'名古屋栄三越', mv:{m:'walk', min:8, dist:'約 600m'}},
      {t:'14:30', k:'etc', n:'柏青哥 King Kanko 千榮住吉店', her:{title:'👩 女友同時段路線（14:30–19:40）', steps:[
        {t:'14:30', n:'Qu\'il fait bon 水果塔', d:'就在柏青哥店附近（榮 3-17-25），內用常排隊，可先上官網預約；外帶比較快。', map:'キルフェボン 名古屋栄'},
        {t:'15:30', n:'松坂屋名古屋店 本館・南館', d:'本館重新裝修後主打珠寶、香水和日本設計師品牌，4F 有選物區 CENTRAL STAGE；南館有 Longchamp；本館 B1 赤福茶屋可以歇腳。4F 以上 19:00 關、3F 以下 20:00 關，想逛的樓層先去。', map:'松坂屋 名古屋店'},
@@ -464,9 +466,9 @@ const TRIP_DATA = {
      {t:'06:45', k:'hotel', n:'飯店早餐', d:'VESSEL INN 2F 自助早餐，有名古屋在地料理；供應時間入住時跟櫃台確認。', map:'ベッセルイン栄駅前'},
      {t:'07:40', k:'food', n:'Tsubame Bread & Milk 名駅店（外帶）', d:'只外帶麵包，帶傘排隊。', cui:'天然酵母吐司・外帶', dish:'起司吐司、雞蛋吐司', bud:'¥800–1,500', book:'不需訂位', map:'つばめパン&Milk 名駅店', mv:{m:'train', line:'地鐵東山線', from:'榮', to:'名古屋', min:5, walk:8}},
      {t:'09:00', k:'shop', n:'名古屋站地下街', d:'ESCA、Unimall、名鐵地下全程不淋雨，跳過柳橋市場。', goods:'雜貨、小吃', tax:'依店家', hrs:'約 10:00 起', map:'エスカ地下街', mv:{m:'walk', min:8, dist:'約 600m'}},
-     {t:'10:00', k:'shop', n:'名古屋站百貨', near:['名古屋站'], nearG:['名古屋站 伴手禮・逛街（地圖推薦）'], d:'JR 高島屋＋Gate Tower、近鐵 Pass\'e、鬼塚虎。', goods:'服飾、鞋款', tax:'同店同日滿 ¥5,000 可退稅', hrs:'約 10:00–20:00', map:'ジェイアール名古屋タカシマヤ', mv:{m:'walk', min:3, dist:'地下連通'}},
+     {t:'10:00', k:'shop', n:'名古屋站百貨', bags:'meieki', near:['名古屋站'], nearG:['名古屋站 伴手禮・逛街（地圖推薦）'], d:'JR 高島屋＋Gate Tower、近鐵 Pass\'e、鬼塚虎。', goods:'服飾、鞋款', tax:'同店同日滿 ¥5,000 可退稅', hrs:'約 10:00–20:00', map:'ジェイアール名古屋タカシマヤ', mv:{m:'walk', min:3, dist:'地下連通'}},
      {t:'11:00', k:'food', n:'矢場とん 名古屋駅三井ビル北館店', near:['名古屋站'], d:'地下街直通。', cui:'味噌豬排', dish:'草鞋豬排定食', bud:'¥1,800–2,500／人', book:'不需訂位', map:'矢場とん 名古屋駅三井ビル北館店', mv:{m:'walk', min:5, dist:'地下街'}},
-     {t:'12:15', k:'shop', n:'綠洲21 地下・榮地下街・三越', d:'綠洲21 與榮站地下相連，雨天屋頂水之宇宙船可略過；再走地下街到三越、松坂屋。', goods:'服飾、伴手禮', tax:'出境退稅', hrs:'約 10:00–20:00', map:'オアシス21', mv:{m:'train', line:'地鐵東山線', from:'名古屋', to:'榮', min:5}},
+     {t:'12:15', k:'shop', n:'綠洲21 地下・榮地下街・三越', bags:'sakae', d:'綠洲21 與榮站地下相連，雨天屋頂水之宇宙船可略過；再走地下街到三越、松坂屋。', goods:'服飾、伴手禮', tax:'出境退稅', hrs:'約 10:00–20:00', map:'オアシス21', mv:{m:'train', line:'地鐵東山線', from:'名古屋', to:'榮', min:5}},
      {t:'14:30', k:'etc', n:'柏青哥 King Kanko 千榮住吉店', her:{title:'👩 女友同時段路線（14:30–19:40）', steps:[
        {t:'14:30', n:'Qu\'il fait bon 水果塔', d:'就在柏青哥店附近（榮 3-17-25），內用常排隊，可先上官網預約；外帶比較快。', map:'キルフェボン 名古屋栄'},
        {t:'15:30', n:'松坂屋名古屋店 本館・南館', d:'本館重新裝修後主打珠寶、香水和日本設計師品牌，4F 有選物區 CENTRAL STAGE；南館有 Longchamp；本館 B1 赤福茶屋可以歇腳。4F 以上 19:00 關、3F 以下 20:00 關，想逛的樓層先去。', map:'松坂屋 名古屋店'},
@@ -519,6 +521,12 @@ const TRIP_DATA = {
     pack:['護照','日幣現金・信用卡','防滑鞋','手套・毛帽・圍巾','發熱衣','行動電源（只能手提）','充電線（日本插頭與台灣相同）','常備藥','摺疊傘','購物袋']
   },
   /* 備用美食：主行程客滿、公休或想換口味時用 */
+  bags: [
+   {at:'sakae', top:true, n:'Arc\'teryx Granville 16（後背包）', tag:'16L・730g・13–16 吋筆電', d:'背面獨立筆電層，前面小物拉鍊袋＋紅色鑰匙扣，主袋大開口好拿；全壓膠防潑水、純黑極簡，西裝休閒都搭。', p:'¥34,100', s:'Arc\'teryx 名古屋品牌店・HAERA 2F（榮站直通）', hrs:'10:00–22:00（商場時間）', map:'アークテリクス 名古屋 HAERA'},
+   {at:'sakae', n:'POTR RIDE 郵差包（997-05361）', tag:'約 14L・1,040g・16 吋筆電', d:'外 5 袋＋內 2 袋，背面拉鍊不掀蓋也能拿東西；吉田カバン日本製，附原廠單車鏈條，最有型。想更小可看同系列 2Way 托特（A4、13 吋）。', p:'¥66,000', s:'POTR NAGOYA・LACHIC 4F（榮三越旁，可免稅）', hrs:'11:00–21:00', map:'POTR NAGOYA ラシック'},
+   {at:'meieki', n:'master-piece Potential 背包 M（01741-V3）', tag:'約 15L・910g・筆電／平板', d:'背面筆電拉鍊袋、前袋、翻蓋袋、側袋＋水壺袋，側邊拉鍊不開翻蓋就能拿；20,000mm 防水布、扣環可換色。想要主袋全開＋內隔層選 2WAY 款（01752，¥58,300）。', p:'¥53,900', s:'MSPC PRODUCT NAGOYA・Gate Tower Mall 4F', hrs:'10:00–20:00', map:'MSPC PRODUCT NAGOYA タカシマヤ ゲートタワーモール'},
+   {at:'meieki', n:'PORTER 各系列（吉田カバン專櫃）', tag:'一次比較多款', d:'想現場比 PORTER 經典系列的大小、肩背或後背，來這裡最快；就在 Gate Tower 隔壁。', p:'依款式', s:'JR 名古屋高島屋 吉田カバン PORTER', hrs:'10:00–20:00', map:'吉田カバン ポーター ジェイアール名古屋タカシマヤ'}
+  ],
   backups: [
     {g:'名古屋 續攤（居酒屋・拉麵）', items:[
       {n:'いぶし銀 伏見', note:'爐端燒，評分 4.8，17:00–23:30，週一公休；熱門建議訂位 050-5448-6719', area:'伏見', q:'いぶし銀 伏見'},
@@ -814,6 +822,12 @@ const renderDayBtns = () => {
 };
 const pool = () => [...D.backups.flatMap(g => g.items.map(y => ({...y, g:g.g, shop:!!g.shop}))), ...D.saved[0].items.map(y => ({...y, g:'我的地圖收藏'}))].filter((x, i, a) => a.findIndex(y => y.n === x.n) === i);
 const herHTML = x => x.her ? `<details class="nf her"><summary>${esc(x.her.title)}</summary><ul>${x.her.steps.map(y => `<li><div><b>${esc(y.t)}・${esc(y.n)}</b>${esc(y.d)}</div><a class="mbtn" href="${mapURL(y.map)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`).join('')}</ul><p class="hn">💡 分開前互相開啟 LINE 位置分享；身上留現金，退稅記得帶護照。</p></details>` : '';
+const bagHTML = x => {
+  if (!x.bags || !D.bags) return '';
+  const l = D.bags.filter(y => y.at === x.bags);
+  if (!l.length) return '';
+  return `<details class="nf bag"><summary>👜 我的工作機能包候選<span>${l.length} 款・${x.bags === 'sakae' ? '榮' : '名古屋站'}</span></summary><ul>${l.map(y => `<li><div><b>${y.top ? '⭐ ' : ''}${esc(y.n)}</b><small>${esc(y.tag)}</small><br>${esc(y.d)}<br><span class="bp">${esc(y.p)}</span>${esc(y.s)}<br><small>營業 ${esc(y.hrs)}</small></div><a class="mbtn" href="${mapURL(y.map)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`).join('')}</ul><p class="hn">💡 價格為日本含稅定價，實際以店內為準；同店同日滿 ¥5,000（未稅）可退稅，帶護照，出境時在機場確認。</p></details>`;
+};
 const nearHTML = x => {
   if (!x.near) return '';
   const l = pool().filter(y => x.near.includes(y.area) && (x.nearG ? x.nearG.includes(y.g) : !y.shop));
@@ -836,7 +850,7 @@ const renderDay = () => {
     const key = d.date + ':' + x.n, isD = !!done[key];
     return `${i ? mvHTML(x.mv) : ''}<article class="card it ${kCls[x.k] || 'k-none'}${isD ? ' is-done' : ''}" style="--i:${i}">
      <div class="hd"><span class="tm">${esc(x.t)}</span><span class="tag">${kName[x.k]}</span>${x.must ? '<span class="tag must">必去</span>' : ''}</div>
-     <h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>${rowsHTML(x)}${herHTML(x)}${nearHTML(x)}
+     <h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>${rowsHTML(x)}${herHTML(x)}${bagHTML(x)}${nearHTML(x)}
      <div class="act"><button class="done" data-key="${esc(key)}" aria-pressed="${isD}">${ic('chk')}${isD ? '已完成' : '標記完成'}</button>${x.map ? `<a class="mbtn" href="${mapURL(x.map)}" target="_blank" rel="noopener">${ic('pin')}地圖</a>` : ''}</div>
     </article>`;
   }).join('');
