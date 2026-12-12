@@ -522,10 +522,10 @@ const TRIP_DATA = {
   },
   /* 備用美食：主行程客滿、公休或想換口味時用 */
   bags: [
-   {at:'sakae', top:true, n:'Arc\'teryx Granville 16（後背包）', tag:'16L・730g・13–16 吋筆電', d:'背面獨立筆電層，前面小物拉鍊袋＋紅色鑰匙扣，主袋大開口好拿；全壓膠防潑水、純黑極簡，西裝休閒都搭。', p:'¥34,100', s:'Arc\'teryx 名古屋品牌店・HAERA 2F（榮站直通）', hrs:'10:00–22:00（商場時間）', map:'アークテリクス 名古屋 HAERA'},
-   {at:'sakae', n:'POTR RIDE 郵差包（997-05361）', tag:'約 14L・1,040g・16 吋筆電', d:'外 5 袋＋內 2 袋，背面拉鍊不掀蓋也能拿東西；吉田カバン日本製，附原廠單車鏈條，最有型。想更小可看同系列 2Way 托特（A4、13 吋）。', p:'¥66,000', s:'POTR NAGOYA・LACHIC 4F（榮三越旁，可免稅）', hrs:'11:00–21:00', map:'POTR NAGOYA ラシック'},
-   {at:'meieki', n:'master-piece Potential 背包 M（01741-V3）', tag:'約 15L・910g・筆電／平板', d:'背面筆電拉鍊袋、前袋、翻蓋袋、側袋＋水壺袋，側邊拉鍊不開翻蓋就能拿；20,000mm 防水布、扣環可換色。想要主袋全開＋內隔層選 2WAY 款（01752，¥58,300）。', p:'¥53,900', s:'MSPC PRODUCT NAGOYA・Gate Tower Mall 4F', hrs:'10:00–20:00', map:'MSPC PRODUCT NAGOYA タカシマヤ ゲートタワーモール'},
-   {at:'meieki', n:'PORTER 各系列（吉田カバン專櫃）', tag:'一次比較多款', d:'想現場比 PORTER 經典系列的大小、肩背或後背，來這裡最快；就在 Gate Tower 隔壁。', p:'依款式', s:'JR 名古屋高島屋 吉田カバン PORTER', hrs:'10:00–20:00', map:'吉田カバン ポーター ジェイアール名古屋タカシマヤ'}
+   {at:'meieki', top:true, n:'master-piece Potential 2WAY 迷你側背（01757-V3）', tag:'24×16×6.5cm・470g・肩背／手提', d:'最像你照片那款：前面拉鍊袋、主袋背面拉鍊袋、網袋、背面扣袋，兩側掛環可掛鑰匙；20,000mm 防水布，背帶可拆。', p:'¥25,300', s:'MSPC PRODUCT NAGOYA・Gate Tower Mall 4F', hrs:'10:00–20:00', map:'MSPC PRODUCT NAGOYA タカシマヤ ゲートタワーモール'},
+   {at:'meieki', n:'PORTER FORCE 側背包（855-05458）', tag:'26×17×2.5cm・扁薄款', d:'軍風尼龍，前面拉鍊袋，主袋內有魔鬼氈袋、透明袋和筆插，A4 橫放得下；日本製。', p:'¥30,800', s:'JR 名古屋高島屋 吉田カバン PORTER', hrs:'10:00–20:00', map:'吉田カバン ポーター ジェイアール名古屋タカシマヤ'},
+   {at:'sakae', n:'POTR RIDE 側背包（997-05362）', tag:'21×17×11cm・兩層', d:'兩層分隔，可放 350ml 水瓶，有快拉調整背帶和原廠單車鏈條，三款裡最有設計感；吉田カバン日本製。', p:'¥47,300', s:'POTR NAGOYA・LACHIC 4F（榮三越旁，可免稅）', hrs:'11:00–21:00', map:'POTR NAGOYA ラシック'},
+   {at:'sakae', n:'Arc\'teryx Mantis 2 腰包／斜背', tag:'2.5L・25.5×21.5×10cm', d:'前面拉鍊快取袋，主袋內有開放袋和拉鍊安全袋，背面手機袋；斜背或腰背都行，最便宜。', p:'¥8,470', s:'Arc\'teryx 名古屋品牌店・HAERA 2F（榮站直通）', hrs:'10:00–22:00（商場時間）', map:'アークテリクス 名古屋 HAERA'}
   ],
   backups: [
     {g:'名古屋 續攤（居酒屋・拉麵）', items:[
@@ -826,7 +826,7 @@ const bagHTML = x => {
   if (!x.bags || !D.bags) return '';
   const l = D.bags.filter(y => y.at === x.bags);
   if (!l.length) return '';
-  return `<details class="nf bag"><summary>👜 我的工作機能包候選<span>${l.length} 款・${x.bags === 'sakae' ? '榮' : '名古屋站'}</span></summary><ul>${l.map(y => `<li><div><b>${y.top ? '⭐ ' : ''}${esc(y.n)}</b><small>${esc(y.tag)}</small><br>${esc(y.d)}<br><span class="bp">${esc(y.p)}</span>${esc(y.s)}<br><small>營業 ${esc(y.hrs)}</small></div><a class="mbtn" href="${mapURL(y.map)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`).join('')}</ul><p class="hn">💡 價格為日本含稅定價，實際以店內為準；同店同日滿 ¥5,000（未稅）可退稅，帶護照，出境時在機場確認。</p></details>`;
+  return `<details class="nf bag"><summary>👜 我的工作側背包候選<span>${l.length} 款・${x.bags === 'sakae' ? '榮' : '名古屋站'}</span></summary><ul>${l.map(y => `<li><div><b>${y.top ? '⭐ ' : ''}${esc(y.n)}</b><small>${esc(y.tag)}</small><br>${esc(y.d)}<br><span class="bp">${esc(y.p)}</span>${esc(y.s)}<br><small>營業 ${esc(y.hrs)}</small></div><a class="mbtn" href="${mapURL(y.map)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`).join('')}</ul><p class="hn">💡 價格為日本含稅定價，實際以店內為準；同店同日滿 ¥5,000（未稅）可退稅，帶護照，出境時在機場確認。</p></details>`;
 };
 const nearHTML = x => {
   if (!x.near) return '';
