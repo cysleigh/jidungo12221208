@@ -14,7 +14,7 @@
 <title>名古屋北陸旅程</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 日系旅遊手帳，柔和、清爽，像手寫小冊子
    IDEA: 一本隨身的旅行手帳＋登機證，翻頁就是切換分類
@@ -90,58 +90,55 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 @keyframes glint{0%,80%,100%{opacity:0}88%{opacity:1}}
 </style>
 <header class="card hero" id="top">
-<svg viewBox="0 0 400 230" role="img" aria-label="名古屋城、電視塔、紅燈籠與堀川的插畫">
- <rect class="f-sky" width="400" height="230"/>
- <circle class="f-yel" cx="330" cy="44" r="18"/>
- <path class="f-hill" d="M0 160 Q70 128 140 150 T280 142 T400 150 V230 H0Z"/>
- <!-- 名古屋電視塔 -->
+<svg viewBox="0 0 400 260" role="img" aria-label="像素風復古遊戲機，螢幕裡是名古屋城、愛心與金幣" shape-rendering="crispEdges">
+ <!-- console body -->
+ <rect x="0" y="0" width="400" height="260" fill="#8FD3F4"/>
+ <g fill="#fff" opacity=".9"><rect x="18" y="22" width="40" height="8"/><rect x="26" y="14" width="24" height="8"/><rect x="330" y="30" width="48" height="8"/><rect x="340" y="22" width="24" height="8"/></g>
+ <rect x="56" y="10" width="288" height="244" rx="22" fill="#111"/>
+ <rect x="60" y="14" width="280" height="236" rx="18" fill="#FFF4C7"/>
+ <rect x="60" y="14" width="280" height="12" rx="6" fill="#FFE58A"/>
+ <text x="80" y="24" font-family="'Press Start 2P',monospace" font-size="7" fill="#111">● ● ●  NAGOYA TRAVELER</text>
+ <!-- screen bezel -->
+ <rect x="78" y="34" width="244" height="136" rx="8" fill="#111"/>
+ <rect x="86" y="42" width="228" height="120" fill="#BDEBFF"/>
+ <!-- screen content -->
  <g>
-  <path class="f-navy" d="M92 166 L100 70 L106 70 L114 166 Z"/>
-  <rect class="f-red" x="94" y="92" width="18" height="8" rx="2"/>
-  <rect class="f-w" x="96" y="94" width="14" height="4"/>
-  <rect class="f-navy" x="101" y="52" width="4" height="20"/>
-  <path class="s-w" d="M98 120h10M97 140h12" stroke-width="1.5"/>
+  <rect x="86" y="132" width="228" height="30" fill="#7BE0B5"/>
+  <rect x="86" y="132" width="228" height="4" fill="#4CC08E"/>
+  <!-- castle -->
+  <rect x="166" y="114" width="68" height="18" fill="#9AA7B8"/>
+  <rect x="172" y="100" width="56" height="14" fill="#fff"/><rect x="164" y="96" width="72" height="6" fill="#2F7D6B"/>
+  <rect x="180" y="84" width="40" height="12" fill="#fff"/><rect x="174" y="80" width="52" height="6" fill="#2F7D6B"/>
+  <rect x="188" y="70" width="24" height="10" fill="#fff"/><rect x="184" y="66" width="32" height="6" fill="#2F7D6B"/>
+  <g fill="#111"><rect x="180" y="104" width="6" height="6"/><rect x="197" y="104" width="6" height="6"/><rect x="214" y="104" width="6" height="6"/><rect x="194" y="86" width="12" height="6"/></g>
+  <g fill="#FFC83D"><rect x="182" y="58" width="6" height="8"/><rect x="212" y="58" width="6" height="8"/><rect x="180" y="56" width="4" height="4"/><rect x="216" y="56" width="4" height="4"/></g>
+  <!-- tv tower -->
+  <rect x="120" y="70" width="6" height="62" fill="#FF5A5A"/><rect x="116" y="88" width="14" height="6" fill="#fff"/><rect x="122" y="60" width="2" height="10" fill="#111"/>
+  <!-- player sprites -->
+  <g class="hop"><rect x="256" y="110" width="10" height="10" fill="#111"/><rect x="258" y="112" width="6" height="6" fill="#FFD9B3"/><rect x="254" y="120" width="14" height="10" fill="#4A7BFF"/><rect x="256" y="130" width="4" height="2" fill="#111"/><rect x="262" y="130" width="4" height="2" fill="#111"/></g>
+  <g class="hop" style="animation-delay:.3s"><rect x="274" y="110" width="10" height="10" fill="#111"/><rect x="276" y="112" width="6" height="6" fill="#FFD9B3"/><rect x="272" y="120" width="14" height="10" fill="#FF8FB8"/><rect x="274" y="130" width="4" height="2" fill="#111"/><rect x="280" y="130" width="4" height="2" fill="#111"/><rect x="272" y="108" width="14" height="3" fill="#111"/></g>
+  <!-- heart above -->
+  <g class="beat" fill="#FF5A5A"><rect x="264" y="94" width="4" height="4"/><rect x="272" y="94" width="4" height="4"/><rect x="262" y="98" width="16" height="4"/><rect x="264" y="102" width="12" height="2"/><rect x="267" y="104" width="6" height="2"/></g>
+  <!-- coins -->
+  <g class="coin" fill="#FFC83D" stroke="#111" stroke-width="1"><rect x="100" y="50" width="8" height="10"/><rect x="140" y="56" width="8" height="10"/><rect x="290" y="52" width="8" height="10"/></g>
+  <!-- HUD -->
+  <text x="92" y="154" font-family="'Press Start 2P',monospace" font-size="7" fill="#111">♥♥♥</text>
+  <text x="308" y="154" text-anchor="end" font-family="'Press Start 2P',monospace" font-size="7" fill="#111">STAGE 1-5</text>
  </g>
- <!-- 名古屋城 -->
- <g>
-  <path class="f-stone" d="M196 168 L206 132 L298 132 L308 168 Z"/>
-  <rect class="f-w" x="210" y="112" width="84" height="22"/>
-  <path class="f-pine" d="M200 116 L252 98 L304 116 Z"/>
-  <rect class="f-w" x="220" y="86" width="64" height="18"/>
-  <path class="f-pine" d="M212 90 L252 72 L292 90 Z"/>
-  <rect class="f-w" x="230" y="62" width="44" height="16"/>
-  <path class="f-pine" d="M224 66 L252 48 L280 66 Z"/>
-  <g class="f-navy"><rect x="226" y="118" width="6" height="8"/><rect x="242" y="118" width="6" height="8"/><rect x="258" y="118" width="6" height="8"/><rect x="274" y="118" width="6" height="8"/><rect x="236" y="91" width="5" height="7"/><rect x="250" y="91" width="5" height="7"/><rect x="264" y="91" width="5" height="7"/></g>
-  <path class="f-yel" d="M230 50 q-6 -8 -1 -14 q2 6 7 8 z"/>
-  <path class="f-yel" d="M274 50 q6 -8 1 -14 q-2 6 -7 8 z"/>
-  <circle class="f-w glint" cx="231" cy="41" r="2.5"/><circle class="f-w glint" cx="273" cy="41" r="2.5" style="animation-delay:2.5s"/>
- </g>
- <!-- 梅花 -->
- <g class="f-pink"><circle cx="160" cy="150" r="4"/><circle cx="170" cy="142" r="3"/><circle cx="330" cy="150" r="4"/><circle cx="342" cy="144" r="3"/><circle cx="352" cy="152" r="3.5"/></g>
- <!-- 堀川 -->
- <rect class="f-sk" x="0" y="172" width="400" height="58"/>
- <g class="wave s-w" fill="none" stroke-width="2" stroke-linecap="round">
-  <path d="M0 186 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
-  <path d="M10 206 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
- </g>
- <!-- 燈籠 -->
- <path class="s-navy" d="M0 18 Q62 30 140 14" fill="none" stroke-width="1.5"/>
- <g class="lantern">
-  <rect class="f-navy" x="58" y="22" width="8" height="5"/>
-  <rect class="f-red" x="48" y="27" width="28" height="36" rx="12"/>
-  <rect class="f-navy" x="58" y="63" width="8" height="5"/>
-  <path class="s-w" d="M52 38h20M52 52h20" stroke-width="1.5"/>
-  <circle class="f-yel" cx="62" cy="45" r="5"/>
- </g>
- <!-- 手羽先 -->
- <g transform="translate(330 196)">
-  <ellipse class="f-w" cx="0" cy="10" rx="40" ry="9"/>
-  <path class="f-red" d="M-26 6 q8 -14 22 -10 q-4 8 -22 10z"/>
-  <path class="f-red" d="M-2 6 q8 -16 24 -10 q-6 9 -24 10z"/>
-  <g class="steam s-w" fill="none" stroke-width="2" stroke-linecap="round">
-   <path d="M-14 -12 q-4 -6 0 -12 t0 -12"/><path d="M0 -14 q-4 -6 0 -12 t0 -12"/><path d="M14 -12 q-4 -6 0 -12 t0 -12"/>
-  </g>
- </g>
+ <!-- d-pad -->
+ <g fill="#111"><rect x="96" y="186" width="18" height="54" rx="3"/><rect x="78" y="204" width="54" height="18" rx="3"/></g>
+ <rect x="101" y="209" width="8" height="8" fill="#333"/>
+ <!-- A/B -->
+ <circle cx="270" cy="222" r="15" fill="#FF8FB8" stroke="#111" stroke-width="3"/>
+ <circle cx="304" cy="200" r="15" fill="#FFC83D" stroke="#111" stroke-width="3"/>
+ <text x="270" y="226" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="9" fill="#111">B</text>
+ <text x="304" y="204" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="9" fill="#111">A</text>
+ <!-- start/select -->
+ <g fill="#111"><rect x="168" y="214" width="26" height="8" rx="4" transform="rotate(-20 181 218)"/><rect x="204" y="214" width="26" height="8" rx="4" transform="rotate(-20 217 218)"/></g>
+ <text x="200" y="244" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="6" fill="#111">SELECT  START</text>
+ <!-- stars -->
+ <g class="twk" fill="#FFC83D" stroke="#111" stroke-width="1.5"><path d="M24 120h6v-6h6v6h6v6h-6v6h-6v-6h-6z"/><path d="M360 150h6v-6h6v6h6v6h-6v6h-6v-6h-6z" style="animation-delay:1s"/></g>
+ <g fill="#FF8FB8" stroke="#111" stroke-width="1.5"><path d="M20 200h6v-6h6v6h6v-6h6v6h6v6h-6v6h-6v6h-6v-6h-6v-6h-6z"/><path d="M352 92h5v-5h5v5h5v-5h5v5h5v5h-5v5h-5v5h-5v-5h-5v-5h-5z"/></g>
 </svg>
 <div class="txt">
  <h1>名古屋・北陸 5 日</h1>
@@ -949,6 +946,130 @@ const applyWx = (res) => { let n = 0; D.days.forEach(d => { const r = res[d.w.la
 })();
 let h0 = ''; try { h0 = location.hash.slice(1) } catch (e) {} if (['overview','days','prep','stay'].includes(h0)) show(h0);
 }
+</script>
+<style id="retro">
+/* ===== RETRO ARCADE THEME：韓系 K-POP × Y2K × 復古街機 ===== */
+:root{color-scheme:light!important;
+--sky:#8FD3F4;--cream:#FFF4C7;--coin:#FFC83D;--pink:#FF8FB8;--red:#FF5A5A;--mint:#7BE0B5;--lav:#C9B8FF;--blk:#111;
+--bg:#8FD3F4;--card:#FFFDF2;--ink:#111;--sub:#4B4B5A;--line:#111;--on:#111;--onink:#111;
+--kspot:#FFFFFF;--kfood:#FFF1B8;--kshop:#FFE0EC;--knone:#EEE8FF;--navy:#2B3A8C;--pine:#2FA36B;
+--px:"DotGothic16","Noto Sans TC",sans-serif;--en:"Press Start 2P",monospace}
+:root[data-theme]{color-scheme:light}
+body{background-color:var(--sky);background-image:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' shape-rendering='crispEdges'%3E%3Cg fill='%23ffffff' opacity='.55'%3E%3Crect x='20' y='24' width='4' height='4'/%3E%3Crect x='16' y='28' width='12' height='4'/%3E%3Crect x='20' y='32' width='4' height='4'/%3E%3Crect x='110' y='96' width='4' height='4'/%3E%3Crect x='106' y='100' width='12' height='4'/%3E%3Crect x='110' y='104' width='4' height='4'/%3E%3C/g%3E%3Cg fill='%23FFF4C7' opacity='.7'%3E%3Crect x='70' y='40' width='24' height='6'/%3E%3Crect x='64' y='46' width='40' height='6'/%3E%3C/g%3E%3C/svg%3E"),
+ linear-gradient(#8FD3F4,#BFE6F8);background-attachment:fixed;color:var(--ink)}
+h1,h2,h3,.h2,.dtitle,.tm,.cd .big,.bp .code,.bp .t,.tag,.temp{font-family:var(--px);font-weight:400!important;letter-spacing:.02em}
+/* cards = game windows */
+.card{background:var(--card);border:3px solid var(--blk);border-radius:12px;box-shadow:5px 5px 0 var(--blk)}
+.tbar{display:flex;align-items:center;gap:6px;background:var(--coin);border-bottom:3px solid var(--blk);padding:4px 10px;font:9px/1.6 var(--en);color:var(--blk);margin:calc(-1*var(--py,16px)) calc(-1*var(--px2,16px)) 12px;border-radius:9px 9px 0 0;text-transform:uppercase}
+.tbar i{width:9px;height:9px;border:2px solid var(--blk);border-radius:50%;background:#fff;flex:none}
+.tbar i:nth-child(1){background:var(--red)}.tbar i:nth-child(2){background:var(--mint)}
+.tbar b{margin-left:auto;font-weight:400}
+.hero,.bp,.bk{--py:0px;--px2:0px}.sum{--py:12px;--px2:14px}
+.sum .tbar{background:var(--pink)}.exp .tbar{background:var(--mint)}.prog .tbar{background:var(--lav)}
+/* hero */
+.hero{background:var(--cream)}
+.hero .txt{border-top:3px solid var(--blk);background:var(--cream)}
+.hero h1{font-size:clamp(26px,8vw,34px);color:var(--blk);text-shadow:3px 3px 0 var(--pink)}
+.hero h1::after{content:"♥ TRIP QUEST ♥";display:block;font:10px/2 var(--en);color:var(--red);text-shadow:none;margin-top:4px}
+.hero .dates{color:var(--sub)}
+.cd{background:var(--blk);color:#fff;border-radius:10px;padding:10px 12px;border:3px solid var(--blk);box-shadow:inset 0 0 0 3px #333}
+.cd .big{color:var(--coin);text-shadow:3px 3px 0 var(--red)}
+.cd .lbl{color:#fff}.cd .nx{color:#BFE6F8}
+.cd::before{content:"INSERT COIN ▶ STAGE START IN";width:100%;font:8px/2 var(--en);color:var(--pink);animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hop{animation:hop 1s steps(2) infinite}@keyframes hop{50%{transform:translateY(-4px)}}
+.beat{animation:beat 1s steps(2) infinite;transform-origin:270px 100px}@keyframes beat{50%{transform:scale(1.25)}}
+.coin rect{animation:coin 1.4s steps(4) infinite;transform-box:fill-box;transform-origin:center}@keyframes coin{25%{transform:scaleX(.5)}50%{transform:scaleX(.15)}75%{transform:scaleX(.5)}}
+.twk path{animation:twk 1.6s steps(2) infinite}@keyframes twk{50%{opacity:.3}}
+/* 3D arcade buttons */
+.nav button,.days button,.mode,.tabs button,.mbtn,.done,.add,.back,.rate input,.row input,.x{border:3px solid var(--blk)!important;border-radius:12px;box-shadow:0 5px 0 var(--blk);transition:transform .08s,box-shadow .08s}
+.nav button:active,.days button:active,.tabs button:active,.mbtn:active,.done:active,.add:active,.back:active{transform:translateY(4px);box-shadow:0 1px 0 var(--blk)}
+.nav button{background:#fff;color:var(--blk);flex-direction:column;gap:2px;min-height:76px;font-family:var(--px);font-weight:400;font-size:18px}
+.nav button small{font:8px/1.4 var(--en);color:var(--sub)}
+.nav button:nth-child(1)[aria-pressed=true]{background:var(--coin)}.nav button:nth-child(2)[aria-pressed=true]{background:var(--pink)}
+.nav button:nth-child(3)[aria-pressed=true]{background:var(--mint)}.nav button:nth-child(4)[aria-pressed=true]{background:var(--lav)}
+.nav button[aria-pressed=true]{color:var(--blk)}
+.days button{background:#fff;box-shadow:0 4px 0 var(--blk)}
+.days button b{font-family:var(--px);font-weight:400}
+.days button[aria-pressed=true]{background:var(--coin);color:var(--blk)}.days button[aria-pressed=true] span{color:var(--blk)}
+.mode{overflow:hidden}.mode button{font-family:var(--px);font-weight:400}
+.mode button[aria-pressed=true]{background:var(--coin);color:var(--blk)}
+.mode button+button{border-left:3px solid var(--blk)}
+.tabs button{background:#fff;font-family:var(--px);font-weight:400}.tabs button[aria-pressed=true]{background:var(--pink);color:var(--blk)}
+.mbtn{background:var(--mint);color:var(--blk);box-shadow:0 4px 0 var(--blk)}
+.done{background:#fff;box-shadow:0 4px 0 var(--blk)}
+.add{background:var(--pink);color:var(--blk);font-family:var(--px);font-weight:400}
+.back{background:var(--cream);color:var(--blk);font-family:var(--px);font-weight:400}
+.back::after{content:"◀ BACK";font:8px var(--en);margin-left:6px}
+.rate input,.row input{box-shadow:none;background:#fff}
+.x{border:0!important;box-shadow:none}
+.rf{background:var(--red);color:#fff;border:3px solid var(--blk);box-shadow:0 5px 0 var(--blk);font-weight:900}
+.rf:active{transform:translateY(4px);box-shadow:0 1px 0 var(--blk)}
+/* headings */
+.h2,.dtitle{color:var(--blk);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.h2::before{content:"";width:16px;height:14px;flex:none;align-self:center;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 7' shape-rendering='crispEdges'%3E%3Cpath fill='%23FF5A5A' d='M1 0h2v1h2V0h2v1h1v2H7v1H6v1H5v1H3V5H2V4H1V3H0V1h1z'/%3E%3C/svg%3E") center/contain no-repeat}
+.h2[data-en]::after{content:attr(data-en);font:9px var(--en);color:var(--navy);background:var(--cream);border:2px solid var(--blk);padding:3px 6px;border-radius:6px}
+.dtitle::before{content:"▶";color:var(--red)}
+/* boarding pass */
+.bp .top{background:var(--blk);color:var(--coin);font-family:var(--px);font-weight:400}
+.bp .bot{border-top:3px dashed var(--blk)}
+/* timeline: polaroid + collage */
+.it{border:3px solid var(--blk);border-radius:12px!important;box-shadow:5px 5px 0 var(--blk);position:relative}
+.it.k-spot{background:#fff;padding-bottom:22px}
+.it.k-spot::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:22px;margin-left:-42px;background:repeating-linear-gradient(45deg,rgba(255,143,184,.75) 0 6px,rgba(255,244,199,.85) 6px 12px);border:1.5px solid rgba(0,0,0,.25);transform:rotate(-4deg)}
+.it.k-spot::after{content:"SNAPSHOT ✦";position:absolute;right:12px;bottom:6px;font:7px var(--en);color:#999}
+.tl>.it:nth-of-type(odd).k-spot{transform:rotate(-.8deg)}.tl>.it:nth-of-type(even).k-spot{transform:rotate(.8deg)}
+.it.k-food{background:var(--kfood)}.it.k-shop{background:var(--kshop)}.it.k-none{background:var(--knone)}
+.it .tm{color:var(--blk);background:var(--coin);border:2px solid var(--blk);border-radius:8px;padding:0 8px;font-size:18px;box-shadow:2px 2px 0 var(--blk)}
+.tag{border:2px solid var(--blk);background:#fff;font-family:var(--px)}
+.must{background:var(--red);color:#fff}
+.must::before{content:"★ "}
+.it.is-done{opacity:.55}.it.is-done .done{background:var(--mint);color:var(--blk);border-color:var(--blk)}
+.mv{border-left:4px dotted var(--blk);color:var(--blk)}
+.mv .ico{color:var(--blk)}
+.rn{border:3px dashed var(--blk)}
+.nf{border:3px solid var(--blk);border-radius:10px;box-shadow:3px 3px 0 var(--blk);background:var(--cream)}
+.nf summary{font-family:var(--px);font-weight:400}
+.nf.her{background:#FFE0EC;border-color:var(--blk)}
+.nf summary::after,.bk summary::after{content:"▼";font-size:12px}.nf[open] summary::after,.bk[open] summary::after{content:"▲"}
+.nf ul,.nf .ng,.nf li{border-color:var(--blk)}
+/* sum */
+.sum{box-shadow:5px 5px 0 var(--blk),0 10px 0 var(--sky)}
+.sum .w .ico{color:var(--red)}
+.sum .h{border-top:3px dashed var(--blk)}
+.demo{color:var(--red);border:2px solid var(--red);font-family:var(--px)}
+/* checklist & progress */
+.prog .bar{height:22px;border:3px solid var(--blk);border-radius:6px;background:#fff}
+.prog .bar i{background:repeating-linear-gradient(90deg,var(--mint) 0 14px,#fff 14px 17px)}
+.cl input[type=checkbox]{border:3px solid var(--blk);border-radius:4px;background:#fff}
+.cl input[type=checkbox]:checked{background:var(--coin);border-color:var(--blk)}
+.cl input[type=checkbox]::after{border-color:var(--blk)}
+.cl li,.elist li,.ctc li,.daytot li{border-bottom:2px dotted var(--blk)}
+/* stay */
+.bk summary{font-family:var(--px);font-weight:400;color:var(--blk)}
+.bk ul{background:var(--cream);border-top:3px solid var(--blk)}
+.ht h3,.sub3,.exp h3{color:var(--blk)}
+.tax{background:var(--cream);border:3px dashed var(--blk)}
+.em a{border:3px solid var(--blk);box-shadow:0 5px 0 var(--blk);font-family:var(--px)}
+.area{border-top:3px dotted var(--blk)}.area b{color:var(--blk)}
+.ctc a{color:var(--navy)}
+@media (prefers-reduced-motion:reduce){.tl>.it.k-spot{transform:none!important}}
+.nf.bag{background:#E3F3FF;border-color:var(--blk)}
+</style>
+<script>
+(() => {
+ const $$ = s => [...document.querySelectorAll(s)];
+ const EN = {'航班':'FLIGHT','行前準備':'READY?','住宿':'SAVE POINT','備用美食':'BONUS FOOD','我的地圖收藏':'MY MAP','伴手禮與退稅':'ITEM SHOP','旅遊速查':'HELP','旅費總計':'SCORE'};
+ $$('.h2').forEach(h => { const e = EN[h.textContent.trim()]; if (e) h.dataset.en = e; });
+ const NV = ['START','STAGE','ITEMS','SAVE'];
+ $$('.nav button').forEach((b, i) => { if (!b.querySelector('small')) b.insertAdjacentHTML('beforeend', `<small>${NV[i]}</small>`); });
+ const bar = (el, t) => { if (!el || el.querySelector(':scope > .tbar')) return; el.insertAdjacentHTML('afterbegin', `<div class="tbar" aria-hidden="true"><i></i><i></i><i></i><span>${t}</span><b>♥ ♥ ♥</b></div>`); };
+ bar(document.querySelector('.prog'), 'progress.exe');
+ bar(document.querySelector('.exp'), 'coin_log.exe');
+ const tagSum = () => bar(document.getElementById('sum'), 'status.exe');
+ tagSum(); new MutationObserver(tagSum).observe(document.getElementById('sum'), {childList:true});
+})();
 </script>
 </body>
 </html>
