@@ -423,7 +423,7 @@ const TRIP_DATA = {
    {date:'2026-12-24', dow:'四', title:'高山朝市・熱田神宮・平安夜手羽先', hotel:2, areas:['高山朝市・老街','錦','榮'],
     w:{loc:'高山→名古屋', lat:35.17, lon:136.908, ic:'cloud', hi:6, lo:-2, rain:40, wear:'早上高山很冷，穿厚外套；下午到名古屋回暖，洋蔥式穿搭', demo:true},
     sun:[
-     {t:'早上', k:'spot', n:'宮川朝市', near:['高山朝市・老街'], d:'日本三大朝市，可買漬物、味噌、小吃。', stay:'約 40 分', must:true, eat:'おわら玉天（蛋白甜點）、攤位現烤小吃', buy:'赤蕪漬物、朴葉味噌、飛驒味噌、猴寶寶（さるぼぼ）。冬季 08:00–12:00，只收現金', map:'宮川朝市'},
+     {t:'早上', k:'spot', n:'宮川朝市', near:['高山朝市・老街'], d:'日本三大朝市，可買漬物、味噌、小吃。', stay:'約 40 分', must:true, eat:'小瀨德魚店玻璃瓶飛驒牛奶「白の命」（約 ¥200，喝完還瓶）、おわら玉天（蛋白甜點）、攤位現烤小吃', buy:'赤蕪漬物、朴葉味噌、飛驒味噌、猴寶寶（さるぼぼ）。冬季 08:00–12:00，只收現金', map:'宮川朝市'},
      {t:'上午', k:'spot', n:'上三之町・高山陣屋', d:'江戶老街與陣屋入內參觀，午餐飛驒牛（豚）風味餐。', stay:'約 2 小時', eat:'飛驒こって牛 飛驒牛握壽司（2 貫 ¥600 起，常排隊先去）、陣屋だんご 醬油口味糰子（9:00–15:00，賣完就收）、じゅげむ 飛驒牛串燒', buy:'酒藏試飲（原田酒造「山車」等）、猴寶寶、朴葉味噌、赤蕪漬物', map:'高山陣屋', mv:{m:'walk', min:10, dist:'約 700m'}},
      {t:'下午', k:'shop', n:'免稅店', d:'團體安排的購物點。', goods:'藥妝、零食', tax:'11 月起改為出境退稅制', hrs:'依團體安排', map:'', mv:{m:'bus', line:'跟團遊覽車', min:150}},
      {t:'傍晚', k:'spot', n:'熱田神宮', d:'供奉草薙神劍，日本三大神宮之一。', stay:'約 40 分', must:true, eat:'宮きしめん 神宮店（境內，名古屋扁麵，16:30 最後點餐，傍晚到可能來不及）', buy:'きよめ餅（熱田名物麻糬，總本家 8:30–18:30 在神宮前站旁，10 入約 ¥1,500）、熱田神宮御守', map:'熱田神宮', mv:{m:'bus', line:'跟團遊覽車', min:20}},
@@ -628,6 +628,10 @@ const TRIP_DATA = {
       {n:'Tori Coffee', note:'評分 4.9，週四、五公休，這次時間對不上', area:'高山（時間不合）', q:'Tori Coffee 高山'},
       {n:'Tenaga Ashinaga', note:'日本料理・¥2,000–3,000', area:'高山', q:'Tenaga Ashinaga 高山'},
       {n:'世界の山ちゃん 本店', note:'居酒屋・手羽先', area:'榮'},
+      {n:'西原珈琲店', note:'老派喫茶店，硬布丁＋手沖咖啡，10:00–22:00，飯店走路 2 分（錦 3-15-23），常排隊', area:'錦', q:'西原珈琲店 錦'},
+      {n:'矢場とん 榮 CentRise 店', note:'味噌豬排，B1；週二–五 11:00–14:30、17:00–21:30，週六日 11:00–22:30', area:'榮', q:'矢場とん セントライズ栄'},
+      {n:'Kitsch et Bio Supermarket', note:'高級超市＋Trunk Coffee，買零食、熟食伴手禮；10:00–20:00（週末到 19:00），丸之內 3 丁目', area:'錦', q:'Kitsch et Bio Supermarket 名古屋'},
+      {n:'小瀨德魚店（朝市牛奶）', note:'宮川朝市入口，玻璃瓶飛驒牛奶「白の命」約 ¥200，7:30–12:00，喝完把瓶子還店家', area:'高山朝市・老街', q:'小瀬徳魚店 高山'},
       {n:'ESPRESSO D WORKS NAGOYA', note:'義式早午餐、鬆餅，09:30–22:00，RAYARD 內、飯店走路 3 分', area:'錦', q:'ESPRESSO D WORKS NAGOYA'},
       {n:'Qu\'il fait bon 名古屋榮', note:'水果塔，11:00–20:00；內用可網路預約，外帶比較不用排', area:'矢場町', q:'キルフェボン 名古屋栄'},
       {n:'赤福茶屋 松坂屋名古屋店', note:'赤福麻糬、紅豆湯，本館 B1，10:00–20:00', area:'矢場町', q:'赤福茶屋 松坂屋名古屋店'},
@@ -677,6 +681,9 @@ const TRIP_DATA = {
       {n:'松本清 中日大樓店', note:'10:00–22:30，榮站地下連通', area:'榮', q:'マツモトキヨシ 中日ビル店'},
       {n:'唐吉訶德 大須店', note:'Day 5 逛大須時順路', area:'大須', q:'ドン・キホーテ 大須店'}]},
     {g:'購物', items:[
+      {n:'Stüssy Nagoya', note:'街頭潮牌，11:00–19:00，榮 3-27（PARCO 附近）', area:'矢場町', q:'Stussy Nagoya Chapter'},
+      {n:'Snow Peak 名古屋 HAERA', note:'2026/11 新開，以都市穿搭服飾為主，10:00–20:00，HAERA 內', area:'榮', q:'スノーピーク 名古屋ハエラ'},
+      {n:'Snow Peak LAND BASE NAGOYA', note:'Nadia Park Alpen 5F，鈦金屬杯具、露營用品，可退稅，10:00–21:00', area:'矢場町', q:'Snow Peak LAND BASE NAGOYA'},
       {n:'寶可夢中心 名古屋', note:'名古屋限定皮卡丘吊飾，PARCO 東館 2F，10:00–20:00', area:'矢場町', q:'ポケモンセンターナゴヤ'},
       {n:'FREAK\'S STORE 名古屋 PARCO', note:'美式選物，男女裝', area:'矢場町', q:'FREAK\'S STORE 名古屋パルコ'},
       {n:'MIZUNO Shop 名古屋 PARCO', note:'運動服飾、鞋', area:'矢場町', q:'MIZUNO Shop 名古屋パルコ'},
@@ -822,6 +829,21 @@ const renderDayBtns = () => {
   $$('[data-day]').forEach(b => b.addEventListener('click', () => { st.day = +b.dataset.day; renderDay(); b.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'}) }));
 };
 const pool = () => [...D.backups.flatMap(g => g.items.map(y => ({...y, g:g.g, shop:!!g.shop}))), ...D.saved[0].items.map(y => ({...y, g:'我的地圖收藏'}))].filter((x, i, a) => a.findIndex(y => y.n === x.n) === i);
+const PH = {
+ '國寶 犬山城':['Tenshu of Inuyama Castle 20150124.jpg','そらみみ','CC BY-SA 4.0'],
+ '城下町・三光稻荷神社':['Toriis of Sanko Inari Shrine near Inuyama Castle.JPG','そらみみ','CC BY-SA 4.0'],
+ '世界遺產 白川鄉合掌村':['Ogi Shirakawa-gō, Gifu, Japan.jpg','663highland','CC BY 2.5'],
+ '跟團行程照常':['Ogi Shirakawa-gō, Gifu, Japan.jpg','663highland','CC BY 2.5'],
+ '宮川・上三之町夜散步':['071124 Sanmachi Takayama Japan01s3.jpg','663highland','CC BY-SA 4.0'],
+ '宮川朝市':['Miyagawa Morning Market 20150123.JPG','そらみみ','CC BY-SA 4.0'],
+ '上三之町・高山陣屋':['2024-10-27 Takayama Jinya.jpg','Alexkom000','CC BY 4.0'],
+ '熱田神宮':['Atsuta Shrine.jpg','Bariston','CC BY-SA 4.0'],
+ '平安夜散步：電視塔・綠洲21':['Nagoya TV Tower 2024-07-24.jpg','LMP 2001','CC BY-SA 4.0'],
+ 'Nana-chan 人偶・地下街':['"Nana-chan" (28813605610).jpg','contri','CC BY-SA 2.0'],
+ '綠洲21・水之宇宙船':['Oasis 21 - Spaceship Aqua - 01.JPG','JKT-c','CC BY 3.0'],
+ '大須觀音':['Osu Kannon Temple (15993211290).jpg','redlegsfan21','CC BY-SA 2.0']};
+const phHTML = x => { const p = PH[x.n]; if (!p) return ''; const f = encodeURIComponent(p[0]);
+ return `<figure class="pol"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/${f}?width=640" alt="${esc(x.n)}" onerror="this.closest('figure').remove()"><figcaption><span>${esc(x.n)}</span><a href="https://commons.wikimedia.org/wiki/File:${f}" target="_blank" rel="noopener">📷 ${esc(p[1])}・${esc(p[2])}</a></figcaption></figure>`; };
 const herHTML = x => x.her ? `<details class="nf her"><summary>${esc(x.her.title)}</summary><ul>${x.her.steps.map(y => `<li><div><b>${esc(y.t)}・${esc(y.n)}</b>${esc(y.d)}</div><a class="mbtn" href="${mapURL(y.map)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`).join('')}</ul><p class="hn">💡 分開前互相開啟 LINE 位置分享；身上留現金，退稅記得帶護照。</p></details>` : '';
 const bagHTML = x => {
   if (!x.bags || !D.bags) return '';
@@ -851,7 +873,7 @@ const renderDay = () => {
     const key = d.date + ':' + x.n, isD = !!done[key];
     return `${i ? mvHTML(x.mv) : ''}<article class="card it ${kCls[x.k] || 'k-none'}${isD ? ' is-done' : ''}" style="--i:${i}">
      <div class="hd"><span class="tm">${esc(x.t)}</span><span class="tag">${kName[x.k]}</span>${x.must ? '<span class="tag must">必去</span>' : ''}</div>
-     <h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>${rowsHTML(x)}${herHTML(x)}${bagHTML(x)}${nearHTML(x)}
+     ${phHTML(x)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>${rowsHTML(x)}${herHTML(x)}${bagHTML(x)}${nearHTML(x)}
      <div class="act"><button class="done" data-key="${esc(key)}" aria-pressed="${isD}">${ic('chk')}${isD ? '已完成' : '標記完成'}</button>${x.map ? `<a class="mbtn" href="${mapURL(x.map)}" target="_blank" rel="noopener">${ic('pin')}地圖</a>` : ''}</div>
     </article>`;
   }).join('');
@@ -948,6 +970,11 @@ let h0 = ''; try { h0 = location.hash.slice(1) } catch (e) {} if (['overview','d
 }
 </script>
 <style id="retro">
+.pol{margin:6px 0 12px;background:#fff;border:3px solid var(--blk,#111);padding:8px 8px 4px;box-shadow:3px 3px 0 var(--blk,#111);transform:rotate(-1.2deg)}
+.tl>.it:nth-of-type(even) .pol{transform:rotate(1.2deg)}
+.pol img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:2px solid var(--blk,#111);background:#BDEBFF}
+.pol figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 2px 2px;font-family:var(--px,inherit);font-size:15px}
+.pol figcaption a{font:11px/1.3 "Noto Sans TC",sans-serif;color:#888;text-align:right}
 /* ===== RETRO ARCADE THEME：韓系 K-POP × Y2K × 復古街機 ===== */
 :root{color-scheme:light!important;
 --sky:#8FD3F4;--cream:#FFF4C7;--coin:#FFC83D;--pink:#FF8FB8;--red:#FF5A5A;--mint:#7BE0B5;--lav:#C9B8FF;--blk:#111;
