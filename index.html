@@ -154,6 +154,17 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .sec{display:grid;gap:14px}.sec[hidden]{display:none}
 .h2{font-size:22px;font-weight:900;color:var(--on);margin:6px 2px 0}
 </style>
+<button class="rf cpb" id="cpb" type="button" aria-label="優惠券" title="優惠券">🎟</button>
+<div class="fxo" id="cpo" hidden>
+ <div class="card fx cp" role="dialog" aria-modal="true" aria-labelledby="cpT">
+  <div class="tbar" aria-hidden="true"><i></i><i></i><i></i><span>coupon.exe</span><b>TAX FREE +</b></div>
+  <h3 id="cpT">🎟 優惠券快速開啟</h3>
+  <div class="cpf" id="cpF" role="group" aria-label="分類"><button type="button" data-c="" aria-pressed="true">全部</button><button type="button" data-c="dept" aria-pressed="false">百貨</button><button type="button" data-c="drug" aria-pressed="false">藥妝</button><button type="button" data-c="elec" aria-pressed="false">電器</button></div>
+  <ul class="cpl" id="cpL"></ul>
+  <p class="fxr">💡 一定要在<b>結帳前</b>出示優惠券＋護照。2026/11/1 起是先付含稅價、出境時在機場退稅；優惠券折扣照樣在結帳時扣。條件以各頁面與店員說明為準。</p>
+  <div class="fxa"><button type="button" class="done" id="cpX">關閉</button></div>
+ </div>
+</div>
 <button class="rf fxb" id="fxb" type="button" aria-label="匯率換算" title="匯率換算">¥</button>
 <div class="fxo" id="fxo" hidden>
  <div class="card fx" role="dialog" aria-modal="true" aria-labelledby="fxT">
@@ -910,6 +921,27 @@ const renderExp = () => {
 };
 $('#rate').value = rate;
 $('#rate').addEventListener('input', e => { const v = parseFloat(e.target.value); if (v > 0) { rate = v; sv('rate', rate); renderExp() } });
+/* 優惠券快速開啟 */
+{
+  const CP = [
+    {c:'dept', n:'松坂屋名古屋店（大丸松坂屋）', at:'D4 女友路線・D5 吃蓬莱軒', off:'5%', d:'單筆滿 ¥3,000（含稅）9.5 折；免稅滿 ¥10 萬再送 ¥2,000 美食券', exp:'2027/08/31', u:'https://fun-japan.jp/en/light-coupons/35'},
+    {c:'dept', n:'名古屋三越 榮店（GUEST CARD）', at:'D4 13:30', off:'5%', d:'先到免稅櫃檯出示護照辦 GUEST CARD，結帳時出示卡＋護照', exp:'卡片 3 年有效', u:'https://cp.mistore.jp/global/en/guestcard.html'},
+    {c:'dept', n:'JR 名古屋高島屋・Gate Tower', at:'D4 10:00', off:'無', d:'高島屋的 5% Shopper\'s Card 不適用 JR 名古屋高島屋和 Gate Tower Mall，直接免稅結帳', exp:'—', u:'https://www.takashimaya.co.jp/store/special/shopperscard/index_tw.html', warn:true},
+    {c:'drug', n:'唐吉訶德', at:'D3 22:50・D4 22:30', off:'7%', d:'免稅＋滿 ¥1 萬（未稅）再 5%、滿 ¥3 萬 7%；開頁點優惠券圖給店員掃條碼', exp:'2027/12/31', u:'https://livejapan.com/public/operation/coupon/donki/ja.html'},
+    {c:'drug', n:'松本清', at:'D3 22:00', off:'7%', d:'滿 ¥1 萬 3%、滿 ¥3 萬 5%、滿 ¥5 萬 7%', exp:'2027/03/31', u:'https://matcha-jp.com/tw/coupon/72'},
+    {c:'drug', n:'杉藥局（スギ薬局）', at:'D4 21:45', off:'8%', d:'滿 ¥1 萬 4%、滿 ¥3 萬 6%、滿 ¥5 萬 8%（含稅）', exp:'2027/02/28', u:'https://matcha-jp.com/en/coupon/133'},
+    {c:'drug', n:'Sundrug（サンドラッグ）', at:'榮・名古屋站有分店', off:'7%', d:'滿 ¥1 萬 3%、滿 ¥3 萬 5%、滿 ¥5 萬 7%（未稅）', exp:'以頁面為準', u:'https://livejapan.com/public/operation/coupon/sundrug/en.html'},
+    {c:'elec', n:'Bic Camera', at:'名古屋站西店', off:'7%', d:'相機・家電 7%、藥妝・食品 5%、清酒 3%；折後滿 ¥5,000；Apple、遊戲主機等不適用', exp:'2027/04/30', u:'https://livejapan.com/public/operation/coupon/biccamera/zh-tw.html'},
+  ];
+  let cf = '';
+  const render = () => { $('#cpL').innerHTML = CP.filter(x => !cf || x.c === cf).map(x => `<li><a class="${x.warn ? 'warn' : ''}" href="${x.u}" target="_blank" rel="noopener"><div class="i"><b>${esc(x.n)}</b><span>${esc(x.d)}</span><small>📍 ${esc(x.at)}・期限 ${esc(x.exp)}</small></div><div class="d"><em>${x.warn ? '無券' : '+' + esc(x.off)}</em><i>${x.warn ? '看說明' : '最高 ↗'}</i></div></a></li>`).join(''); };
+  $('#cpF').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cf = b.dataset.c; $$('#cpF button').forEach(y => y.setAttribute('aria-pressed', y === b)); render(); });
+  const close = () => { $('#cpo').hidden = true; };
+  $('#cpb').addEventListener('click', () => { render(); $('#cpo').hidden = false; });
+  $('#cpX').addEventListener('click', close);
+  $('#cpo').addEventListener('click', e => { if (e.target.id === 'cpo') close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+}
 /* 匯率換算：即時匯率 open.er-api.com（免金鑰），抓不到時用記帳匯率 */
 {
   let fx = null; try { fx = JSON.parse(localStorage.getItem('ngo26-fx')) } catch (e) {}
@@ -1007,6 +1039,22 @@ let h0 = ''; try { h0 = location.hash.slice(1) } catch (e) {} if (['overview','d
 }
 </script>
 <style id="retro">
+.cpb{bottom:calc(144px + env(safe-area-inset-bottom));background:var(--pink,#FF8FB8)!important;font-size:22px}
+.cp{max-height:86vh;display:flex;flex-direction:column}
+.cpf{display:flex;gap:6px;margin:4px 0 10px}
+.cpf button{flex:1;min-height:44px;border:3px solid var(--blk,#111);border-radius:10px;background:#fff;font-family:var(--px,inherit);font-size:16px;box-shadow:0 3px 0 var(--blk,#111);cursor:pointer}
+.cpf button[aria-pressed=true]{background:var(--coin,#FFC83D)}
+.cpl{list-style:none;margin:0;padding:2px 2px 6px;display:grid;gap:10px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.cpl a{display:grid;grid-template-columns:minmax(0,1fr) auto;text-decoration:none;color:var(--blk,#111);border:3px solid var(--blk,#111);border-radius:12px;background:#fff;box-shadow:3px 3px 0 var(--blk,#111);overflow:hidden}
+.cpl a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--blk,#111)}
+.cpl .i{padding:10px 12px;line-height:1.45}
+.cpl .i b{display:block;font-family:var(--px,inherit);font-weight:400;font-size:18px}
+.cpl .i span{display:block;font-size:14px;color:#444}
+.cpl .i small{display:block;font-size:13px;color:#777;margin-top:2px}
+.cpl .d{display:grid;place-content:center;text-align:center;min-width:84px;padding:6px 8px;border-left:3px dashed var(--blk,#111);background:var(--cream,#FFF4C7)}
+.cpl .d em{font:400 26px/1 var(--px,inherit);font-style:normal;color:var(--red,#FF5A5A)}
+.cpl .d i{font-style:normal;font-size:12px;color:#555;margin-top:4px}
+.cpl .warn .d{background:#eee}.cpl .warn .d em{color:#888;font-size:18px}
 .fxb{bottom:calc(80px + env(safe-area-inset-bottom));background:var(--coin,#FFC83D)!important;color:#111!important;font-family:var(--en,monospace);font-size:20px}
 .fxo{position:fixed;inset:0;z-index:60;background:rgba(17,17,17,.45);display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
 .fxo[hidden]{display:none}
