@@ -176,9 +176,32 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <div class="fxa"><button type="button" class="add" id="fxUse">用這個匯率記帳</button><button type="button" class="done" id="fxX">關閉</button></div>
  </div>
 </div>
+<div class="fxo" id="txo" hidden>
+ <div class="card fx cp" role="dialog" aria-modal="true" aria-labelledby="txT">
+  <div class="tbar" aria-hidden="true"><i></i><i></i><i></i><span>tax_refund.exe</span><b>¥ BACK</b></div>
+  <h3 id="txT">💴 退稅追蹤</h3>
+  <div class="txs" id="txS"></div>
+  <form class="txf" id="txF">
+   <input id="txShop" list="txShops" type="text" placeholder="店名，例如 唐吉訶德 榮本店" aria-label="店名" required>
+   <datalist id="txShops"><option value="唐吉訶德 榮本店"><option value="松本清 錦3丁目"><option value="杉藥局 伏見御園店"><option value="Bic Camera 名古屋站西店"><option value="JR 名古屋高島屋"><option value="名古屋三越 榮店"><option value="松坂屋名古屋店"><option value="名古屋 PARCO"><option value="大國藥妝 名駅店"></datalist>
+   <div class="txr"><span>¥</span><input id="txAmt" type="text" inputmode="numeric" pattern="[0-9,]*" placeholder="含稅金額" aria-label="含稅金額" required>
+   <select id="txDay" aria-label="日期"></select></div>
+   <button class="add" type="submit">＋ 記一筆</button>
+  </form>
+  <ul class="cpl txl" id="txL"></ul>
+  <details class="nf txh"><summary>✈️ 出境前要做的事</summary><ul>
+   <li><div><b>1. 免稅商品放隨身行李</b>出境時海關可能要看商品，托運了就看不到，退稅可能會被拒</div></li>
+   <li><div><b>2. 先過海關確認、再托運</b>到中部機場先辦免稅確認（帶護照），之後才去星宇櫃檯托運</div></li>
+   <li><div><b>3. 收據、護照放一起</b>購買時要出示護照；收據留著，對照退稅金額</div></li>
+   <li><div><b>4. 90 天內完成</b>購買後 90 天內要讓海關確認，退款依各店方式（多半退回信用卡）</div></li>
+  </ul><p class="hn">規則以 2026/11/1 起的新制與各店說明為準；這裡的退稅額是用含稅價 ÷ 11 估算（食品類 8% 會略少）。</p></details>
+  <div class="fxa"><button type="button" class="done" id="txX">關閉</button></div>
+ </div>
+</div>
 <nav class="dock" aria-label="快捷工具">
  <button id="cpb" type="button" class="k-cp"><span class="ic" aria-hidden="true">🎟</span><b>優惠券</b><small>COUPON</small></button>
  <button id="fxb" type="button" class="k-fx"><span class="ic" aria-hidden="true">¥</span><b>匯率</b><small>EXCHANGE</small></button>
+ <button id="txb" type="button" class="k-tx"><span class="ic" aria-hidden="true">💴</span><b>退稅</b><small>TAX</small></button>
  <button id="rf" type="button" class="k-rf" aria-label="重新整理（抓最新行程與天氣）"><span class="ic" aria-hidden="true">↻</span><b>更新</b><small>RELOAD</small></button>
 </nav>
 <nav class="nav" id="nav" aria-label="主選單">
@@ -265,6 +288,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
  .rn{background:var(--card);border:1.5px dashed var(--line);border-radius:16px;padding:12px 14px;font-size:15px;margin-bottom:12px}
  @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
  </style>
+ <div id="nowBar" aria-live="polite"></div>
  <div class="tl" id="tl"></div>
  <div id="near" style="display:grid;gap:10px"></div>
  <style>
@@ -804,10 +828,12 @@ $$('[data-back]').forEach(b => b.addEventListener('click', () => $('#nav').scrol
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['overview','days','prep','stay'].includes(h)) show(h) });
 
 /* ---------- 倒數與今日狀態 ---------- */
-const jstNow = () => { const d = new Date(Date.now() + 9 * 3600e3); return {date:d.toISOString().slice(0,10), hm:d.toISOString().slice(11,16)} };
+let NOWX = null; try { const q = new URLSearchParams(location.search).get('now'); if (q) NOWX = Date.parse(q + '+09:00') } catch (e) {}
+const nowMs = () => NOWX || Date.now();
+const jstNow = () => { const d = new Date(nowMs() + 9 * 3600e3); return {date:d.toISOString().slice(0,10), hm:d.toISOString().slice(11,16)} };
 const tripDay = () => D.days.findIndex(x => x.date === jstNow().date);
 const renderCD = () => {
-  const now = Date.now(), dep = Date.parse(D.depart), end = Date.parse(D.end), el = $('#cd');
+  const now = nowMs(), dep = Date.parse(D.depart), end = Date.parse(D.end), el = $('#cd');
   if (now < dep) {
     const m = Math.floor((dep - now) / 60000), dd = Math.floor(m / 1440), hh = Math.floor(m % 1440 / 60);
     el.innerHTML = `<span class="lbl">距離出發還有</span><span class="big">${dd}</span><span class="lbl">天 ${hh} 小時</span><span class="nx">12/22 14:55 桃園起飛・12:25 報到</span>`;
@@ -815,7 +841,7 @@ const renderCD = () => {
     const i = tripDay(), j = jstNow();
     if (i < 0) { el.innerHTML = `<span class="lbl">旅途中</span>`; return }
     const nx = D.days[i].sun.find(x => /^\d\d:\d\d$/.test(x.t) && x.t > j.hm);
-    el.innerHTML = `<span class="lbl">旅程第</span><span class="big">${i + 1}</span><span class="lbl">天・${D.days[i].title}</span><span class="nx">${nx ? `下一站 ${nx.t}｜${esc(nx.n)}` : '今天行程已結束，好好休息'}（日本時間 ${j.hm}）</span>`;
+    el.innerHTML = `<button type="button" class="mbtn gotd" onclick="st.day=tripDay();show('days');renderDay();setTimeout(()=>{const c=document.querySelector('.is-now,.is-next');c&&c.scrollIntoView({block:'center'})},300)">▶ 看今天行程</button><span class="lbl">旅程第</span><span class="big">${i + 1}</span><span class="lbl">天・${D.days[i].title}</span><span class="nx">${nx ? `下一站 ${nx.t}｜${esc(nx.n)}` : '今天行程已結束，好好休息'}（日本時間 ${j.hm}）</span>`;
   } else el.innerHTML = `<span class="big">平安回家</span><span class="nx">名古屋・北陸 5 日旅程已結束，記得整理花費紀錄。</span>`;
 };
 
@@ -897,10 +923,10 @@ const renderDay = () => {
   const note = st.mode === 'rain' ? `<div class="rn">${ic('umb')} ${esc(d.rain ? '雨天方案：以室內、地下街與地鐵移動為主。' : d.rainNote)}</div>` : '';
   $('#tl').innerHTML = note + list.map((x, i) => {
     const key = d.date + ':' + x.n, isD = !!done[key];
-    return `${i ? mvHTML(x.mv) : ''}<article class="card it ${kCls[x.k] || 'k-none'}${isD ? ' is-done' : ''}" style="--i:${i}">
+    return `${i ? mvHTML(x.mv) : ''}<article data-t="${esc(x.t)}" data-n="${esc(x.n)}" class="card it ${kCls[x.k] || 'k-none'}${isD ? ' is-done' : ''}" style="--i:${i}">
      <div class="hd"><span class="tm">${esc(x.t)}</span><span class="tag">${kName[x.k]}</span>${x.must ? '<span class="tag must">必去</span>' : ''}</div>
      ${phHTML(x)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>${rowsHTML(x)}${herHTML(x)}${bagHTML(x)}${nearHTML(x)}
-     <div class="act"><button class="done" data-key="${esc(key)}" aria-pressed="${isD}">${ic('chk')}${isD ? '已完成' : '標記完成'}</button>${x.map ? `<a class="mbtn" href="${mapURL(x.map)}" target="_blank" rel="noopener">${ic('pin')}地圖</a>` : ''}</div>
+     <div class="act"><button class="done" data-key="${esc(key)}" aria-pressed="${isD}">${ic('chk')}${isD ? '已完成' : '標記完成'}</button>${x.map ? `<a class="mbtn" href="${mapURL(x.map)}" target="_blank" rel="noopener">${ic('pin')}地圖</a><a class="mbtn nav" href="${navURL(x)}" target="_blank" rel="noopener" aria-label="從目前位置導航到${esc(x.n)}">🧭 導航</a>` : ''}</div>
     </article>`;
   }).join('');
   $$('#tl .done').forEach(b => b.addEventListener('click', () => {
@@ -910,9 +936,37 @@ const renderDay = () => {
   }));
   $('#near').innerHTML = '';
   renderExp();
+  markNow();
 };
 $$('[data-mode]').forEach(b => b.addEventListener('click', () => { st.mode = b.dataset.mode; renderDay() }));
 
+
+/* ---------- 一鍵導航 ---------- */
+const navURL = x => { const m = x.mv && x.mv.m === 'walk' ? 'walking' : 'transit'; return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(x.map)}&travelmode=${m}` };
+/* ---------- 今天模式：現在這一站／下一站 ---------- */
+const CRIT = ['桃園機場第一航廈報到', 'JX838 飛往名古屋', '搭車回飯店', '蓬莱軒拿號碼牌', '回飯店拿行李・集合', 'JX839 回台灣'];
+const hm2m = t => +t.slice(0, 2) * 60 + +t.slice(3, 5);
+const markNow = () => {
+  const bar = $('#nowBar'); if (!bar) return;
+  const j = jstNow(), d = D.days[st.day];
+  $$('#tl .it').forEach(c => c.classList.remove('is-now', 'is-next', 'is-crit'));
+  if (d.date !== j.date) { bar.innerHTML = ''; return; }
+  const cards = $$('#tl .it').filter(c => /^\d\d:\d\d$/.test(c.dataset.t)), nm = hm2m(j.hm);
+  let cur = null, nx = null;
+  cards.forEach(c => { if (hm2m(c.dataset.t) <= nm) cur = c; else if (!nx) nx = c; });
+  cur && cur.classList.add('is-now');
+  if (nx) { nx.classList.add('is-next'); }
+  const left = nx ? hm2m(nx.dataset.t) - nm : 0, crit = nx && CRIT.includes(nx.dataset.n) && left <= 45;
+  crit && nx.classList.add('is-crit');
+  bar.className = 'card nowbar' + (crit ? ' crit' : '');
+  bar.innerHTML = `<div class="tbar" aria-hidden="true"><i></i><i></i><i></i><span>now_playing.exe</span><b>${esc(j.hm)} JST</b></div>
+   <div class="nb"><span class="lb">▶ NOW</span><b>${cur ? esc(cur.dataset.n) : '還沒開始'}</b></div>
+   <div class="nb"><span class="lb">NEXT</span><b>${nx ? `${esc(nx.dataset.t)}｜${esc(nx.dataset.n)}` : '今天行程結束，好好休息'}</b>${nx ? `<em>${left >= 60 ? Math.floor(left / 60) + ' 小時 ' : ''}${left % 60} 分後</em>` : ''}</div>
+   ${crit ? '<p class="cw">⚠️ 這站錯過會很麻煩，現在準備出發！</p>' : ''}
+   <button type="button" class="mbtn" id="goNow">跳到現在這一站</button>`;
+  $('#goNow').addEventListener('click', () => (cur || nx || $('#tl')).scrollIntoView({behavior:'smooth', block:'center'}));
+};
+setInterval(() => { if (st.tab === 'days') markNow(); try { renderCD() } catch (e) {} }, 60000);
 /* ---------- 花費 ---------- */
 const renderExp = () => {
   const l = exp[st.day] || [];
@@ -923,6 +977,35 @@ const renderExp = () => {
 };
 $('#rate').value = rate;
 $('#rate').addEventListener('input', e => { const v = parseFloat(e.target.value); if (v > 0) { rate = v; sv('rate', rate); renderExp() } });
+
+/* ---------- 退稅追蹤 ---------- */
+{
+  let tx = ld('tax', []);
+  const days = D.days.map(d => d.date);
+  $('#txDay').innerHTML = days.map((d, i) => `<option value="${d}">${d.slice(5).replace('-', '/')}（${D.days[i].dow}）</option>`).join('');
+  const render = () => {
+    const g = {}; tx.forEach((e, i) => { const k = e.d + '|' + e.s; (g[k] = g[k] || {d:e.d, s:e.s, y:0, it:[]}).y += e.y; g[k].it.push(i); });
+    const gs = Object.values(g).sort((a, b) => a.d < b.d ? -1 : 1);
+    const ok = gs.filter(x => Math.round(x.y / 1.1) >= 5000), tot = ok.reduce((a, x) => a + x.y, 0), back = tot / 11;
+    $('#txS').innerHTML = `<div><small>可退稅消費</small><b>${yen(tot)}</b></div><div><small>預估退回</small><b>${yen(back)}</b><i>約 ${twd(back * rate)}</i></div><div><small>達門檻</small><b>${ok.length}/${gs.length}</b><i>店・日</i></div>`;
+    $('#txL').innerHTML = gs.length ? gs.map(x => { const ex = Math.round(x.y / 1.1), lack = 5000 - ex;
+      return `<li class="txg ${lack > 0 ? 'no' : 'ok'}"><div class="i"><b>${esc(x.s)}</b><small>${x.d.slice(5).replace('-', '/')}・含稅 ${yen(x.y)}・未稅約 ${yen(ex)}</small>
+       <span>${lack > 0 ? `⚠️ 未達 ¥5,000（未稅）門檻，同店同日再買約 ${yen(lack * 1.1)} 才能退稅` : '✅ 達門檻・記得放隨身行李'}</span>
+       <span class="its">${x.it.map(i => `<button type="button" class="x" data-txd="${i}" aria-label="刪除這筆 ${yen(tx[i].y)}">${yen(tx[i].y)} ×</button>`).join('')}</span></div>
+       <div class="d"><em>${lack > 0 ? '未達' : '+' + yen(x.y / 11)}</em><i>${lack > 0 ? '門檻' : '預估退'}</i></div></li>`; }).join('')
+      : '<li class="empty">還沒有紀錄。買東西結帳後記一筆，同一家店同一天會自動合計。</li>';
+    $$('[data-txd]').forEach(b => b.addEventListener('click', () => { tx.splice(+b.dataset.txd, 1); sv('tax', tx); render(); }));
+  };
+  $('#txF').addEventListener('submit', e => { e.preventDefault();
+    const y = parseInt($('#txAmt').value.replace(/[^0-9]/g, ''), 10), s = $('#txShop').value.trim();
+    if (!s || !(y > 0)) return;
+    tx.push({s, y, d:$('#txDay').value}); sv('tax', tx); $('#txAmt').value = ''; render(); });
+  const close = () => { $('#txo').hidden = true; };
+  $('#txb').addEventListener('click', () => { const t = tripDay(); $('#txDay').value = days[t >= 0 ? t : st.day]; render(); $('#txo').hidden = false; });
+  $('#txX').addEventListener('click', close);
+  $('#txo').addEventListener('click', e => { if (e.target.id === 'txo') close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+}
 /* 優惠券快速開啟 */
 {
   const CP = [
@@ -1055,6 +1138,42 @@ let h0 = ''; try { h0 = location.hash.slice(1) } catch (e) {} if (['overview','d
 }
 </script>
 <style id="retro">
+.dock{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+.dock .k-tx{background:var(--mint,#7BE0B5)}
+.dock b{font-size:14px!important}
+.mbtn.nav{background:var(--lav,#C9B8FF)!important}
+.card.nowbar{background:#111!important;color:#fff}
+.cpl{grid-auto-rows:max-content}
+#txo .cp{overflow-y:auto;-webkit-overflow-scrolling:touch;display:block}
+#txo .txl{overflow:visible;margin-bottom:4px}
+.nowbar{margin-bottom:14px;--py:12px;--px2:14px;padding:12px 14px;background:#111;color:#fff}
+.nowbar .tbar{background:var(--mint,#7BE0B5)}
+.nowbar.crit .tbar{background:var(--red,#FF5A5A);color:#fff}
+.nowbar .nb{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:4px 0}
+.nowbar .lb{font:9px var(--en,monospace);color:var(--coin,#FFC83D);min-width:48px}
+.nowbar b{font:400 17px/1.4 var(--px,inherit);flex:1}
+.nowbar em{font-style:normal;font:400 15px var(--px,inherit);color:var(--coin,#FFC83D)}
+.nowbar .cw{margin:6px 0 0;color:#FFB3B3;font-weight:700;animation:blink 1.2s steps(2) infinite}
+.nowbar .mbtn{margin-top:8px;width:100%;justify-content:center}
+.it.is-now{outline:4px solid var(--mint,#7BE0B5);outline-offset:3px}
+.it.is-now::after{content:"▶ NOW"!important;color:#2FA36B!important;font-size:9px!important}
+.it.is-next{outline:4px dashed var(--coin,#FFC83D);outline-offset:3px}
+.it.is-crit{outline:4px solid var(--red,#FF5A5A);animation:critp 1s steps(2) infinite}
+@keyframes critp{50%{outline-color:transparent}}
+.gotd{margin-bottom:6px;width:100%;justify-content:center}
+.txs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.txs div{background:#111;color:#fff;border-radius:10px;padding:8px;text-align:center}
+.txs small{display:block;font-size:12px;color:#BFE6F8}.txs b{display:block;font:400 18px/1.3 var(--px,inherit);color:var(--coin,#FFC83D)}.txs i{font-style:normal;font-size:12px;color:#ccc}
+.txf{display:grid;gap:6px;margin-bottom:10px}
+.txf input,.txf select{min-height:48px;border:3px solid var(--blk,#111);border-radius:10px;padding:0 10px;font-size:17px;background:#fff;width:100%;box-sizing:border-box}
+.txr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center}.txr span{font:700 20px var(--en,monospace)}.txr select{width:auto}
+.txl li{border:3px solid var(--blk,#111);border-radius:12px;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;overflow:hidden;box-shadow:3px 3px 0 var(--blk,#111)}
+.txl li.no{background:#FFF0F0}.txl li.empty{display:block;padding:12px;color:#555;box-shadow:none;border-style:dashed}
+.txl .i span{display:block;font-size:14px;margin-top:2px}
+.txl .its{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.txl .its .x{width:auto;height:auto;color:#333;white-space:nowrap;display:inline-flex;align-items:center;font-size:13px;border:2px solid #999!important;border-radius:8px;padding:2px 8px;background:#fff;min-height:32px}
+.txl li.no .d{background:#eee}.txl li.no .d em{color:#888;font-size:18px}
+.txh{margin-top:10px}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:55;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px max(10px,calc((100% - 520px)/2)) calc(8px + env(safe-area-inset-bottom));background:var(--blk,#111);border-top:3px solid var(--blk,#111)}
 .dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:58px;border:3px solid var(--blk,#111);border-radius:12px;color:#111;box-shadow:0 4px 0 #555;cursor:pointer;transition:transform .08s,box-shadow .08s;padding:4px 2px}
 .dock button:active{transform:translateY(4px);box-shadow:0 0 0 #555}
@@ -1226,5 +1345,11 @@ h1,h2,h3,.h2,.dtitle,.tm,.cd .big,.bp .code,.bp .t,.tag,.temp{font-family:var(--
  tagSum(); new MutationObserver(tagSum).observe(document.getElementById('sum'), {childList:true});
 })();
 </script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js').catch(() => {}); }
+(() => { const b = document.createElement('div'); b.className = 'offl'; b.textContent = '📴 離線中・顯示上次存的行程'; document.body.appendChild(b);
+  const u = () => b.hidden = navigator.onLine; u(); addEventListener('online', u); addEventListener('offline', u); })();
+</script>
+<style>.offl{position:fixed;top:0;left:0;right:0;z-index:70;background:#111;color:var(--coin,#FFC83D);text-align:center;font-size:14px;padding:calc(4px + env(safe-area-inset-top)) 8px 4px;border-bottom:3px solid var(--coin,#FFC83D)}.offl[hidden]{display:none}</style>
 </body>
 </html>
