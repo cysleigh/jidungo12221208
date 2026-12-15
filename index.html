@@ -1138,6 +1138,9 @@ let h0 = ''; try { h0 = location.hash.slice(1) } catch (e) {} if (['overview','d
 }
 </script>
 <style id="retro">
+.it .act{display:flex!important;gap:8px!important;flex-wrap:nowrap!important;align-items:stretch}
+.it .act>.done,.it .act>.mbtn{flex:1 1 0;min-width:0;min-height:52px!important;height:52px;padding:0 6px!important;margin:0!important;justify-content:center;gap:4px;font-size:15px!important;white-space:nowrap;overflow:hidden;box-shadow:0 4px 0 var(--blk,#111)!important;border:3px solid var(--blk,#111)!important;border-radius:12px!important}
+.it .act>.done .ico,.it .act>.mbtn .ico{width:20px;height:20px}
 .dock{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
 .dock .k-tx{background:var(--mint,#7BE0B5)}
 .dock b{font-size:14px!important}
