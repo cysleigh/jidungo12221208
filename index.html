@@ -814,6 +814,8 @@ const ld = (k, f) => { try { const v = localStorage.getItem('ngo26-' + k); retur
 const sv = (k, v) => { try { localStorage.setItem('ngo26-' + k, JSON.stringify(v)) } catch (e) {} };
 const ic = (id, cls = 'ico') => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;
 const demo = '<span class="demo">示範</span>';
+var wxState = 'loading';
+const inRange = d => { const dd = (Date.parse(d.date + 'T00:00:00+09:00') - nowMs()) / 864e5; return dd > -1 && dd < 15.5; };
 const mapURL = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 const yen = n => '¥' + Math.round(n).toLocaleString('zh-TW');
 const twd = n => 'NT$' + Math.round(n).toLocaleString('zh-TW');
@@ -923,7 +925,7 @@ const renderDay = () => {
   $$('[data-day]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.day === st.day));
   $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === st.mode));
   $('#sum').innerHTML = `
-   <div class="w">${ic(wIc[d.w.ic])}<div><div class="temp">${d.w.hi}° <small>/ ${d.w.lo}°・降雨 ${d.w.rain}%</small> ${d.w.demo ? demo : ''}</div><div class="wear">${esc(d.w.wear)}</div><div class="wsrc">${d.w.live ? `🌐 ${esc(d.w.loc)}即時預報・Open-Meteo・更新 ${esc(d.w.at)}` : `尚未進入預報範圍（約出發前 16 天開始），目前為示範資料`}・<a href="https://www.google.com/search?q=${encodeURIComponent(d.w.loc.split('・')[0].split('→').pop() + ' 天氣 ' + d.date.slice(5).replace('-', '/'))}" target="_blank" rel="noopener">看詳細天氣</a></div></div></div>
+   <div class="w">${ic(wIc[d.w.ic])}<div><div class="temp">${d.w.hi}° <small>/ ${d.w.lo}°・降雨 ${d.w.rain}%</small> ${d.w.live ? '' : inRange(d) ? `<span class="demo">${wxState === 'fail' ? '預報抓取失敗' : '預報載入中'}</span>` : demo}</div><div class="wear">${esc(d.w.wear)}</div><div class="wsrc">${d.w.live ? `🌐 ${esc(d.w.loc)}即時預報・Open-Meteo・更新 ${esc(d.w.at)}` : (inRange(d) ? (wxState === 'fail' ? '暫時抓不到即時預報（網路不穩），按底部「更新」再試；先顯示參考值' : '正在抓即時預報…') : '尚未進入預報範圍（約出發前 16 天開始），目前為示範資料')}・<a href="https://www.google.com/search?q=${encodeURIComponent(d.w.loc.split('・')[0].split('→').pop() + ' 天氣 ' + d.date.slice(5).replace('-', '/'))}" target="_blank" rel="noopener">看詳細天氣</a></div></div></div>
    <div class="h"><div><b>${esc(st.day === 4 ? '寄放行李：' + h.name : h.name)}</b><br>${esc(h.addr)}<br>${esc(h.st)} 步行${esc(h.walk)}</div><a class="mbtn" href="${mapURL(h.name + ' ' + h.addr)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></div>`;
   $('#dtitle').textContent = `Day ${st.day + 1}｜${d.title}`;
   const list = st.mode === 'rain' && d.rain ? d.rain : d.sun;
@@ -1129,18 +1131,30 @@ renderDayBtns(); renderDay(); renderCL(); renderTotal();
 $('#rf').addEventListener('click', () => { $('#rf').classList.add('spin'); try { localStorage.removeItem('ngo26-wx') } catch (e) {} try { location.replace(location.pathname + '?r=' + Date.now() + location.hash) } catch (e) { location.reload() } });
 /* 即時天氣：Open-Meteo（免金鑰），失敗時保留示範資料；成功結果快取 3 小時 */
 const wxCode = c => c <= 1 ? 'sun' : c === 2 ? 'pcloud' : c <= 48 ? 'cloud' : (c >= 71 && c <= 77) || c === 85 || c === 86 ? 'snow' : 'rain';
-const applyWx = (res) => { let n = 0; D.days.forEach(d => { const r = res[d.w.lat + ',' + d.w.lon]; if (!r) return; const i = r.daily.time.indexOf(d.date); if (i < 0 || r.daily.temperature_2m_max[i] == null) return; Object.assign(d.w, {ic: wxCode(r.daily.weather_code[i]), hi: Math.round(r.daily.temperature_2m_max[i]), lo: Math.round(r.daily.temperature_2m_min[i]), rain: r.daily.precipitation_probability_max[i] ?? 0, demo: false, live: true, at: r.at}); n++; }); if (n) renderDay(); };
-(async () => {
+const applyWx = (res) => { let n = 0; D.days.forEach(d => { const r = res[d.w.lat + ',' + d.w.lon]; if (!r) return; const i = r.daily.time.indexOf(d.date); if (i < 0 || r.daily.temperature_2m_max[i] == null) return; Object.assign(d.w, {ic: wxCode(r.daily.weather_code[i]), hi: Math.round(r.daily.temperature_2m_max[i]), lo: Math.round(r.daily.temperature_2m_min[i]), rain: r.daily.precipitation_probability_max[i] ?? 0, demo: false, live: true, at: r.at}); n++; }); if (n) renderDay(); return n; };
+const loadWx = async (force) => {
   let c = null; try { c = JSON.parse(localStorage.getItem('ngo26-wx')) } catch (e) {}
-  if (c && Date.now() - c.t < 3 * 3600e3) return applyWx(c.res);
-  if (c) applyWx(c.res);
-  try {
-    const locs = [...new Set(D.days.map(d => d.w.lat + ',' + d.w.lon))], res = {};
-    const now = new Date(), at = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-    await Promise.all(locs.map(async k => { const [la, lo] = k.split(','); const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16`); if (r.ok) res[k] = {...await r.json(), at}; }));
-    if (Object.keys(res).length) { applyWx(res); try { localStorage.setItem('ngo26-wx', JSON.stringify({t: Date.now(), res})) } catch (e) {} }
-  } catch (e) {}
-})();
+  const need = D.days.filter(inRange).length;
+  if (c) { const n = applyWx(c.res); if (!force && n >= need && Date.now() - c.t < 3 * 3600e3) { wxState = 'done'; return; } }
+  const locs = [...new Set(D.days.map(d => d.w.lat + ',' + d.w.lon))];
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${locs.map(k => k.split(',')[0]).join(',')}&longitude=${locs.map(k => k.split(',')[1]).join(',')}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16`;
+  for (let k = 0; k < 3; k++) {
+    try {
+      const ac = new AbortController(), to = setTimeout(() => ac.abort(), 12000);
+      const r = await fetch(url, {signal: ac.signal, cache: 'no-store'}); clearTimeout(to);
+      if (!r.ok) throw 0;
+      let j = await r.json(); if (!Array.isArray(j)) j = [j];
+      const now = new Date(), at = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`, res = {};
+      locs.forEach((key, i) => { if (j[i] && j[i].daily) res[key] = {...j[i], at}; });
+      wxState = 'done'; applyWx(res); renderDay();
+      try { localStorage.setItem('ngo26-wx', JSON.stringify({t: Date.now(), res})) } catch (e) {}
+      return;
+    } catch (e) { await new Promise(r => setTimeout(r, 1500 * (k + 1))); }
+  }
+  wxState = 'fail'; renderDay();
+};
+loadWx();
+addEventListener('online', () => { if (wxState !== 'done') loadWx(true); });
 let h0 = ''; try { h0 = location.hash.slice(1) } catch (e) {} if (['overview','days','prep','stay'].includes(h0)) show(h0);
 }
 </script>
