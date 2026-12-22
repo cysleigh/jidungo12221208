@@ -925,7 +925,7 @@ const renderDay = () => {
   $$('[data-day]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.day === st.day));
   $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === st.mode));
   $('#sum').innerHTML = `
-   <div class="w">${ic(wIc[d.w.ic])}<div><div class="temp">${d.w.hi}° <small>/ ${d.w.lo}°・降雨 ${d.w.rain}%</small> ${d.w.live ? '' : inRange(d) ? `<span class="demo">${wxState === 'fail' ? '預報抓取失敗' : '預報載入中'}</span>` : demo}</div><div class="wear">${esc(d.w.wear)}</div><div class="wsrc">${d.w.live ? `🌐 ${esc(d.w.loc)}即時預報・Open-Meteo・更新 ${esc(d.w.at)}` : (inRange(d) ? (wxState === 'fail' ? '暫時抓不到即時預報（網路不穩），按底部「更新」再試；先顯示參考值' : '正在抓即時預報…') : '尚未進入預報範圍（約出發前 16 天開始），目前為示範資料')}・<a href="https://www.google.com/search?q=${encodeURIComponent(d.w.loc.split('・')[0].split('→').pop() + ' 天氣 ' + d.date.slice(5).replace('-', '/'))}" target="_blank" rel="noopener">看詳細天氣</a></div></div></div>
+   <div class="w">${ic(wIc[d.w.ic])}<div><div class="temp">${d.w.hi}° <small>/ ${d.w.lo}°・降雨 ${d.w.rain}%</small> ${d.w.live ? '' : inRange(d) ? `<span class="demo">${wxState === 'fail' ? '預報抓取失敗' : '預報載入中'}</span>` : demo}</div>${d.w.now ? `<div class="wnow">📍 現在 <b>${d.w.now.t}°</b>（體感 ${d.w.now.f}°）・${d.w.now.at} 觀測</div>` : ''}${d.w.rain >= 50 ? '<div class="wumb">☂️ 降雨機率高，記得帶傘</div>' : ''}<div class="wear">${esc(d.w.wear)}</div>${d.w.hr && d.w.hr.length ? `<div class="whr">${d.w.hr.map(x => `<div><small>${x.h}時</small>${ic(wIc[x.ic])}<b>${x.t}°</b><i>${x.p}%</i></div>`).join('')}</div>` : ''}<div class="wsrc">${d.w.live ? `🌐 ${esc(d.w.loc)}即時預報・Open-Meteo・更新 ${esc(d.w.at)}` : (inRange(d) ? (wxState === 'fail' ? '暫時抓不到即時預報（網路不穩），按底部「更新」再試；先顯示參考值' : '正在抓即時預報…') : '尚未進入預報範圍（約出發前 16 天開始），目前為示範資料')}・<a href="https://www.google.com/search?q=${encodeURIComponent(d.w.loc.split('・')[0].split('→').pop() + ' 天氣 ' + d.date.slice(5).replace('-', '/'))}" target="_blank" rel="noopener">看詳細天氣</a></div></div></div>
    <div class="h"><div><b>${esc(st.day === 4 ? '寄放行李：' + h.name : h.name)}</b><br>${esc(h.addr)}<br>${esc(h.st)} 步行${esc(h.walk)}</div><a class="mbtn" href="${mapURL(h.name + ' ' + h.addr)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></div>`;
   $('#dtitle').textContent = `Day ${st.day + 1}｜${d.title}`;
   const list = st.mode === 'rain' && d.rain ? d.rain : d.sun;
@@ -1131,13 +1131,16 @@ renderDayBtns(); renderDay(); renderCL(); renderTotal();
 $('#rf').addEventListener('click', () => { $('#rf').classList.add('spin'); try { localStorage.removeItem('ngo26-wx') } catch (e) {} try { location.replace(location.pathname + '?r=' + Date.now() + location.hash) } catch (e) { location.reload() } });
 /* 即時天氣：Open-Meteo（免金鑰），失敗時保留示範資料；成功結果快取 3 小時 */
 const wxCode = c => c <= 1 ? 'sun' : c === 2 ? 'pcloud' : c <= 48 ? 'cloud' : (c >= 71 && c <= 77) || c === 85 || c === 86 ? 'snow' : 'rain';
-const applyWx = (res) => { let n = 0; D.days.forEach(d => { const r = res[d.w.lat + ',' + d.w.lon]; if (!r) return; const i = r.daily.time.indexOf(d.date); if (i < 0 || r.daily.temperature_2m_max[i] == null) return; Object.assign(d.w, {ic: wxCode(r.daily.weather_code[i]), hi: Math.round(r.daily.temperature_2m_max[i]), lo: Math.round(r.daily.temperature_2m_min[i]), rain: r.daily.precipitation_probability_max[i] ?? 0, demo: false, live: true, at: r.at}); n++; }); if (n) renderDay(); return n; };
+const applyWx = (res) => { let n = 0; D.days.forEach(d => { const r = res[d.w.lat + ',' + d.w.lon]; if (!r) return; const i = r.daily.time.indexOf(d.date); if (i < 0 || r.daily.temperature_2m_max[i] == null) return; Object.assign(d.w, {ic: wxCode(r.daily.weather_code[i]), hi: Math.round(r.daily.temperature_2m_max[i]), lo: Math.round(r.daily.temperature_2m_min[i]), rain: r.daily.precipitation_probability_max[i] ?? 0, demo: false, live: true, at: r.at});
+  if (r.hourly) { const hr = []; r.hourly.time.forEach((t, k) => { if (t.slice(0, 10) === d.date && [6, 9, 12, 15, 18, 21].includes(+t.slice(11, 13))) hr.push({h: t.slice(11, 13), t: Math.round(r.hourly.temperature_2m[k]), p: r.hourly.precipitation_probability[k] ?? 0, ic: wxCode(r.hourly.weather_code[k])}); }); d.w.hr = hr; }
+  if (r.current && r.current.time && r.current.time.slice(0, 10) === d.date) d.w.now = {t: Math.round(r.current.temperature_2m), f: Math.round(r.current.apparent_temperature), ic: wxCode(r.current.weather_code), at: r.current.time.slice(11, 16)}; else delete d.w.now;
+  n++; }); if (n) renderDay(); return n; };
 const loadWx = async (force) => {
   let c = null; try { c = JSON.parse(localStorage.getItem('ngo26-wx')) } catch (e) {}
   const need = D.days.filter(inRange).length;
-  if (c) { const n = applyWx(c.res); if (!force && n >= need && Date.now() - c.t < 3 * 3600e3) { wxState = 'done'; return; } }
+  if (c) { const n = applyWx(c.res); if (!force && n >= need && Date.now() - c.t < 30 * 60e3) { wxState = 'done'; return; } }
   const locs = [...new Set(D.days.map(d => d.w.lat + ',' + d.w.lon))];
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${locs.map(k => k.split(',')[0]).join(',')}&longitude=${locs.map(k => k.split(',')[1]).join(',')}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16`;
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${locs.map(k => k.split(',')[0]).join(',')}&longitude=${locs.map(k => k.split(',')[1]).join(',')}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&hourly=temperature_2m,precipitation_probability,weather_code&current=temperature_2m,apparent_temperature,weather_code,precipitation&timezone=Asia%2FTokyo&forecast_days=16`;
   for (let k = 0; k < 3; k++) {
     try {
       const ac = new AbortController(), to = setTimeout(() => ac.abort(), 12000);
@@ -1155,10 +1158,17 @@ const loadWx = async (force) => {
 };
 loadWx();
 addEventListener('online', () => { if (wxState !== 'done') loadWx(true); });
+setInterval(() => loadWx(true), 30 * 60e3);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { let c = null; try { c = JSON.parse(localStorage.getItem('ngo26-wx')) } catch (e) {} if (!c || Date.now() - c.t > 30 * 60e3) loadWx(true); } });
 let h0 = ''; try { h0 = location.hash.slice(1) } catch (e) {} if (['overview','days','prep','stay'].includes(h0)) show(h0);
 }
 </script>
 <style id="retro">
+.wnow{font-size:15px;margin:2px 0}.wnow b{font:400 20px var(--px,inherit);color:var(--red,#FF5A5A)}
+.wumb{display:inline-block;font-size:14px;font-weight:700;background:#DDEBFF;border:2px solid var(--blk,#111);border-radius:8px;padding:1px 8px;margin:4px 0}
+.whr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:8px 0 4px}
+.whr div{display:flex;flex-direction:column;align-items:center;gap:1px;border:2px solid var(--blk,#111);border-radius:8px;background:#fff;padding:4px 0}
+.whr small{font-size:12px;color:var(--sub)}.whr .ico{width:20px;height:20px}.whr b{font:400 15px var(--px,inherit)}.whr i{font-style:normal;font-size:11px;color:#3A6FD8}
 .it .act{display:flex!important;gap:8px!important;flex-wrap:nowrap!important;align-items:stretch}
 .it .act>.done,.it .act>.mbtn{flex:1 1 0;min-width:0;min-height:52px!important;height:52px;padding:0 6px!important;margin:0!important;justify-content:center;gap:4px;font-size:15px!important;white-space:nowrap;overflow:hidden;box-shadow:0 4px 0 var(--blk,#111)!important;border:3px solid var(--blk,#111)!important;border-radius:12px!important}
 .it .act>.done .ico,.it .act>.mbtn .ico{width:20px;height:20px}
