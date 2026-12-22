@@ -920,12 +920,33 @@ const nearHTML = x => {
   const li = y => `<li><div><b>${esc(y.n)}</b>${esc(y.note)}<br><small>${esc(y.area)}</small></div><a class="mbtn" href="${mapURL(y.q || y.n)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`;
   return `<details class="nf"><summary>${x.nearG ? '🎁 附近伴手禮・逛街' : '🍜 附近備用美食'}<span>${l.length} 間・${esc(x.near.join('、'))}</span></summary>${gs.map(g => `<div class="ng">${esc(g)}</div><ul>${l.filter(y => y.g === g).map(li).join('')}</ul>`).join('')}</details>`;
 };
+
+const wxText = c => c == null ? '' : c === 0 ? '晴朗' : c <= 2 ? '晴時有雲' : c === 3 ? '陰天' : c <= 48 ? '有霧' : c <= 57 ? '毛毛雨' : c <= 67 ? '下雨' : c <= 77 ? '下雪' : c <= 82 ? '陣雨' : c <= 86 ? '陣雪' : '雷雨';
+const hLbl = h => h === 0 ? '午夜12時' : h < 12 ? `上午${h}時` : h === 12 ? '中午12時' : `下午${h - 12}時`;
+const wxHTML = d => {
+  const w = d.w, now = w.now, j = jstNow();
+  let hs = [];
+  if (w.hr && w.hr.length) {
+    if (d.date === j.date) { const h0 = +j.hm.slice(0, 2); hs = w.hr.filter(x => x.h >= h0).slice(0, 6); if (hs.length < 6) hs = w.hr.slice(-6); }
+    else hs = w.hr.filter(x => [8, 10, 12, 14, 16, 18].includes(x.h));
+  }
+  const big = now ? now.t : w.hi, cond = wxText(now ? now.code : w.code) || '';
+  const badge = w.live ? '' : `<span class="demo">${inRange(d) ? (wxState === 'fail' ? '預報抓取失敗' : '預報載入中') : '示範'}</span>`;
+  return `<div class="wx2">
+   <div class="wxt">
+    <div class="wl"><span class="wloc">${esc(w.loc)} ${now ? '➤' : ''}</span><b class="wbig">${big}°</b>${now ? `<span class="wsub">體感 ${now.f}°</span>` : '<span class="wsub">當天預報</span>'}</div>
+    <div class="wr">${ic(wIc[now ? now.ic : w.ic])}<span class="wcond">${cond}</span><span class="whl"><small>最高</small>${w.hi}° <small>最低</small>${w.lo}°</span><span class="wrain">☂ 降雨 ${w.rain}%</span>${badge}</div>
+   </div>
+   ${hs.length ? `<div class="wh">${hs.map((x, k) => `<div><small>${d.date === j.date && k === 0 ? '現在' : hLbl(x.h)}</small>${ic(wIc[x.ic])}<b>${x.t}°</b>${x.p >= 20 ? `<i>${x.p}%</i>` : '<i>&nbsp;</i>'}</div>`).join('')}</div>` : ''}
+  </div>
+  ${w.rain >= 50 ? '<div class="wumb">☂️ 降雨機率高，記得帶傘</div>' : ''}<div class="wear">👕 ${esc(w.wear)}</div>`;
+};
 const renderDay = () => {
   const d = D.days[st.day], h = D.hotels[d.hotel];
   $$('[data-day]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.day === st.day));
   $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === st.mode));
   $('#sum').innerHTML = `
-   <div class="w">${ic(wIc[d.w.ic])}<div><div class="temp">${d.w.hi}° <small>/ ${d.w.lo}°・降雨 ${d.w.rain}%</small> ${d.w.live ? '' : inRange(d) ? `<span class="demo">${wxState === 'fail' ? '預報抓取失敗' : '預報載入中'}</span>` : demo}</div>${d.w.now ? `<div class="wnow">📍 現在 <b>${d.w.now.t}°</b>（體感 ${d.w.now.f}°）・${d.w.now.at} 觀測</div>` : ''}${d.w.rain >= 50 ? '<div class="wumb">☂️ 降雨機率高，記得帶傘</div>' : ''}<div class="wear">${esc(d.w.wear)}</div>${d.w.hr && d.w.hr.length ? `<div class="whr">${d.w.hr.map(x => `<div><small>${x.h}時</small>${ic(wIc[x.ic])}<b>${x.t}°</b><i>${x.p}%</i></div>`).join('')}</div>` : ''}<div class="wsrc">${d.w.live ? `🌐 ${esc(d.w.loc)}即時預報・Open-Meteo・更新 ${esc(d.w.at)}` : (inRange(d) ? (wxState === 'fail' ? '暫時抓不到即時預報（網路不穩），按底部「更新」再試；先顯示參考值' : '正在抓即時預報…') : '尚未進入預報範圍（約出發前 16 天開始），目前為示範資料')}・<a href="https://www.google.com/search?q=${encodeURIComponent(d.w.loc.split('・')[0].split('→').pop() + ' 天氣 ' + d.date.slice(5).replace('-', '/'))}" target="_blank" rel="noopener">看詳細天氣</a></div></div></div>
+   ${wxHTML(d)}<div class="wsrc">${d.w.live ? `🌐 ${esc(d.w.loc)}即時預報・Open-Meteo・更新 ${esc(d.w.at)}` : (inRange(d) ? (wxState === 'fail' ? '暫時抓不到即時預報（網路不穩），按底部「更新」再試；先顯示參考值' : '正在抓即時預報…') : '尚未進入預報範圍（約出發前 16 天開始），目前為示範資料')}・<a href="https://www.google.com/search?q=${encodeURIComponent(d.w.loc.split('・')[0].split('→').pop() + ' 天氣 ' + d.date.slice(5).replace('-', '/'))}" target="_blank" rel="noopener">看詳細天氣</a></div>
    <div class="h"><div><b>${esc(st.day === 4 ? '寄放行李：' + h.name : h.name)}</b><br>${esc(h.addr)}<br>${esc(h.st)} 步行${esc(h.walk)}</div><a class="mbtn" href="${mapURL(h.name + ' ' + h.addr)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></div>`;
   $('#dtitle').textContent = `Day ${st.day + 1}｜${d.title}`;
   const list = st.mode === 'rain' && d.rain ? d.rain : d.sun;
@@ -1132,8 +1153,9 @@ $('#rf').addEventListener('click', () => { $('#rf').classList.add('spin'); try {
 /* 即時天氣：Open-Meteo（免金鑰），失敗時保留示範資料；成功結果快取 3 小時 */
 const wxCode = c => c <= 1 ? 'sun' : c === 2 ? 'pcloud' : c <= 48 ? 'cloud' : (c >= 71 && c <= 77) || c === 85 || c === 86 ? 'snow' : 'rain';
 const applyWx = (res) => { let n = 0; D.days.forEach(d => { const r = res[d.w.lat + ',' + d.w.lon]; if (!r) return; const i = r.daily.time.indexOf(d.date); if (i < 0 || r.daily.temperature_2m_max[i] == null) return; Object.assign(d.w, {ic: wxCode(r.daily.weather_code[i]), hi: Math.round(r.daily.temperature_2m_max[i]), lo: Math.round(r.daily.temperature_2m_min[i]), rain: r.daily.precipitation_probability_max[i] ?? 0, demo: false, live: true, at: r.at});
-  if (r.hourly) { const hr = []; r.hourly.time.forEach((t, k) => { if (t.slice(0, 10) === d.date && [6, 9, 12, 15, 18, 21].includes(+t.slice(11, 13))) hr.push({h: t.slice(11, 13), t: Math.round(r.hourly.temperature_2m[k]), p: r.hourly.precipitation_probability[k] ?? 0, ic: wxCode(r.hourly.weather_code[k])}); }); d.w.hr = hr; }
-  if (r.current && r.current.time && r.current.time.slice(0, 10) === d.date) d.w.now = {t: Math.round(r.current.temperature_2m), f: Math.round(r.current.apparent_temperature), ic: wxCode(r.current.weather_code), at: r.current.time.slice(11, 16)}; else delete d.w.now;
+  d.w.code = r.daily.weather_code[i];
+  if (r.hourly) { const hr = []; r.hourly.time.forEach((t, k) => { if (t.slice(0, 10) === d.date) hr.push({h: +t.slice(11, 13), t: Math.round(r.hourly.temperature_2m[k]), p: r.hourly.precipitation_probability[k] ?? 0, ic: wxCode(r.hourly.weather_code[k])}); }); d.w.hr = hr; }
+  if (r.current && r.current.time && r.current.time.slice(0, 10) === d.date) d.w.now = {t: Math.round(r.current.temperature_2m), f: Math.round(r.current.apparent_temperature), ic: wxCode(r.current.weather_code), code: r.current.weather_code, at: r.current.time.slice(11, 16)}; else delete d.w.now;
   n++; }); if (n) renderDay(); return n; };
 const loadWx = async (force) => {
   let c = null; try { c = JSON.parse(localStorage.getItem('ngo26-wx')) } catch (e) {}
@@ -1164,6 +1186,19 @@ let h0 = ''; try { h0 = location.hash.slice(1) } catch (e) {} if (['overview','d
 }
 </script>
 <style id="retro">
+.wx2{background:linear-gradient(180deg,#3B5F9E 0%,#6F95CC 100%);color:#fff;border:3px solid var(--blk,#111);border-radius:16px;padding:14px 14px 10px;box-shadow:3px 3px 0 var(--blk,#111)}
+.wxt{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.wl{display:flex;flex-direction:column}.wloc{font-weight:700;font-size:16px}
+.wbig{font:300 56px/1 "Noto Sans TC",system-ui,sans-serif;letter-spacing:-2px;margin-top:4px}
+.wsub{font-size:13px;opacity:.85;margin-top:2px}
+.wr{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px}
+.wr>.ico{width:28px;height:28px;color:#FFD84D}
+.wcond{font-weight:700;font-size:16px}.whl{font-size:20px;font-weight:400}.whl small{font-size:12px;opacity:.85;margin:0 2px 0 6px}
+.wrain{font-size:13px;opacity:.9}.wr .demo{background:#fff}
+.wh{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:12px;border-top:1px solid rgba(255,255,255,.35);padding-top:8px}
+.wh div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.wh small{font-size:11px;opacity:.85;white-space:nowrap}.wh .ico{width:22px;height:22px;color:#FFD84D}.wh b{font-size:16px;font-weight:700}.wh i{font-style:normal;font-size:11px;color:#CFE3FF}
+#sum .wear{margin-top:8px;font-size:15px}#sum .wumb{margin-top:8px}
 .wnow{font-size:15px;margin:2px 0}.wnow b{font:400 20px var(--px,inherit);color:var(--red,#FF5A5A)}
 .wumb{display:inline-block;font-size:14px;font-weight:700;background:#DDEBFF;border:2px solid var(--blk,#111);border-radius:8px;padding:1px 8px;margin:4px 0}
 .whr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:8px 0 4px}
