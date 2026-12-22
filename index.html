@@ -437,7 +437,7 @@ const TRIP_DATA = {
   hotels: [
     {name:'東橫INN 中部國際空港2', addr:'愛知縣常滑市セントレア4-2-5', st:'名鐵 中部國際空港站', walk:'約 7 分', tel:'0569-38-2045', cin:'16:00', cout:'10:00', nights:'12/22・1 晚', demo:true},
     {name:'飛驒 HOTEL PLAZA', addr:'岐阜縣高山市花岡町2-60', st:'JR 高山站', walk:'約 3 分', tel:'0577-33-4600', cin:'15:00', cout:'10:00', nights:'12/23・1 晚（溫泉）', demo:true},
-    {name:'宜必思尚品 名古屋 ibis Styles Nagoya', addr:'愛知縣名古屋市中村區名駅4-22-24', st:'⚠️ 旅行社臨時更換（原 VESSEL INN 榮）・名古屋站步行約 8 分，大半段可走地下街', walk:'約 8 分', tel:'052-571-0571', cin:'入住時確認', cout:'入住時確認', nights:'12/24–12/26・2 晚', demo:true}
+    {name:'宜必思尚品 名古屋 ibis Styles Nagoya', addr:'愛知縣名古屋市中村區名駅4-22-24', st:'⚠️ 旅行社臨時更換（原 VESSEL INN 榮）・名古屋站步行約 8 分／櫻通線國際中心站約 5 分／伏見站約 10 分', walk:'約 8 分', tel:'052-571-0571', cin:'入住時確認', cout:'入住時確認', nights:'12/24–12/26・2 晚', demo:true}
   ],
   /* 每日行程：t=時間 k=類型(spot景點/food美食/shop購物/air機場/hotel飯店/etc其他) mv=從上一站過來的交通 */
   days: [
@@ -477,11 +477,11 @@ const TRIP_DATA = {
      {t:'傍晚', k:'spot', n:'熱田神宮', d:'供奉草薙神劍，日本三大神宮之一。', stay:'約 40 分', must:true, eat:'宮きしめん 神宮店（境內，名古屋扁麵，16:30 最後點餐，傍晚到可能來不及）', buy:'きよめ餅（熱田名物麻糬，總本家 8:30–18:30 在神宮前站旁，10 入約 ¥1,500）、熱田神宮御守', map:'熱田神宮', mv:{m:'bus', line:'跟團遊覽車', min:20}},
      {t:'晚上', k:'hotel', n:'涮涮鍋晚餐 → 宜必思尚品 名古屋', d:'團體晚餐後入住。⚠️ 旅行社通知改住名古屋站這間（原 VESSEL INN 榮因水電維修）。', map:'イビススタイルズ名古屋', mv:{m:'bus', line:'跟團遊覽車', min:20}},
      {t:'20:30', k:'food', n:'世界の山ちゃん 錦三大津店', near:['錦', '榮'], d:'平安夜續攤，胡椒雞翅配啤酒。飯店改到名古屋站後要搭地鐵過來；不想跑可改去名古屋站附近的山ちゃん。可在 Google 地圖上訂位。', cui:'居酒屋・手羽先', dish:'幻の手羽先、雞皮、大蒜炒飯', bud:'¥2,500–3,500／人', book:'建議訂位 052-971-2276（Google 地圖可訂）', map:'世界の山ちゃん 錦三大津店',
-      mv:{m:'train', line:'地鐵東山線', from:'名古屋', to:'榮', min:5, walk:12, note:'飯店走到名古屋站約 8 分，榮站出來走到錦三約 4 分'}},
+      mv:{m:'train', line:'地鐵櫻通線', from:'國際中心', to:'久屋大通', min:4, walk:8, note:'飯店走到國際中心站約 5 分，久屋大通站出來走到錦三約 3 分'}},
      {t:'22:00', k:'shop', n:'松本清 錦3丁目（エフジー久屋ビル）', d:'就在山ちゃん隔壁，先掃藥妝。', goods:'藥妝、保養品、常備藥', tax:'滿 ¥5,000 可辦退稅，出境時在機場確認', hrs:'09:00–22:30', map:'マツモトキヨシ 錦3丁目 エフジー久屋ビル', mv:{m:'walk', min:1, dist:'約 50m'}},
      {t:'22:30', k:'spot', n:'平安夜散步：電視塔・綠洲21', d:'電視塔和久屋大通公園晚上點燈；綠洲21 屋頂 21:00 關閉，只能在地面拍。', stay:'約 20 分', map:'中部電力 MIRAI TOWER', mv:{m:'walk', min:4, dist:'約 300m'}},
      {t:'22:50', k:'shop', n:'唐吉訶德 榮本店', d:'24 小時營業，零食、藥妝、伴手禮一次買齊；地下樓層有夾娃娃機。', goods:'零食、藥妝、伴手禮、電器', tax:'滿 ¥5,000 可辦退稅，出境時在機場確認', hrs:'24 小時', map:'ドン・キホーテ 栄本店', mv:{m:'walk', min:5, dist:'約 400m'}},
-     {t:'23:30', k:'hotel', n:'搭地鐵回飯店', d:'東山線末班約午夜，23:30 前離開唐吉訶德比較保險；名古屋站出來走約 8 分。', map:'イビススタイルズ名古屋', mv:{m:'train', line:'地鐵東山線', from:'榮', to:'名古屋', min:5, walk:12, note:'末班約午夜，以站內時刻為準'}}
+     {t:'23:30', k:'hotel', n:'搭地鐵回飯店', d:'走到久屋大通站搭櫻通線回國際中心站，再走 5 分到飯店；末班約午夜，23:30 前離開比較保險。', map:'イビススタイルズ名古屋', mv:{m:'train', line:'地鐵櫻通線', from:'久屋大通', to:'國際中心', min:4, walk:8, note:'國際中心站出來走約 5 分到飯店；末班約午夜，以站內時刻為準'}}
     ],
     rainNote:'白天是跟團行程，雨天照常；晚上地鐵直達，不受影響。'},
    {date:'2026-12-25', dow:'五', title:'名古屋站早午・榮購物・柏青哥・和牛燒肉', hotel:2, areas:['名古屋站','榮','錦','伏見'],
@@ -505,7 +505,7 @@ const TRIP_DATA = {
      {t:'20:00', k:'food', n:'Moumoutei 燒肉', near:['榮', '錦', '伏見'], d:'已預約 2 位，週日公休。', cui:'燒肉・A5 和牛', dish:'和牛套餐、炭烤飛驒牛', bud:'¥6,000–10,000／人', book:'已預約（訂位編號待填）', map:'もうもう亭 名古屋', mv:{m:'walk', min:12, dist:'約 900m'}},
      {t:'21:45', k:'shop', n:'杉藥局 伏見御園店', d:'吃飽散步消化，24 小時營業、評分 4.5，店員很熱心。', goods:'藥妝、保養品、零食', tax:'滿 ¥5,000 可辦退稅', hrs:'24 小時', map:'スギ薬局 伏見御園店', mv:{m:'walk', min:4, dist:'約 300m'}},
      {t:'22:30', k:'shop', n:'唐吉訶德 榮本店（第二輪）', d:'沿廣小路通走回榮，順路補 Day 3 沒買到的東西；在榮（原榮・原飯店旁）。', goods:'零食、藥妝、伴手禮', tax:'滿 ¥5,000 可辦退稅', hrs:'24 小時', map:'ドン・キホーテ 栄本店', mv:{m:'walk', min:15, dist:'約 1.1km（沿廣小路通）'}},
-     {t:'23:15', k:'hotel', n:'搭地鐵回飯店', d:'東山線末班約午夜，23:15 前離開唐吉訶德比較保險；名古屋站出來走約 8 分。', map:'イビススタイルズ名古屋', mv:{m:'train', line:'地鐵東山線', from:'榮', to:'名古屋', min:5, walk:12, note:'末班約午夜，以站內時刻為準'}}
+     {t:'23:15', k:'hotel', n:'搭地鐵回飯店', d:'走到久屋大通站搭櫻通線回國際中心站，再走 5 分到飯店；末班約午夜，23:15 前離開比較保險。', map:'イビススタイルズ名古屋', mv:{m:'train', line:'地鐵櫻通線', from:'久屋大通', to:'國際中心', min:4, walk:8, note:'國際中心站出來走約 5 分到飯店；末班約午夜，以站內時刻為準'}}
     ],
     rain:[
      {t:'06:45', k:'hotel', n:'飯店早餐', d:'飯店 1F 全日餐廳 Market Street 自助早餐；供應時間入住時跟櫃台確認。', map:'イビススタイルズ名古屋'},
@@ -523,14 +523,14 @@ const TRIP_DATA = {
      {t:'20:00', k:'food', n:'Moumoutei 燒肉', near:['榮', '錦', '伏見'], d:'已預約 2 位。', cui:'燒肉・A5 和牛', dish:'和牛套餐', bud:'¥6,000–10,000／人', book:'已預約（訂位編號待填）', map:'もうもう亭 名古屋', mv:{m:'train', line:'地鐵東山線', from:'榮', to:'伏見', min:2, walk:6, note:'從住吉店先走回榮站'}},
      {t:'21:45', k:'shop', n:'杉藥局 伏見御園店', d:'24 小時營業，吃飽順路逛藥妝。', goods:'藥妝、保養品', tax:'滿 ¥5,000 可辦退稅', hrs:'24 小時', map:'スギ薬局 伏見御園店', mv:{m:'walk', min:4, dist:'約 300m'}},
      {t:'22:30', k:'shop', n:'唐吉訶德 榮本店（第二輪）', d:'雨天搭地鐵回榮，從 1 號出口出來就到。', goods:'零食、藥妝、伴手禮', tax:'滿 ¥5,000 可辦退稅', hrs:'24 小時', map:'ドン・キホーテ 栄本店', mv:{m:'train', line:'地鐵東山線', from:'伏見', to:'榮', min:2, walk:3}},
-     {t:'23:15', k:'hotel', n:'搭地鐵回飯店', d:'東山線末班約午夜，23:15 前離開唐吉訶德比較保險；名古屋站出來走約 8 分。', map:'イビススタイルズ名古屋', mv:{m:'train', line:'地鐵東山線', from:'榮', to:'名古屋', min:5, walk:12, note:'末班約午夜，以站內時刻為準'}}
+     {t:'23:15', k:'hotel', n:'搭地鐵回飯店', d:'走到久屋大通站搭櫻通線回國際中心站，再走 5 分到飯店；末班約午夜，23:15 前離開比較保險。', map:'イビススタイルズ名古屋', mv:{m:'train', line:'地鐵櫻通線', from:'久屋大通', to:'國際中心', min:4, walk:8, note:'國際中心站出來走約 5 分到飯店；末班約午夜，以站內時刻為準'}}
     ]},
    {date:'2026-12-26', dow:'六', title:'大須觀音・鰻魚飯・回台灣', hotel:2, areas:['大須','矢場町','榮'],
     w:{loc:'名古屋', lat:35.17, lon:136.908, ic:'pcloud', hi:10, lo:2, rain:20, wear:'早上冷，穿保暖外套；回程機上可脫，好收納的外套最方便', demo:true},
     sun:[
      {t:'07:00', k:'hotel', n:'飯店早餐', d:'飯店 1F Market Street 自助早餐，吃完回房收行李。', map:'イビススタイルズ名古屋'},
      {t:'07:45', k:'hotel', n:'退房・寄放行李', d:'行李寄放飯店櫃台（退房後可免費寄放）。', map:'イビススタイルズ名古屋', mv:{m:'walk', min:1, dist:'館內'}},
-     {t:'08:00', k:'food', n:'コンパル 大須本店（喝咖啡）', near:['大須'], d:'吃過飯店早餐，這裡只喝咖啡、兩人分一份炸蝦三明治嚐鮮。營業時間出發前再確認。', cui:'名古屋老派喫茶', dish:'炸蝦三明治、咖啡', bud:'¥800–1,200／人', book:'不需訂位', map:'コンパル 大須本店', mv:{m:'train', line:'地鐵東山線→鶴舞線', from:'名古屋', to:'大須觀音', min:12, walk:10, note:'伏見站轉鶴舞線一站；飯店走到名古屋站約 8 分'}},
+     {t:'08:00', k:'food', n:'コンパル 大須本店（喝咖啡）', near:['大須'], d:'吃過飯店早餐，這裡只喝咖啡、兩人分一份炸蝦三明治嚐鮮。營業時間出發前再確認。', cui:'名古屋老派喫茶', dish:'炸蝦三明治、咖啡', bud:'¥800–1,200／人', book:'不需訂位', map:'コンパル 大須本店', mv:{m:'train', line:'地鐵鶴舞線', from:'伏見', to:'大須觀音', min:2, walk:15, note:'飯店往東走約 10 分到伏見站，搭 1 站'}},
      {t:'09:00', k:'spot', n:'大須觀音', d:'日本三大觀音之一，早上人少好拍照。', stay:'約 30 分', must:true, map:'大須観音', mv:{m:'walk', min:8, dist:'約 600m'}},
      {t:'09:50', k:'etc', n:'蓬莱軒拿號碼牌', d:'松坂屋「南館」10F，指定 11:00 入座。', map:'あつた蓬莱軒 松坂屋店', mv:{m:'walk', min:12, dist:'約 900m'}},
      {t:'10:15', k:'shop', n:'大須商店街（或 PARCO）', d:'古著、烤飯糰おにまる、五平餅；商店街有遮雨棚。想逛品牌的話改去矢場町的名古屋 PARCO（10:00 開）：東館 2F 寶可夢中心、FREAK\'S STORE、MIZUNO，西館 1F NUBIAN、STUDIOUS MENS、Buly 香水；隔壁松坂屋南館有 Longchamp、本館 B1 赤福茶屋，Qu\'il fait bon 水果塔也在附近。', goods:'古著、小吃', tax:'部分店家可退稅', hrs:'約 10:00–20:00', map:'大須商店街', mv:{m:'walk', min:10, dist:'約 800m'}},
@@ -539,14 +539,14 @@ const TRIP_DATA = {
        {t:'11:45', n:'松坂屋 南館 → 本館', d:'吃完蓬莱軒就在南館，直接逛 Longchamp、香水、飾品；本館 B1、B2 是伴手禮食品街，可以一起買。', map:'松坂屋 名古屋店'},
        {t:'13:00', n:'名古屋 PARCO', d:'走 5 分鐘，耳環飾品店多，西館 1F Buly 香水。', map:'名古屋パルコ'},
        {t:'14:00', n:'Qu\'il fait bon 外帶水果塔', d:'帶上飛機前吃，或回飯店路上吃。', map:'キルフェボン 名古屋栄'},
-       {t:'14:00', n:'回飯店會合', d:'飯店改在名古屋站（宜必思尚品），從榮搭東山線約 5 分＋走 8 分；在大廳等你拿行李。', map:'イビススタイルズ名古屋'}]}, d:'打約 2.5 小時，14:15 收手換現金（飯店改到名古屋站，回程要多約 20 分）。', stay:'約 3 小時', map:'キング観光サウザンド栄若宮大通店', mv:{m:'walk', min:10, dist:'約 750m'}},
-     {t:'14:40', k:'hotel', n:'回飯店拿行李・集合', d:'飯店改為宜必思尚品 名古屋（名古屋站）。依導遊公布的集合時間調整。', map:'イビススタイルズ名古屋', mv:{m:'train', line:'地鐵名城線→東山線', from:'矢場町', to:'名古屋', min:12, walk:12, note:'榮站轉東山線；名古屋站走到飯店約 8 分'}},
+       {t:'14:00', n:'回飯店會合', d:'飯店改在名古屋站附近（宜必思尚品），從榮搭東山線到伏見再走 10 分；在大廳等你拿行李。', map:'イビススタイルズ名古屋'}]}, d:'打約 2.5 小時，14:15 收手換現金（飯店改到名古屋站，回程要多約 20 分）。', stay:'約 3 小時', map:'キング観光サウザンド栄若宮大通店', mv:{m:'walk', min:10, dist:'約 750m'}},
+     {t:'14:40', k:'hotel', n:'回飯店拿行李・集合', d:'飯店改為宜必思尚品 名古屋（名古屋站）。依導遊公布的集合時間調整。', map:'イビススタイルズ名古屋', mv:{m:'train', line:'地鐵名城線→東山線', from:'矢場町', to:'伏見', min:8, walk:14, note:'榮站轉東山線到伏見，往西走約 10 分到飯店'}},
      {t:'19:40', k:'air', n:'JX839 回台灣', d:'機場報到後先過海關確認退稅商品，再託運行李。22:15 抵達桃園（台灣時間）。', map:'中部国際空港', mv:{m:'bus', line:'團體巴士', min:50}}
     ],
     rain:[
      {t:'07:00', k:'hotel', n:'飯店早餐', d:'飯店 1F Market Street 自助早餐，吃完回房收行李。', map:'イビススタイルズ名古屋'},
      {t:'07:45', k:'hotel', n:'退房・寄放行李', d:'行李寄放飯店櫃台（退房後可免費寄放）。', map:'イビススタイルズ名古屋', mv:{m:'walk', min:1, dist:'館內'}},
-     {t:'08:00', k:'food', n:'コンパル 大須本店（喝咖啡）', near:['大須'], d:'喝咖啡、分一份炸蝦三明治。', cui:'喫茶', dish:'炸蝦三明治', bud:'¥800–1,200／人', book:'不需訂位', map:'コンパル 大須本店', mv:{m:'train', line:'地鐵東山線→鶴舞線', from:'名古屋', to:'大須觀音', min:12, walk:10, note:'伏見站轉鶴舞線一站；飯店走到名古屋站約 8 分'}},
+     {t:'08:00', k:'food', n:'コンパル 大須本店（喝咖啡）', near:['大須'], d:'喝咖啡、分一份炸蝦三明治。', cui:'喫茶', dish:'炸蝦三明治', bud:'¥800–1,200／人', book:'不需訂位', map:'コンパル 大須本店', mv:{m:'train', line:'地鐵鶴舞線', from:'伏見', to:'大須觀音', min:2, walk:15, note:'飯店往東走約 10 分到伏見站，搭 1 站'}},
      {t:'09:00', k:'spot', n:'大須觀音', d:'參拜就好，雨天不久留。', stay:'約 20 分', must:true, map:'大須観音', mv:{m:'walk', min:8, dist:'約 600m'}},
      {t:'09:30', k:'shop', n:'大須商店街', d:'有遮雨棚，先逛。', goods:'古著、小吃', tax:'部分店家可退稅', hrs:'約 10:00–20:00', map:'大須商店街', mv:{m:'walk', min:3, dist:'約 200m'}},
      {t:'10:00', k:'etc', n:'蓬莱軒拿號碼牌', d:'松坂屋南館 10F。', map:'あつた蓬莱軒 松坂屋店', mv:{m:'train', line:'地鐵名城線', from:'上前津', to:'矢場町', min:2, walk:2, note:'矢場町站與松坂屋地下直通'}},
@@ -556,8 +556,8 @@ const TRIP_DATA = {
        {t:'11:45', n:'松坂屋 南館 → 本館', d:'吃完蓬莱軒就在南館，直接逛 Longchamp、香水、飾品；本館 B1、B2 是伴手禮食品街，可以一起買。', map:'松坂屋 名古屋店'},
        {t:'13:00', n:'名古屋 PARCO', d:'走 5 分鐘，耳環飾品店多，西館 1F Buly 香水。', map:'名古屋パルコ'},
        {t:'14:00', n:'Qu\'il fait bon 外帶水果塔', d:'帶上飛機前吃，或回飯店路上吃。', map:'キルフェボン 名古屋栄'},
-       {t:'14:00', n:'回飯店會合', d:'飯店改在名古屋站（宜必思尚品），從榮搭東山線約 5 分＋走 8 分；在大廳等你拿行李。', map:'イビススタイルズ名古屋'}]}, d:'打約 2.5 小時，14:15 收手。', stay:'約 3 小時', map:'キング観光サウザンド栄若宮大通店', mv:{m:'walk', min:10, dist:'約 750m（帶傘）'}},
-     {t:'14:40', k:'hotel', n:'回飯店拿行李・集合', d:'飯店改為宜必思尚品 名古屋（名古屋站），走地下街少淋雨。', map:'イビススタイルズ名古屋', mv:{m:'train', line:'地鐵名城線→東山線', from:'矢場町', to:'名古屋', min:12, walk:12, note:'榮站轉東山線'}},
+       {t:'14:00', n:'回飯店會合', d:'飯店改在名古屋站附近（宜必思尚品），從榮搭東山線到伏見再走 10 分；在大廳等你拿行李。', map:'イビススタイルズ名古屋'}]}, d:'打約 2.5 小時，14:15 收手。', stay:'約 3 小時', map:'キング観光サウザンド栄若宮大通店', mv:{m:'walk', min:10, dist:'約 750m（帶傘）'}},
+     {t:'14:40', k:'hotel', n:'回飯店拿行李・集合', d:'飯店改為宜必思尚品 名古屋（名古屋站），走地下街少淋雨。', map:'イビススタイルズ名古屋', mv:{m:'train', line:'地鐵名城線→東山線', from:'矢場町', to:'伏見', min:8, walk:14, note:'榮站轉東山線到伏見，往西走約 10 分到飯店'}},
      {t:'19:40', k:'air', n:'JX839 回台灣', d:'22:15 抵達桃園。', map:'中部国際空港', mv:{m:'bus', line:'團體巴士', min:50}}
     ]}
   ],
@@ -912,12 +912,39 @@ const bagHTML = x => {
   if (!l.length) return '';
   return `<details class="nf bag"><summary>👜 我的工作側背包候選<span>${l.length} 款・${x.bags === 'sakae' ? '榮' : '名古屋站'}</span></summary><ul>${l.map(y => `<li><div><b>${y.top ? '⭐ ' : ''}${esc(y.n)}</b><small>${esc(y.tag)}</small><br>${esc(y.d)}<br><span class="bp">${esc(y.p)}</span>${esc(y.s)}<br><small>營業 ${esc(y.hrs)}</small></div><a class="mbtn" href="${mapURL(y.map)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`).join('')}</ul><p class="hn">💡 價格為日本含稅定價，實際以店內為準；同店同日滿 ¥5,000（未稅）可退稅，帶護照，出境時在機場確認；標「待確認」的款式和樓層，出發前可先打給店家。</p></details>`;
 };
+
+/* 從新飯店（宜必思尚品 名古屋・名駅4-22-24）出發的路程推估 */
+const fromHotel = y => {
+  const a = y.area || '', t = (y.n || '') + ' ' + (y.note || '') + ' ' + (y.q || '');
+  if (a === '名古屋站') {
+    if (/太閤|新幹線口|西口|駅西|名駅西|ビックカメラ|Bic Camera|椿町|ベトコン|則武/.test(t)) return '🏨 步行約 12–15 分（車站另一側，可穿過車站）';
+    if (/柳橋|名駅4|名駅5|名駅四|国際センター|國際中心|Tsubame|三井|Midland|ミッドランド|うな富士 名駅店|和nico|さんりょう|大河|二郎|みの吉|じろうや|昇家|ささしま|グローバルゲート/.test(t)) return '🏨 步行約 3–6 分';
+    return '🏨 步行約 8–12 分（地下街可走）';
+  }
+  const M = {
+    '名古屋站北': '🏨 步行約 15–18 分',
+    '伏見': '🏨 步行約 10 分（往東直走廣小路通）',
+    '錦': '🏨 約 15 分：步行 5 分到國際中心站 → 櫻通線 2 站到久屋大通',
+    '榮': '🏨 約 15–20 分：國際中心站櫻通線到久屋大通，或步行 10 分到伏見搭東山線 1 站',
+    '矢場町': '🏨 約 20–25 分：步行到伏見 → 東山線到榮 → 名城線 1 站',
+    '大須': '🏨 約 18 分：步行 10 分到伏見 → 鶴舞線 1 站到大須觀音',
+    '市役所站': '🏨 約 20 分：櫻通線到久屋大通 → 名城線 1 站',
+    '中村公園': '🏨 約 20 分：走到名古屋站 → 東山線 4 站',
+    '大曾根': '🏨 約 30 分：走到名古屋站 → JR 中央線 3 站',
+    '金山': '🏨 約 15–20 分：走到名古屋站 → JR／名鐵 1 站',
+    '覺王山（較遠）': '🏨 約 30 分：伏見或名古屋站搭東山線到覺王山',
+    '千種（較遠）': '🏨 約 30 分：東山線到今池或本山再步行',
+    '星丘（較遠）': '🏨 約 35 分：東山線到星丘',
+  };
+  return M[a] || '';
+};
+const fhHTML = y => { const f = fromHotel(y); return f ? `<br><small class="fh">${esc(f)}</small>` : ''; };
 const nearHTML = x => {
   if (!x.near) return '';
   const l = pool().filter(y => x.near.includes(y.area) && (x.nearG ? x.nearG.includes(y.g) : !y.shop));
   if (!l.length) return '';
   const gs = [...new Set(l.map(y => y.g))];
-  const li = y => `<li><div><b>${esc(y.n)}</b>${esc(y.note)}<br><small>${esc(y.area)}</small></div><a class="mbtn" href="${mapURL(y.q || y.n)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`;
+  const li = y => `<li><div><b>${esc(y.n)}</b>${esc(y.note)}<br><small>${esc(y.area)}</small>${fhHTML(y)}</div><a class="mbtn" href="${mapURL(y.q || y.n)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`;
   return `<details class="nf"><summary>${x.nearG ? '🎁 附近伴手禮・逛街' : '🍜 附近備用美食'}<span>${l.length} 間・${esc(x.near.join('、'))}</span></summary>${gs.map(g => `<div class="ng">${esc(g)}</div><ul>${l.filter(y => y.g === g).map(li).join('')}</ul>`).join('')}</details>`;
 };
 
@@ -1125,12 +1152,12 @@ $('#hotels').innerHTML = D.hotels.map(h => `
  </article>`).join('');
 $('#bk').innerHTML = D.backups.map((g, gi) => `
  <details class="card bk"${gi === 0 ? ' open' : ''}><summary>${esc(g.g)}<span>${g.items.length} 間</span></summary>
-  <ul>${g.items.map(x => `<li><div><b>${esc(x.n)}</b>${esc(x.note)}<br><small>${esc(x.area)}</small></div><a class="mbtn" href="${mapURL(x.q)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`).join('')}</ul>
+  <ul>${g.items.map(x => `<li><div><b>${esc(x.n)}</b>${esc(x.note)}<br><small>${esc(x.area)}</small>${fhHTML(x)}</div><a class="mbtn" href="${mapURL(x.q)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`).join('')}</ul>
  </details>`).join('');
 const areas = l => [...new Set(l.map(x => x.area || '其他'))];
 $('#sv').innerHTML = `<a class="mbtn" style="justify-content:center;min-height:52px" href="${D.savedLink}" target="_blank" rel="noopener">${ic('pin')}開啟完整 Google 地圖清單</a>` + D.saved.map(g => `
  <details class="card bk"><summary>${esc(g.g)}<span>${g.items.length} 個</span></summary>
-  <ul>${areas(g.items).map(a => g.items.filter(x => (x.area || '其他') === a).map(x => `<li><div><b>${esc(x.n)}</b>${esc(x.note)}<br><small>${esc(a)}</small></div><a class="mbtn" href="${mapURL(x.q || x.n)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`).join('')).join('')}</ul>
+  <ul>${areas(g.items).map(a => g.items.filter(x => (x.area || '其他') === a).map(x => `<li><div><b>${esc(x.n)}</b>${esc(x.note)}<br><small>${esc(a)}</small>${fhHTML(x)}</div><a class="mbtn" href="${mapURL(x.q || x.n)}" target="_blank" rel="noopener">${ic('pin')}地圖</a></li>`).join('')).join('')}</ul>
  </details>`).join('');
 $('#souv').innerHTML =`<div class="sub3">${ic('gift')}依區域推薦</div>` + D.souvenirs.map(s => `<div class="area"><b>${s.area}</b>・<span style="color:var(--sub)">${esc(s.where)}</span><ul>${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('') +
  `<div class="tax"><b>退稅提醒（2026/11/1 起新制）</b><br>購物時先付含稅價，出境時在機場海關確認商品後，由店家退回消費稅。同店同日滿 ¥5,000（未稅）、需本人護照。退稅商品要放在身上或手提，<b>先過海關確認再託運行李</b>，退款方式依店家而定。</div>`;
@@ -1186,6 +1213,7 @@ let h0 = ''; try { h0 = location.hash.slice(1) } catch (e) {} if (['overview','d
 }
 </script>
 <style id="retro">
+.fh{color:#2B6CB0!important;font-weight:700}
 #sum{position:static!important}
 #sumMini{position:fixed;left:0;right:0;top:0;z-index:40;padding:calc(6px + env(safe-area-inset-top)) max(10px,calc((100% - 520px)/2)) 6px;background:transparent;pointer-events:none;transform:translateY(-120%);transition:transform .2s}
 #sumMini.on{transform:none;pointer-events:auto}
